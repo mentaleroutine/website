@@ -35,6 +35,17 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The cold email domains (mentalroutine.org, mentalroutine.net, mentalroutines.com, with and
+      // without www) send every path to the main site (28 November 2026). They are attached to this
+      // Vercel project; their mail stays at Google Workspace (MX at TransIP).
+      ...["mentalroutine.org", "mentalroutine.net", "mentalroutines.com"].flatMap((domain) =>
+        [domain, `www.${domain}`].map((host) => ({
+          source: "/:path*",
+          has: [{ type: "host" as const, value: host }],
+          destination: "https://www.mentalroutine.com/:path*",
+          permanent: true,
+        })),
+      ),
       // Old QuickScan URL → clean URL.
       { source: "/quiz.html", destination: "/quickscan", permanent: true },
       // The QuickScan only starts from "Sound familiar?" on the homepage, where the golfer
