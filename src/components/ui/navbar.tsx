@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "motion/react"
 import { Menu, X, ChevronDown } from "lucide-react"
 import { useLang, Lang } from "@/context/lang-context"
 import { translations } from "@/lib/translations"
+import { metaTrack } from "@/lib/cookie-consent"
 
 const LANG_OPTIONS: { code: Lang; name: string }[] = [
   { code: "en", name: "English"   },
@@ -130,7 +131,7 @@ const Navbar = () => {
   const ebookProps = {
     download: true,
     rel: "nofollow",
-    onClick: () => { if (typeof window !== "undefined" && window.plausible) window.plausible("ebook_download", { props: { lang: ebookLang, source: "nav" } }) },
+    onClick: () => { if (typeof window !== "undefined" && window.plausible) window.plausible("ebook_download", { props: { lang: ebookLang, source: "nav" } }); metaTrack("EbookDownload", { lang: ebookLang }) },
   }
   // The QuickScan always starts from "Sound familiar?" on the homepage, where the golfer
   // ticks the narratives they recognise — so this button goes there, not to the quiz.

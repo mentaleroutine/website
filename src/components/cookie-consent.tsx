@@ -1,22 +1,31 @@
 "use client";
 
-// Cookie notice (in the root layout, so on every page). Microsoft Clarity is only loaded after "Accept".
+// Cookie notice (in the root layout, so on every page). Microsoft Clarity and the Meta Pixel (when META_PIXEL_ID is
+// set, src/lib/cookie-consent.ts) are only loaded after "Accept".
 // Declining is exactly as easy as accepting: two buttons of the same size and the same style.
 // The notice sits at the bottom without blocking the page; if a page has a fixed bar at the bottom
 // (marked with data-sticky-bottom, e.g. the mobile button on /teams) the notice moves up above it.
 import React, { useCallback, useEffect, useState } from "react";
-import { OPEN_EVENT, loadClarity, readConsent, removeClarity, writeConsent, type ConsentChoice } from "@/lib/cookie-consent";
+import { usePathname } from "next/navigation";
+import {
+  META_PIXEL_ID, OPEN_EVENT, loadClarity, loadMetaPixel, metaTrack, readConsent, removeClarity, removeMetaPixel, writeConsent,
+  type ConsentChoice,
+} from "@/lib/cookie-consent";
 
 type CLang = "nl" | "en";
 const TEXT: Record<CLang, { title: string; body: string; privacy: string; decline: string; accept: string; settings: string }> = {
   nl: {
     title: "Cookies",
-    body: "We gebruiken Microsoft Clarity om te zien hoe de site wordt gebruikt. Clarity plaatst daarvoor cookies. We laden Clarity alleen als jij dat goed vindt. Onze gewone statistieken werken zonder cookies.",
+    body: META_PIXEL_ID
+      ? "We gebruiken Microsoft Clarity om te zien hoe de site wordt gebruikt, en de Meta Pixel om onze advertenties op Facebook en Instagram te meten en ze opnieuw te tonen aan bezoekers van deze site. Beide plaatsen cookies. We laden ze alleen als jij dat goed vindt. Onze gewone statistieken werken zonder cookies."
+      : "We gebruiken Microsoft Clarity om te zien hoe de site wordt gebruikt. Clarity plaatst daarvoor cookies. We laden Clarity alleen als jij dat goed vindt. Onze gewone statistieken werken zonder cookies.",
     privacy: "Privacyverklaring", decline: "Weigeren", accept: "Accepteren", settings: "Cookie-instellingen",
   },
   en: {
     title: "Cookies",
-    body: "We use Microsoft Clarity to see how the site is used. Clarity sets cookies for that. We only do so if you agree. Our regular statistics work without cookies.",
+    body: META_PIXEL_ID
+      ? "We use Microsoft Clarity to see how the site is used, and the Meta Pixel to measure our ads on Facebook and Instagram and to show them again to visitors of this site. Both set cookies. We only load them if you agree. Our regular statistics work without cookies."
+      : "We use Microsoft Clarity to see how the site is used. Clarity sets cookies for that. We only do so if you agree. Our regular statistics work without cookies.",
     privacy: "Privacy Statement", decline: "Decline", accept: "Accept", settings: "Cookie settings",
   },
 };
@@ -62,10 +71,18 @@ export function CookieConsent() {
   const T = TEXT[lang];
   const [open, setOpen] = useState(false);
   const offset = useStickyOffset(open);
+  const pathname = usePathname();
+  const firstPath = React.useRef(true);
+
+  // Page views after client-side navigation (the first one is counted when the pixel loads).
+  useEffect(() => {
+    if (firstPath.current) { firstPath.current = false; return; }
+    metaTrack("PageView", undefined, false);
+  }, [pathname]);
 
   useEffect(() => {
     const choice = readConsent();
-    if (choice === "granted") loadClarity();
+    if (choice === "granted") { loadClarity(); loadMetaPixel(); }
     if (choice === null) setOpen(true);
     const reopen = () => setOpen(true);
     window.addEventListener(OPEN_EVENT, reopen);
@@ -74,7 +91,7 @@ export function CookieConsent() {
 
   const choose = useCallback((choice: ConsentChoice) => {
     writeConsent(choice);
-    if (choice === "granted") loadClarity(); else removeClarity();
+    if (choice === "granted") { loadClarity(); loadMetaPixel(); } else { removeClarity(); removeMetaPixel(); }
     setOpen(false);
   }, []);
 

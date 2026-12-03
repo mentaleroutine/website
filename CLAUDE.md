@@ -121,6 +121,13 @@
   direct downloaden, geen pagina, geen opt-in. Plausible-event `ebook_download{lang,source}` (goal in Plausible aanmaken).
   Stand: portal, beheerpagina, blok "E-book-downloads". Nieuwe versie van het e-book: alleen de PDF in `public/ebook/` vervangen
   (zelfde bestandsnaam).
+- **Meta Pixel (3-12-2026, Berend, voor retargeting van Facebook/Instagram-advertenties)**: ingebouwd maar UIT zolang
+  `META_PIXEL_ID` in `src/lib/cookie-consent.ts` leeg is (en `MR_META_PIXEL_ID` in `public/quiz.html`: beide gelijk houden).
+  Laadt alleen na "Accepteren" in de cookiemelding, samen met Clarity; met een ID gaat de toestemmingsversie naar 2 (`v` in
+  `mr_cookie_consent`), zodat wie eerder alleen voor Clarity ja zei opnieuw wordt gevraagd. Weigeren = `fbq('consent','revoke')` +
+  `_fbp`/`_fbc` weg. Events: PageView (ook bij navigatie binnen de app), `EbookDownload` (menu), in de QuickScan
+  `QuickScanStart`, `QuickScanComplete` en standaard-event `Lead` bij de opt-in. Aanzetten: ID invullen op beide plekken + de
+  privacyverklaring (`legal-text.ts`, door Berend goed te keuren) en `scripts/e2e/legal-check.js`/`cookie-check.js` bijwerken.
 - **Testen:** `scripts/e2e/funnel-check.js` (Playwright, 56 controles incl. `/samples`, portal geblokkeerd) — draai dit na elke
   wijziging aan quiz.html / homepage / navbar / redirects (lege-QuickScan-incident 15-10-2026).
 - Lokale typecheck: de geneste kopie `Claude website MR 01/Claude website MR 01/` (untracked) geeft
