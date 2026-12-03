@@ -12,6 +12,14 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
+      // The free e-book downloads straight away instead of opening in the browser (menu item, 3 December 2026).
+      {
+        source: "/ebook/:file*",
+        headers: [
+          { key: "Content-Disposition", value: "attachment" },
+          { key: "X-Robots-Tag", value: "noindex" },
+        ],
+      },
     ];
   },
   async rewrites() {

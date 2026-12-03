@@ -113,6 +113,14 @@
   de melding opnieuw. Weigeren en accepteren: even grote, gelijke knoppen. Vaste balk onderaan een pagina =
   `data-sticky-bottom` (de melding schuift erboven). Plausible ongewijzigd. Test: `node scripts/e2e/cookie-check.js
   http://localhost:3123` (47 controles); de andere e2e-scripts zetten de keuze vooraf. Sessieverslag §10.10.
+- **Gratis e-book (3-12-2026, Berend)**: menu-item "Gratis e-book" (NL) / "Free e-book" (andere talen; DE/FR/ES vertaald label) in de navbar,
+  desktop en mobiel. Link `/api/ebook?lang=nl|en&source=nav` (`src/app/api/ebook/route.ts`): telt de download in de portal
+  (`POST /api/public/ebook-download`, header `X-Pro-Application-Key` = `PRO_APPLICATION_SECRET`, timeout 1,5 s, bots en
+  linkvoorbeelden niet) en stuurt met 302 door naar `public/ebook/Mentale_Routine_voor_Golf.pdf` (nl) of
+  `Mental_Routine_for_Golf.pdf` (alle andere talen). `next.config.ts` serveert `/ebook/*` met `Content-Disposition: attachment`:
+  direct downloaden, geen pagina, geen opt-in. Plausible-event `ebook_download{lang,source}` (goal in Plausible aanmaken).
+  Stand: portal, beheerpagina, blok "E-book-downloads". Nieuwe versie van het e-book: alleen de PDF in `public/ebook/` vervangen
+  (zelfde bestandsnaam).
 - **Testen:** `scripts/e2e/funnel-check.js` (Playwright, 56 controles incl. `/samples`, portal geblokkeerd) — draai dit na elke
   wijziging aan quiz.html / homepage / navbar / redirects (lege-QuickScan-incident 15-10-2026).
 - Lokale typecheck: de geneste kopie `Claude website MR 01/Claude website MR 01/` (untracked) geeft

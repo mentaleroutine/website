@@ -110,6 +110,7 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false)
   const { lang } = useLang()
   const t = translations[lang].nav
+  const ebookLang = lang === "nl" ? "nl" : "en"
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -122,7 +123,15 @@ const Navbar = () => {
     { label: t.howItWorks,   href: "/#how-it-works" },
     { label: t.faq,          href: "/#faq"          },
     { label: t.contact,      href: "/#contact"      },
-  ]
+    // Free e-book (3 December 2026): downloads the PDF straight away, Dutch for nl, English for every other
+    // language. /api/ebook counts the download in the portal and sends the browser on to the file.
+    { label: t.ebook,        href: `/api/ebook?lang=${ebookLang}&source=nav`, ebook: true },
+  ] as { label: string; href: string; ebook?: boolean }[]
+  const ebookProps = {
+    download: true,
+    rel: "nofollow",
+    onClick: () => { if (typeof window !== "undefined" && window.plausible) window.plausible("ebook_download", { props: { lang: ebookLang, source: "nav" } }) },
+  }
   // The QuickScan always starts from "Sound familiar?" on the homepage, where the golfer
   // ticks the narratives they recognise — so this button goes there, not to the quiz.
   const quickscanHref = "/#recognise"
@@ -153,6 +162,7 @@ const Navbar = () => {
             <a
               key={item.label}
               href={item.href}
+              {...(item.ebook ? ebookProps : {})}
               className="px-3 py-1.5 text-xs font-medium text-green-300/60 hover:text-green-100 transition-colors duration-200 rounded-lg hover:bg-white/5 whitespace-nowrap"
             >
               {item.label}
@@ -213,8 +223,9 @@ const Navbar = () => {
                 <motion.a
                   key={item.label}
                   href={item.href}
+                  {...(item.ebook ? { download: true, rel: "nofollow" } : {})}
                   className="text-xl text-green-100 font-medium hover:text-amber-300 transition-colors"
-                  onClick={() => setIsOpen(false)}
+                  onClick={() => { setIsOpen(false); if (item.ebook) ebookProps.onClick() }}
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.07 + 0.1 }}

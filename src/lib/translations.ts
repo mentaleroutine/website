@@ -5,7 +5,7 @@ export type Lang = "en" | "nl" | "de" | "fr" | "es";
 // NL/DE/FR/ES are full translated objects — the structure must stay identical.
 // ─────────────────────────────────────────────────────────────────
 const en = {
-    nav: { howItWorks: "How it works", faq: "FAQ", contact: "Contact", cta: "Free QuickScan", openMenu: "Open menu", closeMenu: "Close menu", selectLang: "Select language", skipToContent: "Skip to content" },
+    nav: { howItWorks: "How it works", faq: "FAQ", contact: "Contact", ebook: "Free e-book", cta: "Free QuickScan", openMenu: "Open menu", closeMenu: "Close menu", selectLang: "Select language", skipToContent: "Skip to content" },
     home: {
       hero: {
         badge: "Free MentalRoutine QuickScan",
@@ -226,7 +226,7 @@ export const translations = {
   // DUTCH
   // ─────────────────────────────────────────────────────────────────
   nl: {
-    nav: { howItWorks: "Hoe het werkt", faq: "FAQ", contact: "Contact", cta: "Gratis QuickScan", openMenu: "Menu openen", closeMenu: "Menu sluiten", selectLang: "Taal kiezen", skipToContent: "Ga naar inhoud" },
+    nav: { howItWorks: "Hoe het werkt", faq: "FAQ", contact: "Contact", ebook: "Gratis e-book", cta: "Gratis QuickScan", openMenu: "Menu openen", closeMenu: "Menu sluiten", selectLang: "Taal kiezen", skipToContent: "Ga naar inhoud" },
     home: {
       hero: {
         badge: "Gratis MentalRoutine QuickScan",
@@ -444,7 +444,7 @@ export const translations = {
   // (enforced by `satisfies Record<Lang, Translation>` below).
   // ─────────────────────────────────────────────────────────────────
   de: {
-    nav: { howItWorks: "So funktioniert's", faq: "FAQ", contact: "Kontakt", cta: "Kostenloser QuickScan", openMenu: "Menü öffnen", closeMenu: "Menü schließen", selectLang: "Sprache wählen", skipToContent: "Zum Inhalt springen" },
+    nav: { howItWorks: "So funktioniert's", faq: "FAQ", contact: "Kontakt", ebook: "Kostenloses E-Book", cta: "Kostenloser QuickScan", openMenu: "Menü öffnen", closeMenu: "Menü schließen", selectLang: "Sprache wählen", skipToContent: "Zum Inhalt springen" },
     home: {
       hero: {
         badge: "Kostenloser MentalRoutine QuickScan",
@@ -658,7 +658,7 @@ export const translations = {
         footer: { tagline: "Die mentale Routine für jeden Schlag.", copyright: "© 2026 MentalRoutine.com · Alle Rechte vorbehalten", teachingPro: "Teaching Professional? Sieh dir das kostenlose Pro Program an →", socialLabel: "Folge uns", quizLink: "Kostenloser QuickScan", methodology: "Die Methodik", assessment: "Das vollständige Assessment", quoteText: "Mentales Golf ist kein Talent — es ist eine Fähigkeit.", quoteAuthor: "— Henk de Jong", methodBy: "Eine Initiative von Henk de Jong", menuLabel: "Menü" },
 },
   fr: {
-    nav: { howItWorks: "Comment ça marche", faq: "FAQ", contact: "Contact", cta: "QuickScan gratuit", openMenu: "Ouvrir le menu", closeMenu: "Fermer le menu", selectLang: "Choisir la langue", skipToContent: "Aller au contenu" },
+    nav: { howItWorks: "Comment ça marche", faq: "FAQ", contact: "Contact", ebook: "E-book gratuit", cta: "QuickScan gratuit", openMenu: "Ouvrir le menu", closeMenu: "Fermer le menu", selectLang: "Choisir la langue", skipToContent: "Aller au contenu" },
     home: {
       hero: {
         badge: "QuickScan MentalRoutine gratuit",
@@ -872,7 +872,7 @@ export const translations = {
         footer: { tagline: "La routine mentale pour chaque coup.", copyright: "© 2026 MentalRoutine.com · Tous droits réservés", teachingPro: "Enseignant PGA ? Découvrez le Pro Program gratuit →", socialLabel: "Suivez-nous", quizLink: "QuickScan gratuit", methodology: "La méthodologie", assessment: "L'assessment complet", quoteText: "Le golf mental n'est pas un talent — c'est une compétence.", quoteAuthor: "— Henk de Jong", methodBy: "Une initiative de Henk de Jong", menuLabel: "Menu" },
 },
   es: {
-    nav: { howItWorks: "Cómo funciona", faq: "Preguntas", contact: "Contacto", cta: "QuickScan gratis", openMenu: "Abrir menú", closeMenu: "Cerrar menú", selectLang: "Seleccionar idioma", skipToContent: "Saltar al contenido" },
+    nav: { howItWorks: "Cómo funciona", faq: "Preguntas", contact: "Contacto", ebook: "E-book gratis", cta: "QuickScan gratis", openMenu: "Abrir menú", closeMenu: "Cerrar menú", selectLang: "Seleccionar idioma", skipToContent: "Saltar al contenido" },
     home: {
       hero: {
         badge: "QuickScan MentalRoutine gratuito",
