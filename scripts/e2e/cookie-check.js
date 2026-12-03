@@ -1,7 +1,8 @@
 // Controle van de cookiemelding in een echte browser (Chromium): Microsoft Clarity wordt alleen geladen na
 // "Accepteren"; weigeren is even makkelijk; de keuze staat in localStorage (geen cookie); via "Cookie-instellingen"
 // is ze te wijzigen; op een telefoon blijft de vaste knop op /teams te bedienen.
-// Verzoeken naar clarity.ms worden onderschept (er gaat niets naar Microsoft) en geteld.
+// Verzoeken naar clarity.ms en naar Meta (connect.facebook.net, facebook.com/tr) worden onderschept (er gaat niets
+// naar Microsoft of Meta) en geteld. Sinds 3-12-2026 laadt "Accepteren" ook de Meta Pixel (toestemmingsversie 2).
 //   node cookie-check.js [basis-url]
 const { chromium } = require("playwright");
 
@@ -13,8 +14,11 @@ async function nieuw(browser, viewport = { width: 1366, height: 900 }) {
   const ctx = await browser.newContext({ viewport, reducedMotion: "reduce" });
   const page = await ctx.newPage();
   const clarity = [];
+  const meta = [];
   await page.route(/clarity\.ms/, (r) => { clarity.push(r.request().url()); r.fulfill({ status: 200, contentType: "application/javascript", body: "/* clarity onderschept */" }); });
+  await page.route(/connect\.facebook\.net|facebook\.com\/tr/, (r) => { meta.push(r.request().url()); r.fulfill({ status: 200, contentType: "application/javascript", body: "/* meta onderschept */" }); });
   await page.route(/portal\.mentalroutine\.com/, (r) => r.abort());
+  page.__meta = meta;
   return { ctx, page, clarity };
 }
 const keuze = (page) => page.evaluate(() => { try { return JSON.parse(localStorage.getItem("mr_cookie_consent") || "null"); } catch { return "kapot"; } });
@@ -30,9 +34,10 @@ const open = async (page, url) => { await page.goto(url, { waitUntil: "networkid
   const melding = page.locator("#cookie-notice");
   ok(await melding.isVisible(), "bij een eerste bezoek staat de melding er");
   ok(clarity.length === 0, `zonder keuze is er geen verzoek naar clarity.ms (${clarity.length})`);
+  ok(page.__meta.length === 0, `zonder keuze is er geen verzoek naar Meta (${page.__meta.length})`);
   ok((await keuze(page)) === null, "er is nog geen keuze bewaard");
   const tekst = await melding.innerText();
-  ok(/^cookies/i.test(tekst.trim()) && tekst.includes("We gebruiken Microsoft Clarity om te zien hoe de site wordt gebruikt. Clarity plaatst daarvoor cookies. We laden Clarity alleen als jij dat goed vindt. Onze gewone statistieken werken zonder cookies."), "NL: kop en tekst van de melding");
+  ok(/^cookies/i.test(tekst.trim()) && tekst.includes("We gebruiken Microsoft Clarity om te zien hoe de site wordt gebruikt, en de Meta Pixel om onze advertenties op Facebook en Instagram te meten en ze opnieuw te tonen aan bezoekers van deze site. Beide plaatsen cookies. We laden ze alleen als jij dat goed vindt. Onze gewone statistieken werken zonder cookies."), "NL: kop en tekst van de melding");
   ok((await page.locator("#cookie-privacy").innerText()) === "Privacyverklaring" && (await page.locator("#cookie-privacy").getAttribute("href")) === "/privacy?lang=nl", "NL: link naar de privacyverklaring, met de taal");
   ok((await page.locator("#cookie-decline").innerText()) === "Weigeren" && (await page.locator("#cookie-accept").innerText()) === "Accepteren", "NL: knoppen Weigeren en Accepteren");
   const a = await page.locator("#cookie-decline").boundingBox(), b = await page.locator("#cookie-accept").boundingBox();
@@ -94,7 +99,7 @@ const open = async (page, url) => { await page.goto(url, { waitUntil: "networkid
   ({ ctx, page, clarity } = await nieuw(browser));
   await open(page, `${BASE}/?lang=en`);
   const en = await page.locator("#cookie-notice").innerText();
-  ok(en.includes("We use Microsoft Clarity to see how the site is used. Clarity sets cookies for that. We only do so if you agree. Our regular statistics work without cookies."), "EN: tekst van de melding");
+  ok(en.includes("We use Microsoft Clarity to see how the site is used, and the Meta Pixel to measure our ads on Facebook and Instagram and to show them again to visitors of this site. Both set cookies. We only load them if you agree. Our regular statistics work without cookies."), "EN: tekst van de melding");
   ok((await page.locator("#cookie-decline").innerText()) === "Decline" && (await page.locator("#cookie-accept").innerText()) === "Accept" && (await page.locator("#cookie-privacy").innerText()) === "Privacy Statement" && (await page.locator("#cookie-privacy").getAttribute("href")) === "/privacy?lang=en", "EN: Decline / Accept / Privacy Statement");
   ok((await page.locator("#footer-legal [data-cookie-settings]").innerText()) === "Cookie settings", "EN: Cookie settings in de footer");
   await open(page, `${BASE}/?lang=de`);
@@ -147,18 +152,23 @@ const open = async (page, url) => { await page.goto(url, { waitUntil: "networkid
   ok(clarity.length === 0, "QuickScan zonder keuze: geen Clarity");
   await page.evaluate(() => localStorage.setItem("mr_cookie_consent", JSON.stringify({ choice: "denied", date: new Date().toISOString() })));
   await open(page, `${BASE}/quickscan?start=1&lang=nl&route=P1`);
-  ok(clarity.length === 0, "QuickScan na weigeren: geen Clarity");
+  ok(clarity.length === 0 && page.__meta.length === 0, "QuickScan na weigeren: geen Clarity, geen Meta");
   await page.evaluate(() => localStorage.setItem("mr_cookie_consent", JSON.stringify({ choice: "granted", date: new Date().toISOString() })));
   await open(page, `${BASE}/quickscan?start=1&lang=nl&route=P1`);
+  ok(clarity.length === 0 && page.__meta.length === 0, "QuickScan met een ja van voor de pixel (zonder versie): geen Clarity, geen Meta");
+  await page.evaluate(() => localStorage.setItem("mr_cookie_consent", JSON.stringify({ choice: "granted", v: 2, date: new Date().toISOString() })));
+  await open(page, `${BASE}/quickscan?start=1&lang=nl&route=P1`);
   ok(clarity.length === 1, "QuickScan na accepteren: Clarity wordt geladen");
+  ok(page.__meta.some((u) => /fbevents\.js/.test(u)), "QuickScan na accepteren: de Meta Pixel wordt geladen");
+  ok((await page.evaluate(() => JSON.stringify((window.fbq && window.fbq.queue || []).map((a) => Array.from(a).slice(0, 2))))).includes('["init","1527146412668823"]'), "QuickScan: pixel 1527146412668823 gestart");
   await ctx.close();
 
   // ── 6. De privacyverklaring zegt hetzelfde ─────────────────────────────────
   console.log("\n== privacyverklaring");
   ({ ctx, page, clarity } = await nieuw(browser));
   for (const [lang, zinnen] of [
-    ["nl", ["Dat gebeurt alleen als je daar toestemming voor geeft in de cookiemelding. Zonder toestemming laden we Clarity niet.", "Je kunt je keuze altijd wijzigen via 'Cookie-instellingen' onderaan de pagina.", "Gerechtvaardigd belang voor statistieken zonder cookies; toestemming voor Microsoft Clarity"]],
-    ["en", ["That only happens if you give consent for it in the cookie notice. Without consent we do not load Clarity.", "You can always change your choice through 'Cookie settings' at the bottom of the page.", "Legitimate interest for statistics without cookies; consent for Microsoft Clarity"]],
+    ["nl", ["Dat gebeurt alleen als je daar toestemming voor geeft in de cookiemelding. Zonder toestemming laden we Clarity niet.", "Je kunt je keuze altijd wijzigen via 'Cookie-instellingen' onderaan de pagina.", "Gerechtvaardigd belang voor statistieken zonder cookies; toestemming voor Microsoft Clarity", "Dat gebeurt alleen als je toestemming geeft in de cookiemelding. Voor het verzamelen en doorsturen van deze gegevens zijn wij en Meta samen verantwoordelijk", "Meta Platforms Ireland"]],
+    ["en", ["That only happens if you give consent for it in the cookie notice. Without consent we do not load Clarity.", "You can always change your choice through 'Cookie settings' at the bottom of the page.", "Legitimate interest for statistics without cookies; consent for Microsoft Clarity", "That only happens if you give consent in the cookie notice. We and Meta are jointly responsible for collecting and passing on this data", "Meta Platforms Ireland"]],
   ]) {
     await open(page, `${BASE}/privacy?lang=${lang}`);
     const t = await page.locator("article").innerText();

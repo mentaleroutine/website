@@ -11,11 +11,11 @@ const ok = (cond, wat) => { console.log(cond ? "  ok  " : "  FOUT", wat); if (!c
 const DOC = {
   privacy: {
     nl: { h1: "Privacyverklaring", titel: "Privacyverklaring | MentalRoutine", koppen: 12, ander: "Algemene voorwaarden",
-          zinnen: ["Versie 15 november 2026", "Innerprompt B.V.", "Meerlosebaan 12, 5971 NW Grubbenvorst", "KvK 42076580", "support@mentalroutine.com",
+          zinnen: ["Versie 3 december 2026", "Innerprompt B.V.", "Meerlosebaan 12, 5971 NW Grubbenvorst", "KvK 42076580", "support@mentalroutine.com",
                    "1. In het kort", "6. Bedrijven die voor ons gegevens verwerken", "12. Wijzigingen", "Het tweede is vrijwillig", "Autoriteit Persoonsgegevens",
                    "Bij een verschil tussen de Nederlandse en de Engelse tekst geldt de Nederlandse."] },
     en: { h1: "Privacy Statement", titel: "Privacy Statement | MentalRoutine", koppen: 12, ander: "Terms and Conditions",
-          zinnen: ["Version 15 November 2026", "Innerprompt B.V.", "Meerlosebaan 12, 5971 NW Grubbenvorst", "42076580", "support@mentalroutine.com",
+          zinnen: ["Version 3 December 2026", "Innerprompt B.V.", "Meerlosebaan 12, 5971 NW Grubbenvorst", "42076580", "support@mentalroutine.com",
                    "1. In short", "6. Companies that process data for us", "12. Changes", "The second is voluntary", "team question", "annex for the pro", "team link",
                    "If the Dutch and English texts differ, the Dutch text prevails."] },
   },
@@ -63,10 +63,10 @@ const DOC = {
           const tab = page.locator("#verwerkers");
           await tab.scrollIntoViewIfNeeded();
           const box = await tab.boundingBox();
-          ok(await tab.isVisible() && (await tab.locator("tbody tr").count()) === 7 && (await page.locator("#doelen tbody tr").count()) === 8, "tabel met verwerkers zichtbaar (7 rijen) en tabel met doelen (8 rijen)");
+          ok(await tab.isVisible() && (await tab.locator("tbody tr").count()) === 8 && (await page.locator("#doelen tbody tr").count()) === 9, "tabel met verwerkers zichtbaar (8 rijen) en tabel met doelen (9 rijen)");
           ok(!!box && box.x >= 0 && box.x + box.width <= viewport.width + 1, `de tabel past binnen het scherm (${box ? Math.round(box.x + box.width) : "?"} van ${viewport.width}px)`);
           const tabTekst = await tab.innerText();
-          ok(["Amazon Web Services", "OpenAI", "Lemon Squeezy", "Vercel", "Resend", "Plausible Analytics", "Microsoft (Clarity)"].every((b) => tabTekst.includes(b)), "alle zeven verwerkers staan in de tabel");
+          ok(["Amazon Web Services", "OpenAI", "Lemon Squeezy", "Vercel", "Resend", "Plausible Analytics", "Microsoft (Clarity)", "Meta Platforms Ireland"].every((b) => tabTekst.includes(b)), "alle acht verwerkers staan in de tabel");
         }
         const breed = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         ok(breed <= 1, `geen horizontaal scrollen (${breed}px)`);

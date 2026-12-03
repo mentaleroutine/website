@@ -13,7 +13,7 @@ export const CLARITY_ID = "w8rr4hfxpz";
 // Meta Pixel (3 December 2026, Berend: retargeting for Facebook/Instagram ads). Loaded under the same consent as
 // Clarity. Empty = switched off: nothing of Meta loads and the notice does not mention it. Setting an ID raises the
 // consent version, so visitors who accepted before (Clarity only) are asked again.
-export const META_PIXEL_ID = "";
+export const META_PIXEL_ID = "1527146412668823";
 export const CONSENT_VERSION = META_PIXEL_ID ? 2 : 1;
 
 export type ConsentChoice = "granted" | "denied";
