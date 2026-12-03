@@ -125,7 +125,8 @@
   `META_PIXEL_ID` in `src/lib/cookie-consent.ts` leeg is (en `MR_META_PIXEL_ID` in `public/quiz.html`: beide gelijk houden).
   Laadt alleen na "Accepteren" in de cookiemelding, samen met Clarity; met een ID gaat de toestemmingsversie naar 2 (`v` in
   `mr_cookie_consent`), zodat wie eerder alleen voor Clarity ja zei opnieuw wordt gevraagd. Weigeren = `fbq('consent','revoke')` +
-  `_fbp`/`_fbc` weg. Events: PageView (ook bij navigatie binnen de app), `EbookDownload` (menu), in de QuickScan
+  `_fbp`/`_fbc` weg. **AAN sinds 3-12-2026: pixel 1527146412668823** (dataset "MentalRoutine"; privacyverklaring versie
+  3-12-2026 goedgekeurd door Berend; automatische geavanceerde matching UIT laten). Events: PageView (ook bij navigatie binnen de app), `EbookDownload` (menu), in de QuickScan
   `QuickScanStart`, `QuickScanComplete` en standaard-event `Lead` bij de opt-in. Aanzetten: ID invullen op beide plekken + de
   privacyverklaring (`legal-text.ts`, door Berend goed te keuren) en `scripts/e2e/legal-check.js`/`cookie-check.js` bijwerken.
 - **Testen:** `scripts/e2e/funnel-check.js` (Playwright, 56 controles incl. `/samples`, portal geblokkeerd) — draai dit na elke
