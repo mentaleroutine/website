@@ -48,6 +48,7 @@ const inView = (page, sel) =>
     await page.locator("#hero a", { hasText: "Take the free QuickScan" }).click();
     await page.waitForURL(/\/quickscan/);
     await page.waitForTimeout(800);
+    check("desktop: full explanation on the tee", (await page.locator(".quiz-intro").innerText()).includes("40 short statements"));
     check("hero CTA opens the tee screen", (await page.locator(".tee-page").count()) === 1 && (await page.locator("#quiz-progress-label").textContent()) === "On the tee");
     check("no page errors (homepage)", errors.length === 0, errors.join(" | "));
     await page.goto(BASE + "/?route=P4.2", { waitUntil: "networkidle" });
@@ -100,9 +101,10 @@ const inView = (page, sel) =>
     await page.waitForTimeout(800);
     check(`[${lang}] /quickscan stays on /quickscan and opens the tee`, page.url().includes("/quickscan") && (await page.locator(".tee-page").count()) === 1, page.url());
     const intro = await page.locator(".quiz-intro").innerText();
-    check(`[${lang}] explanation on the tee`, lang === "nl"
-      ? intro.includes("40 korte stellingen") && intro.includes("5 minuten") && intro.includes("zonder e-mailadres") && intro.includes("e-book")
-      : intro.includes("40 short statements") && intro.includes("5 minutes") && intro.includes("without giving an email address") && intro.includes("e-book"), intro);
+    check(`[${lang}] phone: short explanation on the tee (2 sentences)`, lang === "nl"
+      ? intro.includes("5 minuten") && intro.includes("zonder e-mailadres") && intro.includes("e-book") && !intro.includes("40 korte stellingen")
+      : intro.includes("5 minutes") && intro.includes("without giving an email address") && intro.includes("e-book") && !intro.includes("40 short statements"), intro);
+    check(`[${lang}] phone: first statement visible without scrolling`, await inView(page, ".tee-item"));
     check(`[${lang}] instruction above the list`, (await page.locator(".tee-instr").innerText()).includes(lang === "nl" ? "minstens één" : "at least one"));
     check(`[${lang}] 12 statements, none ticked`, (await page.locator(".tee-item input").count()) === 12 && (await page.locator(".tee-item input:checked").count()) === 0);
     const teeW = await page.evaluate(() => [window.innerWidth, document.documentElement.scrollWidth]);

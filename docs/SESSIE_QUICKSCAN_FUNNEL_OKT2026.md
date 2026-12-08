@@ -779,10 +779,12 @@ de code (één vinkje was genoeg), maar was precies dat: de knop werd pas zichtb
   in 3 blokken (NL/EN, uit `narratives.ts`), en de knop vast onderin beeld; zolang er niets is aangevinkt zegt de knop zelf "Vink er
   minstens één aan", daarna "Naar Hole 1 →" met "N aangevinkt". Een route uit de URL staat vooraf aangevinkt en houdt zijn
   subroute. Hole 1 heeft "← Op de tee". Taalwissel op de tee werkt. Events `narrative_click`, `quiz_tee_done`.
+- **Telefoon (≤600px): korte uitleg** van twee zinnen (5 minuten · score meteen zonder e-mailadres · rapport + e-book gratis per
+  mail; `introShort`), zodat de eerste zinnen om aan te vinken al op het eerste scherm staan; op de computer de volledige uitleg.
 - **Homepage**: sectie `#recognise` weg; hero/sticky/slot/footer/navbar en `/methodology`/`/samples` → `quickscanUrl(lang, route)`;
   de voorbeeldrapporten-link staat nu stil onder de heroknop.
 - Tests: `funnel-check.js` (homepage-knoppen, tee: minstens één, knop zichtbaar op 375×667 ook na scrollen, volgorde van de route,
   terug naar de tee, 12 zinnen, niet breder dan het scherm), `cookie-check.js` (pagina erachter = heroknop); `teams-check.js` en
-  `legal-check.js` ongewijzigd geslaagd. Telefoon (iPhone 13): tee = 2,7 schermen.
+  `legal-check.js` ongewijzigd geslaagd. Telefoon (iPhone 13): tee = 2,5 schermen, eerste twee zinnen zichtbaar zonder scrollen.
 **Om te volgen**: het aandeel opt-ins na afronden (was ± 25%) in Plausible (`quiz_complete` → `quiz_optin`).
 

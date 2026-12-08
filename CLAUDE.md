@@ -23,7 +23,7 @@
 - **Alle CTA's → `/quickscan`** (hero, slot, sticky, footer, navbar op elke pagina, `/methodology`, `/samples`) via
   `quickscanUrl(lang, route)`. CTA's vuren `cta_click{source}`.
 - **QuickScan-tee** (`public/quiz.html`, `renderTee`, 8-12-2026): eerste scherm = "Op de tee · Welke hiervan herken
-  jij?": uitleg (`.quiz-intro`), opdracht "minstens één", de 12 narratives (NL/EN, kopie van `narratives.ts` in
+  jij?": uitleg (`.quiz-intro`; op een telefoon de korte versie `introShort`), opdracht "minstens één", de 12 narratives (NL/EN, kopie van `narratives.ts` in
   `TEE_GROUPS`; **wijzig je een zin in narratives.ts, dan ook daar**), knop plakt onderin (`.tee-nav`, sticky) en zegt
   zelf "Vink er minstens één aan" zolang er niets is aangevinkt. Bij "Naar Hole 1" wordt `MR_ROUTE` = de vinkjes in
   klikvolgorde; een route uit de URL staat vooraf aangevinkt en houdt zijn subroute (`P4.2`). Hole 1 heeft een knop
