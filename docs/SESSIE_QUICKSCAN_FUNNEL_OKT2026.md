@@ -792,6 +792,8 @@ de code (één vinkje was genoeg), maar was precies dat: de knop werd pas zichtb
 (onderaan het bestand) de QuickScan startte. Opgelost: (1) inline script + CSS in `<head>` (`html.mr-auto`) verbergt de landing en
 toont het QuickScan-kader vóór de eerste weergave (behalve met `?start=0`; `startQuiz` haalt de class weg, bij een mislukte start komt
 de landing alsnog); (2) lettertypen niet meer via Google Fonts maar zelf (`public/fonts/quickscan/`, 4 latin-woff2, OFL, `preload`,
-cache 30 dagen in `next.config.ts`). Meetscript: `scripts/e2e/speed-check.js`. Cijfers na de wijziging: zie hieronder.
+cache 30 dagen in `next.config.ts`). Meetscript: `scripts/e2e/speed-check.js`. **Na (live, zelfde meting)**: eerste tekst 1,0 s (was 1,8) · LCP 1,0 s (was 3,4) · tee klaar
+2,1 s (was 4,2) · **CLS 0,00** (was 1,0) · 165 kB / 6 bestanden (was 199 kB / 8); geen verzoeken meer naar Google. De oude landing
+komt niet meer in beeld; `?start=0` toont haar nog. Eerste run telkens trager (koude cache bij Vercel, ±2,8 s serverantwoord).
 **Om te volgen**: het aandeel opt-ins na afronden (was ± 25%) in Plausible (`quiz_complete` → `quiz_optin`).
 
