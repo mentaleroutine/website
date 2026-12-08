@@ -90,8 +90,8 @@ const inView = (page, sel) =>
     check(`[${lang}] /quickscan stays on /quickscan and opens hole 1`, page.url().includes("/quickscan") && (await page.locator("#phase-quiz").isVisible()), page.url());
     const intro = await page.locator(".quiz-intro").innerText();
     check(`[${lang}] explanation under hole 1`, lang === "nl"
-      ? intro.includes("40 korte stellingen") && intro.includes("8 minuten") && intro.includes("zonder e-mailadres") && intro.includes("e-book")
-      : intro.includes("40 short statements") && intro.includes("8 minutes") && intro.includes("without giving an email address") && intro.includes("e-book"), intro);
+      ? intro.includes("40 korte stellingen") && intro.includes("5 minuten") && intro.includes("zonder e-mailadres") && intro.includes("e-book")
+      : intro.includes("40 short statements") && intro.includes("5 minutes") && intro.includes("without giving an email address") && intro.includes("e-book"), intro);
     await page.locator('input[name="intake-geslacht"]').first().check();
     await page.selectOption("#intake-jaar", { index: 30 });
     const hcp = page.locator("#intake-hcp"); await hcp.fill("18"); await hcp.dispatchEvent("input"); await hcp.dispatchEvent("change");

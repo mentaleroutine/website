@@ -293,7 +293,7 @@ NL-trainingsrapporten, leeswijzer); portal `a2e0232` + `15cf73f` (generatiescrip
   | **Sam** | 24.0 | "Een slechte slag gaat mee naar de volgende tee." | Werkgebied: **Acceptatie 5.6** | sterkst Vertrouwen 7.8; op-een-na-laagst Analyse 6.0 |
   | **Chris** | 6.3 | "Scherpe focus, maar een misser kost nog te veel." | Sterkte: **Focus 8.1** · groeikans Acceptatie 4.4 | op-een-na-laagst Transfer 5.2 |
 
-- **2 · Kies een rapport** — QuickScan (gratis, ± 8 min) · Spelersprofiel (het volledige assessment) ·
+- **2 · Kies een rapport** — QuickScan (gratis, ± 5 min) · Spelersprofiel (het volledige assessment) ·
   Trainingsrapport (3 inbegrepen). Op mobiel compacte rijen van één regel (de tag staat dan in de lopende tekst).
 - **Viewer**: de pagina's als afbeeldingen (`<img>`, 1075×1521, eerste 2 eager, rest lazy) + download-link(s):
   QuickScan/trainingsrapport "Download PDF"; profiel "Download het volledige profiel (PDF)" **+ "de leeswijzer die erbij
@@ -761,11 +761,13 @@ en toe een tip per mail (afmelden met één klik); (5) e-book: knop op het bedan
   werd breder dan het scherm (iPhone 13: 439 px op een scherm van 390) en het linkerlabel viel over knop 1. Alleen opmaak, de woorden
   van de vragen en de schaal zijn ongewijzigd. Resultaat op een iPhone: uitslag 3,5 schermen (was 7,2), het aanbod begint op scherm 2,4
   (was 5,3). Getest op iPhone SE (320), iPhone 13 (390) en Pixel 7 (412), NL en EN.
+- **Duur 5 minuten** (besluit opdrachtgever na de preview): overal op de site (5 talen: QuickScan, homepage, methode, voorbeelden,
+  metabeschrijvingen, deelbericht) staat nu "5 minuten" i.p.v. "8 minuten".
 - Portal (`0c37f67`): mail bij het rapport met een e-book-blok (`/api/ebook?…&source=quickscan_mail`) en "geldig t/m
   31 maart 2027"; ook in het QuickScan-rapport zelf.
 - Tests: `funnel-check.js` bijgewerkt (direct Hole 1 + uitleg, geen zijwaarts scrollen op 360 px, alleen 2 stappen bij naam, geen
   printknop, aanbod, e-book-knop); `teams-check.js`, `cookie-check.js` ongewijzigd geslaagd.
 **Zelf te doen (opdrachtgever)**: in Lemon de einddatum van QUICKSCAN10 op 31 maart 2027; de advertentielink op
-`https://www.mentalroutine.com/quickscan` (eventueel met `?utm_source=facebook`); de portal deployen (alleen backend).
+`https://www.mentalroutine.com/quickscan` (eventueel met `?utm_source=facebook`); de portal deployen (alleen backend; gedaan 8-12).
 **Om te volgen**: het aandeel opt-ins na afronden (was ± 25%) in Plausible (`quiz_complete` → `quiz_optin`).
 
