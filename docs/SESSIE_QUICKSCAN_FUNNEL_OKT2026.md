@@ -786,5 +786,12 @@ de code (één vinkje was genoeg), maar was precies dat: de knop werd pas zichtb
 - Tests: `funnel-check.js` (homepage-knoppen, tee: minstens één, knop zichtbaar op 375×667 ook na scrollen, volgorde van de route,
   terug naar de tee, 12 zinnen, niet breder dan het scherm), `cookie-check.js` (pagina erachter = heroknop); `teams-check.js` en
   `legal-check.js` ongewijzigd geslaagd. Telefoon (iPhone 13): tee = 2,5 schermen, eerste twee zinnen zichtbaar zonder scrollen.
+**Laadsnelheid mobiel (8-12-2026)**: gemeten met Playwright, live, 5 runs, instellingen als Google voor een gemiddelde telefoon
+(1,6 Mbit/s, 150 ms, CPU ×4; statistieken/Facebook/portal geblokkeerd). Vóór: eerste tekst 1,8 s · LCP 3,4 s · tee klaar 4,2 s ·
+**CLS 1,0** · 199 kB / 8 bestanden. Oorzaak CLS: de oude QuickScan-landing in quiz.html stond ±1,8 s in beeld voordat het script
+(onderaan het bestand) de QuickScan startte. Opgelost: (1) inline script + CSS in `<head>` (`html.mr-auto`) verbergt de landing en
+toont het QuickScan-kader vóór de eerste weergave (behalve met `?start=0`; `startQuiz` haalt de class weg, bij een mislukte start komt
+de landing alsnog); (2) lettertypen niet meer via Google Fonts maar zelf (`public/fonts/quickscan/`, 4 latin-woff2, OFL, `preload`,
+cache 30 dagen in `next.config.ts`). Meetscript: `scripts/e2e/speed-check.js`. Cijfers na de wijziging: zie hieronder.
 **Om te volgen**: het aandeel opt-ins na afronden (was ± 25%) in Plausible (`quiz_complete` → `quiz_optin`).
 

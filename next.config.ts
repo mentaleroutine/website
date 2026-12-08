@@ -12,6 +12,11 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
+      // QuickScan fonts (self-hosted since 8 Dec 2026): cache for 30 days.
+      {
+        source: "/fonts/quickscan/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }],
+      },
       // The free e-book downloads straight away instead of opening in the browser (menu item, 3 December 2026).
       {
         source: "/ebook/:file*",
