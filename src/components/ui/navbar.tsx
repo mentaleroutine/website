@@ -7,6 +7,7 @@ import { Menu, X, ChevronDown } from "lucide-react"
 import { useLang, Lang } from "@/context/lang-context"
 import { translations } from "@/lib/translations"
 import { metaTrack } from "@/lib/cookie-consent"
+import { quickscanUrl } from "@/lib/quickscan"
 
 const LANG_OPTIONS: { code: Lang; name: string }[] = [
   { code: "en", name: "English"   },
@@ -133,9 +134,8 @@ const Navbar = () => {
     rel: "nofollow",
     onClick: () => { if (typeof window !== "undefined" && window.plausible) window.plausible("ebook_download", { props: { lang: ebookLang, source: "nav" } }); metaTrack("EbookDownload", { lang: ebookLang }) },
   }
-  // The QuickScan always starts from "Sound familiar?" on the homepage, where the golfer
-  // ticks the narratives they recognise — so this button goes there, not to the quiz.
-  const quickscanHref = "/#recognise"
+  // Straight to the QuickScan (dec 2026): its tee screen asks which narratives the golfer recognises.
+  const quickscanHref = quickscanUrl(lang, null)
 
   return (
     <div className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-5">

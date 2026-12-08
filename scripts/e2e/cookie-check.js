@@ -46,7 +46,7 @@ const open = async (page, url) => { await page.goto(url, { waitUntil: "networkid
   ok((await stijl("#cookie-decline")) === (await stijl("#cookie-accept")), "de twee knoppen hebben dezelfde stijl (weigeren is even goed zichtbaar)");
   const vp = page.viewportSize(), mb = await melding.boundingBox();
   ok(mb.height < vp.height * 0.45, `de melding blokkeert de pagina niet (${Math.round(mb.height)}px hoog)`);
-  ok(await page.locator("#recognise input[type=checkbox]").first().isEnabled(), "de pagina erachter blijft te bedienen");
+  ok(await page.locator("#hero a").first().isEnabled(), "de pagina erachter blijft te bedienen");
 
   await page.locator("#cookie-decline").click();
   await page.waitForTimeout(300);
