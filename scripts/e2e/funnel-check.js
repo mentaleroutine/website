@@ -80,13 +80,24 @@ const inView = (page, sel) =>
     await ctx.close();
   }
 
-  // 3. /quickscan without a route redirects to the narratives (language kept)
-  {
-    const { ctx, page } = await newPage(browser, "en-US");
-    await page.goto(BASE + "/quickscan?lang=nl", { waitUntil: "networkidle" });
+  // 3. /quickscan without a route (the ad landing, 8 Dec 2026): straight into hole 1, with the short explanation;
+  //    on a phone the page is never wider than the screen (the 1-10 scale used to stick out)
+  for (const [lang, loc] of [["nl", "nl-NL"], ["en", "en-GB"]]) {
+    const { ctx, page } = await newPage(browser, loc);
+    await page.setViewportSize({ width: 360, height: 780 });
+    await page.goto(BASE + "/quickscan?utm_source=facebook", { waitUntil: "networkidle" });
     await page.waitForTimeout(800);
-    check("/quickscan?lang=nl → /?lang=nl#recognise", page.url().includes("/?lang=nl") && page.url().endsWith("#recognise"), page.url());
-    check("…and the homepage is Dutch", (await page.locator("#recognise h2").innerText()).includes("herken jij"));
+    check(`[${lang}] /quickscan stays on /quickscan and opens hole 1`, page.url().includes("/quickscan") && (await page.locator("#phase-quiz").isVisible()), page.url());
+    const intro = await page.locator(".quiz-intro").innerText();
+    check(`[${lang}] explanation under hole 1`, lang === "nl"
+      ? intro.includes("40 korte stellingen") && intro.includes("8 minuten") && intro.includes("zonder e-mailadres") && intro.includes("e-book")
+      : intro.includes("40 short statements") && intro.includes("8 minutes") && intro.includes("without giving an email address") && intro.includes("e-book"), intro);
+    await page.locator('input[name="intake-geslacht"]').first().check();
+    await page.selectOption("#intake-jaar", { index: 30 });
+    const hcp = page.locator("#intake-hcp"); await hcp.fill("18"); await hcp.dispatchEvent("input"); await hcp.dispatchEvent("change");
+    await page.locator("#quiz-next-btn").click(); await page.waitForTimeout(500);
+    const breed = await page.evaluate(() => [window.innerWidth, document.documentElement.scrollWidth]);
+    check(`[${lang}] phone: hole 2 fits the screen (no sideways scroll)`, breed[1] <= breed[0], breed.join(" / "));
     await ctx.close();
   }
 
@@ -125,11 +136,18 @@ const inView = (page, sel) =>
     const okBands = lang === "nl" ? /^(GROEIPUNT|WERKGEBIED|STERKTE)$/i : /^(GROWTH AREA|WORKING AREA|STRENGTH)$/i;
     check(`[${lang}] phase badges use portal bands`, bands.length === 3 && bands.every((b) => okBands.test(b.trim())), bands.join(","));
     const steps = await page.locator(".domain-bar-name").allInnerTexts();
-    check(`[${lang}] step 8 is Transfer`, steps[7] === "Transfer", steps.join(","));
+    check(`[${lang}] only strongest step + biggest growth opportunity named, the other 6 locked`, steps.length === 3 && /6/.test(steps[2]), steps.join(","));
+    check(`[${lang}] no print button`, (await page.locator(".result-print-btn, [onclick*='print']").count()) === 0);
+    check(`[${lang}] hero button goes to the form`, (await page.locator(".result-hero-cta").getAttribute("href")) === "#optin-h2");
+    check(`[${lang}] PDF preview block hidden`, !(await page.locator(".pdf-preview-section").isVisible()));
     check(`[${lang}] no share buttons`, (await page.locator(".share-buttons, .thanks-share").count()) === 0);
     check(`[${lang}] no sample training report in "what you get"`, (await page.locator('a[href*="sample-training-report"]').count()) === 0);
     const checklist = (await page.locator("#optin-checklist").innerText()).toLowerCase();
     check(`[${lang}] no "exercises tailored to your handicap" promise`, !/oefeningen op maat|exercises tailored/.test(checklist));
+    check(`[${lang}] offer: report, e-book, code until 31 March 2027, tips by email`, lang === "nl"
+      ? /11 pagina/.test(checklist) && /e-book/.test(checklist) && /31 maart 2027/.test(checklist) && /afmelden/.test(checklist)
+      : /11-page/.test(checklist) && /e-book/.test(checklist) && /31 march 2027/.test(checklist) && /unsubscribe/.test(checklist), checklist);
+    check(`[${lang}] e-book button on the thank-you screen`, (await page.locator("#optin-ebook").getAttribute("href")) === `/api/ebook?lang=${lang}&source=quickscan`);
     check(`[${lang}] "already convinced" → /assessment?lang=${lang}`, (await page.locator("#optin-buy-escape").getAttribute("href")) === `/assessment?lang=${lang}`);
     check(`[${lang}] sample link → /samples (QuickScan, new tab)`, (await page.locator("#optin-sample-link").getAttribute("href")) === `/samples?report=quickscan&source=quiz&lang=${lang}` && (await page.locator("#optin-sample-link").getAttribute("target")) === "_blank");
     check(`[${lang}] no page errors (QuickScan)`, errors.length === 0, errors.join(" | "));

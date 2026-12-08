@@ -56,23 +56,8 @@ const nextConfig: NextConfig = {
       ),
       // Old QuickScan URL → clean URL.
       { source: "/quiz.html", destination: "/quickscan", permanent: true },
-      // The QuickScan only starts from "Sound familiar?" on the homepage, where the golfer
-      // ticks the entry narratives they recognise (?route=P1,E2). A visit without a route
-      // (old links, bio links, the old QuickScan landing) goes there first; lang carries over.
-      // Not permanent: browsers must not cache it in case the landing comes back.
-      {
-        source: "/quickscan",
-        missing: [{ type: "query", key: "route" }],
-        has: [{ type: "query", key: "lang", value: "(?<lang>en|nl|de|fr|es)" }],
-        destination: "/?lang=:lang#recognise",
-        permanent: false,
-      },
-      {
-        source: "/quickscan",
-        missing: [{ type: "query", key: "route" }],
-        destination: "/#recognise",
-        permanent: false,
-      },
+      // /quickscan zonder route opent sinds 8-12-2026 direct Hole 1 (landingspagina voor advertenties); de homepage-route
+      // ("Herken je dit?" → /quickscan?route=…) werkt zoals voorheen.
       // Dutch alias for the sample reports page (query string carries over).
       { source: "/voorbeelden", destination: "/samples", permanent: true },
       // Dutch alias for the Terms and Conditions (query string carries over).
