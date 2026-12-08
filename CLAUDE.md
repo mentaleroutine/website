@@ -728,7 +728,9 @@ Gebruiker zegt "push" → commit + push → Vercel deployt automatisch.
 > quiz_optin`. Funnel "Herkenning" klopt daardoor niet meer (`narrative_click` komt ná `quiz_start`): in het dashboard goal
 > `quiz_tee_done` toevoegen en de funnel omzetten. **Gedaan 8-12-2026** door de opdrachtgever: goal `quiz_tee_done`, funnel
 > **QuickScan** (sequential: `quiz_start → quiz_tee_done → quiz_complete → quiz_optin`), de oude heet "[OUD]Quiz Funnel[OUD]"
-> (bewaard om te vergelijken). Een funnel "Herkenning" bestond niet. "Assessment Checkout" (2 stappen) nog nalopen.
+> (bewaard om te vergelijken). Een funnel "Herkenning" bestond niet. "Assessment Checkout" stond nog op `section_view → checkout_click`
+> (0%, want `/assessment` vuurt geen `section_view`) en is omgezet naar **pageview `/assessment` → `checkout_click`** (goal "Visit
+> /assessment"; stand nov: 7 bezoekers, 1 klik).
 
 **(historie, apr 2026)** 35 custom event goals geregistreerd (Settings → Goals). 3 funnels:
 1. **Early Access Signup**: `cta_click` → `form_start` → `plan_select` → `signup` (VERWIJDERD — dode events)
