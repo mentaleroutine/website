@@ -612,6 +612,9 @@ Gebruiker zegt "push" → commit + push → Vercel deployt automatisch.
 - **Self-hosted** via `next/font` — geen externe Google Fonts CSS import, elimineert render-blocking request + DNS lookup
 - **Config in `layout.tsx`**: `DM_Sans` + `Cormorant_Garamond` met `subsets: ["latin"]`, `display: "swap"`, CSS variables
 - **CSS variables**: `--font-dm-sans` (body) en `--font-cormorant` (headings)
+- **QuickScan (`public/quiz.html`) staat buiten Next**: sinds 8-12-2026 eigen lettertypen in `public/fonts/quickscan/` (4 latin-woff2:
+  DM Sans, Cormorant Garamond + cursief, Bebas Neue; `preload` + `@font-face` in de `<head>`, cache 30 dagen in `next.config.ts`).
+  Was Google Fonts. Laadsnelheid meten: `node scripts/e2e/speed-check.js <url>` (stand 8-12: tee klaar 2,1 s, CLS 0).
 - **Toepassing**: `<html className={`${dmSans.variable} ${cormorant.variable}`}>` in layout.tsx
 - **globals.css**: `body { font-family: var(--font-dm-sans), sans-serif; }`
 - **Inline styles**: alle `fontFamily` referenties in componenten gebruiken `"var(--font-cormorant), serif"` (niet hardcoded font naam)
@@ -684,9 +687,10 @@ Gebruiker zegt "push" → commit + push → Vercel deployt automatisch.
 
 | Event | Props | Waar / trigger |
 |-------|-------|----------------|
-| `narrative_click` | `route: "P1"…"D4"` | **NIEUW** — vinkje aan bij een van de 12 herkenningszinnen (per vinkje 1 event → telling per zin) |
+| `narrative_click` | `route: "P1"…"D4"` | vinkje aan bij een van de 12 herkenningszinnen (per vinkje 1 event → telling per zin); **sinds 8-12-2026 op het tee-scherm van de QuickScan** (was de homepage) |
+| `quiz_tee_done` | `route` (vinkjes in klikvolgorde, bv. `"E1,D4,P4.2"`), `count` | **NIEUW (8-12)** — QuickScan: "Naar Hole 1" op het tee-scherm |
 | `hero_route` | `route: "P4.2"` e.d. | **NIEUW** — bezoeker kwam binnen met `?route=` (advertentie) → hero toont die hook |
-| `quiz_click` | `source: "hero"\|"recognise"\|"final"\|"sticky"\|"footer"\|"nav"\|"methodology"`, `route` (home; bij `recognise` de lijst `"P1,E2"` + `count`) | QuickScan-knoppen |
+| `quiz_click` | (historie) `source: "recognise"` + lijst `route` | vuurde de startknop onder het homepageblok; **bestaat sinds 8-12-2026 niet meer**. QuickScan-knoppen vuren nu `cta_click{source}` (`hero`/`final`/`sticky`/`footer`/`methodology`/`samples`) |
 | `methodology_click` | `source: "phases"\|"assessment"` | Link naar `/methodology` |
 | `assessment_click` | `source: "home-faq"\|"quiz-optin-escape"` | **NIEUW (29-10)** — naar `/assessment` |
 | `pro_program_click` | `source: "footer"` | Enige pro-link op de homepage |
@@ -694,8 +698,8 @@ Gebruiker zegt "push" → commit + push → Vercel deployt automatisch.
 | `report_preview` | `type: "samples"` | `/assessment`: link naar `/samples` (de modal + `report_preview_close` zijn weg, 2-11) |
 | `sample_view` | `golfer, report, lang, source` (`home`/`quiz`/`assessment`/`direct`/`picker`) | **NIEUW (2-11)** — `/samples` geladen of andere golfer/rapport gekozen |
 | `sample_download` | `golfer, report` (`quickscan`/`profile`/`training`/`guide`), `lang` | **NIEUW (2-11)** — PDF-download op `/samples` |
-| `samples_click` | `source: "home-recognise"\|"quiz-optin"` | **NIEUW (2-11)** — link naar `/samples` |
-| `section_view` | `section` | homepage: **`recognise, how-it-works, team, faq, contact`** |
+| `samples_click` | `source: "home-hero"\|"quiz-optin"` (was `home-recognise` t/m 8-12-2026) | **NIEUW (2-11)** — link naar `/samples` |
+| `section_view` | `section` | homepage: **`how-it-works, team, faq, contact`** (`recognise` weg sinds 8-12-2026) |
 | `scroll_depth` | `depth` | homepage |
 | `faq_open` | `question` | FAQ-vraag geopend |
 | `contact_submit` / `contact_error` · `pro_program_submit` / `pro_program_error` · `lang_switch` | | ongewijzigd |
@@ -720,6 +724,9 @@ Gebruiker zegt "push" → commit + push → Vercel deployt automatisch.
 > vuurt geen `section_view`) → vervangen door pageview `/assessment` → `checkout_click`; nieuwe funnel
 > **Herkenning** `narrative_click → quiz_start → quiz_complete → quiz_optin`; goals `narrative_click` +
 > `hero_route` erbij, `hero_warmth` weg; custom property `route`. (Handmatig in het Plausible-dashboard.)
+> **Dec 2026:** de herkenning zit nu ín de QuickScan, dus de volgorde is `quiz_start → quiz_tee_done → quiz_complete →
+> quiz_optin`. Funnel "Herkenning" klopt daardoor niet meer (`narrative_click` komt ná `quiz_start`): in het dashboard goal
+> `quiz_tee_done` toevoegen en de funnel omzetten (handmatig, nog te doen door de opdrachtgever).
 
 **(historie, apr 2026)** 35 custom event goals geregistreerd (Settings → Goals). 3 funnels:
 1. **Early Access Signup**: `cta_click` → `form_start` → `plan_select` → `signup` (VERWIJDERD — dode events)
