@@ -85,7 +85,7 @@ const nl = {
   reports: {
     quickscan: {
       name: "QuickScan",
-      tag: "Gratis · ± 8 minuten",
+      tag: "Gratis · ± 5 minuten",
       body: "De eerste momentopname: de shotroutine, de sterkste stap en de grootste groeikans — met actiepunten voor de volgende ronde. De QuickScan kijkt minder diep dan het assessment, dus de scores kunnen iets afwijken van het spelersprofiel.",
     },
     profile: {
@@ -141,7 +141,7 @@ const en: SamplesCopy = {
   reports: {
     quickscan: {
       name: "QuickScan",
-      tag: "Free · about 8 minutes",
+      tag: "Free · about 5 minutes",
       body: "The first snapshot: the shot routine, the strongest step and the biggest growth opportunity — with actions for the next round. The QuickScan looks less deep than the assessment, so its scores can differ a little from the player profile.",
     },
     profile: {
@@ -195,7 +195,7 @@ const de: SamplesCopy = {
   reports: {
     quickscan: {
       name: "QuickScan",
-      tag: "Kostenlos · ca. 8 Minuten",
+      tag: "Kostenlos · ca. 5 Minuten",
       body: "Die erste Momentaufnahme: die Schlagroutine, der stärkste Schritt und die größte Wachstumschance — mit Aktionen für die nächste Runde. Der QuickScan schaut weniger tief als das Assessment, daher können die Scores etwas vom Spielerprofil abweichen.",
     },
     profile: {
@@ -249,7 +249,7 @@ const fr: SamplesCopy = {
   reports: {
     quickscan: {
       name: "QuickScan",
-      tag: "Gratuit · environ 8 minutes",
+      tag: "Gratuit · environ 5 minutes",
       body: "Le premier instantané : la routine de coup, l'étape la plus forte et la plus grande marge de progression — avec des actions pour la prochaine partie. Le QuickScan va moins en profondeur que l'assessment ; ses scores peuvent donc différer un peu du profil de joueur.",
     },
     profile: {
@@ -303,7 +303,7 @@ const es: SamplesCopy = {
   reports: {
     quickscan: {
       name: "QuickScan",
-      tag: "Gratis · unos 8 minutos",
+      tag: "Gratis · unos 5 minutos",
       body: "La primera instantánea: la rutina de golpe, el paso más fuerte y la mayor oportunidad de crecimiento — con acciones para la próxima ronda. El QuickScan mira menos a fondo que el assessment, así que sus puntuaciones pueden diferir un poco del perfil de jugador.",
     },
     profile: {

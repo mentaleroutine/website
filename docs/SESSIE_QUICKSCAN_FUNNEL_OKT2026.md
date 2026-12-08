@@ -293,7 +293,7 @@ NL-trainingsrapporten, leeswijzer); portal `a2e0232` + `15cf73f` (generatiescrip
   | **Sam** | 24.0 | "Een slechte slag gaat mee naar de volgende tee." | Werkgebied: **Acceptatie 5.6** | sterkst Vertrouwen 7.8; op-een-na-laagst Analyse 6.0 |
   | **Chris** | 6.3 | "Scherpe focus, maar een misser kost nog te veel." | Sterkte: **Focus 8.1** · groeikans Acceptatie 4.4 | op-een-na-laagst Transfer 5.2 |
 
-- **2 · Kies een rapport** — QuickScan (gratis, ± 8 min) · Spelersprofiel (het volledige assessment) ·
+- **2 · Kies een rapport** — QuickScan (gratis, ± 5 min) · Spelersprofiel (het volledige assessment) ·
   Trainingsrapport (3 inbegrepen). Op mobiel compacte rijen van één regel (de tag staat dan in de lopende tekst).
 - **Viewer**: de pagina's als afbeeldingen (`<img>`, 1075×1521, eerste 2 eager, rest lazy) + download-link(s):
   QuickScan/trainingsrapport "Download PDF"; profiel "Download het volledige profiel (PDF)" **+ "de leeswijzer die erbij
@@ -737,4 +737,37 @@ blok over de mensen achter MentalRoutine) en in de QuickScan (statisch + NL/EN).
 golfers sinds 2016" en "via onderzoek met meer dan 1.000 golfers vanaf 2016" blijven staan (het onderzoek begon in 2016; MentalRoutine
 zelf is van 2026). Daarmee vervalt het eerder genoemde punt "meer dan tien jaar onderzoek naast sinds 2016" niet: dat gaat over het
 onderzoek en klopt.
+
+## 13. QuickScan als landingspagina voor advertenties (8-12-2026)
+**Aanleiding (opdrachtgever)**: Facebook-advertentie "doe de QuickScan": 431 klikken op 6.000 bereik / 3.600 weergaven, $0,20 per klik;
+de klikken kwamen op de homepage en veel verkeer ging verloren. Meer dan 75% komt van Facebook op mobiel. Slechts 1 op de 4 die de
+QuickScan afrondt, laat een e-mailadres achter.
+**Besluiten**: (1) `/quickscan` opent direct Hole 1, met 3–4 zinnen uitleg (wat, hoe lang, wat je krijgt; transparant: "je score zie
+je meteen, zonder e-mailadres; het volledige rapport en het e-book mailen we je gratis"); (2) uitslag: score + 3 fases + sterkste stap
+en grootste groeikans bij naam, het waarom en de andere 6 stappen op slot, het formulier direct daarna; (3) geen printknop, printen
+geeft een lege pagina met een verwijzing; (4) aanbod: rapport (11 p.) + e-book + kortingscode QUICKSCAN10 **t/m 31 maart 2027** + af
+en toe een tip per mail (afmelden met één klik); (5) e-book: knop op het bedankscherm én link in de mail (portal).
+**Gebouwd** (`public/quiz.html`, `next.config.ts`):
+- De redirect `/quickscan` zonder route → homepage is weg; de QuickScan start altijd direct (`?start=0` toont nog de oude landing).
+  De homepage-route ("Herken je dit?" → `/quickscan?route=…`) werkt als voorheen. Zonder route is `entry_route` leeg; de bron
+  (Facebook) staat in Plausible via `utm_source`.
+- Hole 1: blok `.quiz-intro` (NL/EN). Uitslag: knop "Ontvang je volledige rapport + e-book — gratis ↓" (was de printknop),
+  `buildDomainBars` toont alleen sterkste stap + grootste groeikans met score en een slot-regel, plus "De andere 6 stappen: in je
+  rapport"; label "Sterkste stap" (was "Sterkste", leek op de band "sterkte"); het PDF-voorbeeldblok en de oproep onder de stappen
+  zijn weg. Aanbod in `optin.checklist`/`checklistPersonal` (NL/EN, ook de statische HTML). Bedankscherm: `#optin-ebook` →
+  `/api/ebook?lang=…&source=quickscan` (telt mee in de portal) + Plausible `ebook_download`.
+- **Mobiel**: blok onderaan de stylesheet (≤600px): kleinere koppen, geen badges, compacte fasekaarten (zonder halve cirkel en
+  vraagtekst), en de **antwoordschaal** met knoppen 1–10 over de volle breedte en de labels eronder. Die schaal paste niet: de pagina
+  werd breder dan het scherm (iPhone 13: 439 px op een scherm van 390) en het linkerlabel viel over knop 1. Alleen opmaak, de woorden
+  van de vragen en de schaal zijn ongewijzigd. Resultaat op een iPhone: uitslag 3,5 schermen (was 7,2), het aanbod begint op scherm 2,4
+  (was 5,3). Getest op iPhone SE (320), iPhone 13 (390) en Pixel 7 (412), NL en EN.
+- **Duur 5 minuten** (besluit opdrachtgever na de preview): overal op de site (5 talen: QuickScan, homepage, methode, voorbeelden,
+  metabeschrijvingen, deelbericht) staat nu "5 minuten" i.p.v. "8 minuten".
+- Portal (`0c37f67`): mail bij het rapport met een e-book-blok (`/api/ebook?…&source=quickscan_mail`) en "geldig t/m
+  31 maart 2027"; ook in het QuickScan-rapport zelf.
+- Tests: `funnel-check.js` bijgewerkt (direct Hole 1 + uitleg, geen zijwaarts scrollen op 360 px, alleen 2 stappen bij naam, geen
+  printknop, aanbod, e-book-knop); `teams-check.js`, `cookie-check.js` ongewijzigd geslaagd.
+**Zelf te doen (opdrachtgever)**: in Lemon de einddatum van QUICKSCAN10 op 31 maart 2027; de advertentielink op
+`https://www.mentalroutine.com/quickscan` (eventueel met `?utm_source=facebook`); de portal deployen (alleen backend; gedaan 8-12).
+**Om te volgen**: het aandeel opt-ins na afronden (was ± 25%) in Plausible (`quiz_complete` → `quiz_optin`).
 

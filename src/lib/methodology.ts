@@ -376,7 +376,7 @@ const nl = {
     label: "Aan de slag",
     h2a: "Nu weet je hoe het werkt.",
     h2b: "Benieuwd wat eruit komt?",
-    body: "Begin gratis met de QuickScan: 9 holes, 8 minuten, en je ziet direct waar jouw kracht zit en waar je kunt groeien.",
+    body: "Begin gratis met de QuickScan: 9 holes, 5 minuten, en je ziet direct waar jouw kracht zit en waar je kunt groeien.",
     primary: "Doe de gratis QuickScan",
   },
 } as const;
@@ -700,7 +700,7 @@ const en = {
     label: "Get started",
     h2a: "Now you know how it works.",
     h2b: "Curious what comes out?",
-    body: "Start free with the QuickScan: 9 holes, 8 minutes, and you'll see right away where your strength lies and where you can grow.",
+    body: "Start free with the QuickScan: 9 holes, 5 minutes, and you'll see right away where your strength lies and where you can grow.",
     primary: "Take the free QuickScan",
   },
 } satisfies MethodologyCopy;
@@ -1022,7 +1022,7 @@ const de = {
     label: "Loslegen",
     h2a: "Jetzt weißt du, wie es funktioniert.",
     h2b: "Neugierig, was dabei herauskommt?",
-    body: "Starte kostenlos mit dem QuickScan: 9 Löcher, 8 Minuten, und du siehst sofort, wo deine Stärke liegt und wo du wachsen kannst.",
+    body: "Starte kostenlos mit dem QuickScan: 9 Löcher, 5 Minuten, und du siehst sofort, wo deine Stärke liegt und wo du wachsen kannst.",
     primary: "Kostenlosen QuickScan machen",
   },
 } satisfies MethodologyCopy;
@@ -1344,7 +1344,7 @@ const fr = {
     label: "C'est parti",
     h2a: "Maintenant tu sais comment ça marche.",
     h2b: "Curieux de voir ce qui en sort ?",
-    body: "Commence gratuitement avec le QuickScan : 9 trous, 8 minutes, et tu vois tout de suite où se trouve ta force et où tu peux progresser.",
+    body: "Commence gratuitement avec le QuickScan : 9 trous, 5 minutes, et tu vois tout de suite où se trouve ta force et où tu peux progresser.",
     primary: "Faire le QuickScan gratuit",
   },
 } satisfies MethodologyCopy;
@@ -1666,7 +1666,7 @@ const es = {
     label: "Manos a la obra",
     h2a: "Ya sabes cómo funciona.",
     h2b: "¿Con ganas de ver qué sale?",
-    body: "Empieza gratis con el QuickScan: 9 hoyos, 8 minutos, y verás enseguida dónde está tu fuerza y dónde puedes crecer.",
+    body: "Empieza gratis con el QuickScan: 9 hoyos, 5 minutos, y verás enseguida dónde está tu fuerza y dónde puedes crecer.",
     primary: "Haz el QuickScan gratuito",
   },
 } satisfies MethodologyCopy;

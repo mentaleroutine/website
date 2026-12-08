@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Take the free QuickScan: play 9 holes and see in 8 minutes how you handle the moments before, during and after every shot. Your mental profile on screen right away. Based on 10 years of research with 1,000+ golfers.">
+  <meta name="description" content="Take the free QuickScan: play 9 holes and see in 5 minutes how you handle the moments before, during and after every shot. Your mental profile on screen right away. Based on 10 years of research with 1,000+ golfers.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.mentalroutine.com/quickscan">
   <title>Free QuickScan — How do you handle the moments around every shot? | Mental Routine</title>
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="Mental Routine">
   <meta property="og:url" content="https://www.mentalroutine.com/quickscan">
   <meta property="og:title" content="Free QuickScan — How do you handle the moments around every shot?">
-  <meta property="og:description" content="Take the free QuickScan: play 9 holes and see in 8 minutes how you handle the moments before, during and after every shot. Your mental profile on screen right away. Based on 10 years of research with 1,000+ golfers.">
+  <meta property="og:description" content="Take the free QuickScan: play 9 holes and see in 5 minutes how you handle the moments before, during and after every shot. Your mental profile on screen right away. Based on 10 years of research with 1,000+ golfers.">
   <meta property="og:image" content="https://www.mentalroutine.com/og-image.png">
   <meta property="og:image:width" content="1792">
   <meta property="og:image:height" content="1024">
@@ -23,7 +23,7 @@
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Free QuickScan — How do you handle the moments around every shot?">
-  <meta name="twitter:description" content="Take the free QuickScan: play 9 holes and see in 8 minutes how you handle the moments before, during and after every shot. Your mental profile on screen right away. Based on 10 years of research with 1,000+ golfers.">
+  <meta name="twitter:description" content="Take the free QuickScan: play 9 holes and see in 5 minutes how you handle the moments before, during and after every shot. Your mental profile on screen right away. Based on 10 years of research with 1,000+ golfers.">
   <meta name="twitter:image" content="https://www.mentalroutine.com/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -244,6 +244,21 @@
     .quiz-domain-number{font-family:var(--font-s);font-size:3.2rem;color:var(--gold);line-height:1;margin-bottom:.25rem}
     .quiz-domain-name{font-family:var(--font-d);font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:600;color:var(--text-dark);line-height:1.15;margin-bottom:.5rem}
     .quiz-domain-subtitle{font-size:.92rem;color:var(--text-muted);line-height:1.6;max-width:560px}
+    .quiz-intro{margin:1rem 0 0;padding:.95rem 1.1rem;background:#fff;border:1px solid rgba(27,58,45,.12);border-left:3px solid var(--gold);border-radius:6px;font-size:.95rem;line-height:1.6;color:var(--text);max-width:600px}
+    .result-hero-cta{display:inline-block;margin-top:1.6rem;background:var(--gold);color:#1b3a2d;font-family:var(--font-b);font-weight:700;font-size:.95rem;padding:.95rem 1.4rem;border-radius:4px;text-decoration:none;letter-spacing:.01em}
+    .result-hero-cta:hover{background:var(--gold-light)}
+    .domain-bar-desc--locked{display:flex;align-items:center;gap:.4rem;margin-top:.55rem;color:var(--text-muted);font-style:italic}
+    .domain-bar-desc--locked .domain-bar-lock{flex:0 0 auto}
+    .domain-bar--rest{opacity:.6}
+    .thanks-ebook-btn{display:inline-block;margin:1.1rem 0 .4rem;background:var(--gold);color:#1b3a2d;font-weight:700;padding:.95rem 1.4rem;border-radius:4px;text-decoration:none}
+    @media(max-width:600px){
+      .result-hero-badges{display:none}
+      .result-hero-cta,.thanks-ebook-btn{display:block;text-align:center}
+      .donut-card{flex-wrap:wrap;align-items:center}
+      .donut-card .donut-divider,.donut-card .donut-domains-label{flex-basis:100%}
+      .donut-card .donut-desc{display:none}
+      .quiz-intro{font-size:.92rem}
+    }
 
     /* Individual question within a hole page */
     .quiz-domain-questions{display:flex;flex-direction:column;gap:2rem;margin-bottom:2rem}
@@ -477,33 +492,12 @@
     /* ═══════════════════════════════
        PRINT — alleen het waardevolle resultaat, geen opt-in-muur/knoppen/preview
        ═══════════════════════════════ */
+    /* Printen geeft een lege pagina met een verwijzing (besluit 8-12-2026): het volledige beeld staat in het rapport. */
     @media print {
-      /* Verberg alles behalve het resultaatscherm */
-      body > *:not(#phase-results),
-      .site-header, .quiz-header,
-      .lang-toggle-btn, .no-print,
-      .pdf-preview-section, .optin-section, .assess-teaser,
-      #result-share, .domains-cta, .share-buttons,
-      .lang-notice { display:none !important; }
-
-      #phase-results { position:static !important; }
-      #phase-results.hidden { display:block !important; }
-
-      /* Licht, inkt-vriendelijk maken */
-      html, body, #phase-results, .result-hero, .result-radar-section, .result-domains {
-        background:#fff !important; color:#1a1a1a !important;
-      }
-      .result-hero-label, .result-score-denom, .result-score-sub,
-      .result-score-interpretation, .result-hero-badge, .result-radar-intro,
-      .result-radar-footnote, .result-domains-intro, .section-label {
-        color:#333 !important;
-      }
-      .result-score-big { color:#1B3A2D !important; }
-      .result-hero-divider, .result-hero-badge-dot { opacity:.4 !important; }
-      /* Nette pagina-marges + geen afgekapte secties */
-      @page { margin:1.5cm; }
-      .result-hero, .result-radar-section, .result-domains { padding:1.2rem 0 !important; page-break-inside:avoid; }
-      .domain-bar--locked { opacity:.5 !important; }
+      body > * { display:none !important; }
+      body::after { display:block; padding:3cm 2cm; font-family:Georgia,serif; font-size:16pt; color:#1b3a2d;
+        content:"Your full report is free: mentalroutine.com/quickscan"; }
+      html[lang="nl"] body::after { content:"Je volledige rapport vraag je gratis aan op mentalroutine.com/quickscan"; }
     }
 
     /* ═══════════════════════════════
@@ -1096,6 +1090,35 @@
     .btn-outline-gold{background:transparent;border:1.5px solid var(--gold);color:var(--gold);padding:.6rem 1.25rem;border-radius:6px;font-family:var(--font-b);font-size:.82rem;font-weight:700;letter-spacing:.05em;text-decoration:none;display:inline-block;transition:background .2s,color .2s}
     .btn-outline-gold:hover{background:var(--gold);color:#fff}
     .thanks-assess-btn{font-size:.82rem}
+    /* ── Mobiel (8-12-2026): de meeste bezoekers komen van een advertentie op de telefoon. Staat bewust onderaan zodat het
+       de eerdere regels overschrijft; doel: uitslag kort, het formulier zo hoog mogelijk. ── */
+    @media(max-width:600px){
+      .quiz-domain-header{margin-bottom:1.25rem}
+      .quiz-domain-number{font-size:2.2rem}
+      .result-hero{padding:2.6rem 0 2.4rem}
+      .result-hero-badges,.result-hero-divider{display:none !important}
+      .result-radar-section,.result-domains{padding:2.2rem 0 1.6rem !important}
+      .result-phase-bridge,.result-radar-intro,.result-radar-footnote,.result-domains-intro,.result-radar-hdr .section-label,
+      .result-domains .section-label{display:none !important}
+      .result-radar-hdr,.result-domains-inner > div:first-child{margin-bottom:1rem !important}
+      .donut-row{gap:.6rem !important}
+      .donut-card{display:grid !important;grid-template-columns:auto 1fr auto;align-items:center;column-gap:.8rem;row-gap:.2rem;padding:.8rem 1rem !important}
+      .donut-card .donut-card-label{grid-column:1 / 2;margin:0 !important}
+      .donut-card .donut-svg-wrap{display:none !important}
+      .donut-card .donut-score-num{grid-column:2 / 3;justify-self:end;font-size:1.6rem}
+      .donut-card .donut-score-denom{display:none}
+      .donut-card .donut-niveau{grid-column:3 / 4}
+      .donut-card .donut-divider,.donut-card .donut-desc{display:none !important}
+      .donut-card .donut-domains-label{grid-column:1 / 4;margin:0 !important;font-size:.78rem}
+      .optin-section{padding-top:2.4rem !important}
+      /* Antwoordschaal: knoppen 1-10 over de volle breedte, de twee labels eronder (paste niet: de pagina werd breder dan
+         het scherm en het linkerlabel viel over knop 1). Alleen opmaak; de woorden van de schaal blijven gelijk. */
+      .scale-row{display:grid !important;grid-template-columns:1fr 1fr;row-gap:.3rem;column-gap:0}
+      .scale-buttons{grid-column:1 / 3;grid-row:1;width:100%;justify-content:space-between;gap:0 !important}
+      .scale-btn{width:calc((100% - 9 * 4px) / 10) !important;min-width:28px;height:40px !important;font-size:.85rem !important}
+      .scale-label-left{grid-column:1 / 2;grid-row:2;margin:0 !important;justify-self:start;font-size:.72rem}
+      .scale-label-right{grid-column:2 / 3;grid-row:2;margin:0 !important;justify-self:end;font-size:.72rem}
+    }
   </style>
   <!-- Plausible Analytics — proxied via Vercel rewrite -->
   <script async src="/js/script.js" data-api="/api/event" data-domain="mentalroutine.com"></script>
@@ -1129,7 +1152,7 @@
     <div class="container">
       <div class="header-inner">
         <a href="https://www.mentalroutine.com" class="logo">Mental<span>Routine</span></a>
-        <div class="header-mid" data-i18n="siteHeaderMid">9 holes &middot; 8 minuten &middot; Gratis</div>
+        <div class="header-mid" data-i18n="siteHeaderMid">9 holes &middot; 5 minuten &middot; Gratis</div>
         <button type="button" class="lang-toggle-btn" aria-label="Switch language" style="background:rgba(184,149,42,.13);border:1px solid rgba(184,149,42,.3);color:var(--gold-light);padding:.35rem .7rem;border-radius:3px;font-family:var(--font-b);font-size:.72rem;font-weight:700;letter-spacing:.1em;cursor:pointer;text-transform:uppercase;flex-shrink:0">EN</button>
       </div>
     </div>
@@ -1141,15 +1164,15 @@
       <div class="hero-content">
         <div class="hero-eyebrow reveal" aria-hidden="true">
           <svg width="7" height="7" viewBox="0 0 7 7" fill="currentColor"><circle cx="3.5" cy="3.5" r="3.5"/></svg>
-          <span data-i18n="hero.eyebrow">Gratis QuickScan &middot; 9 holes &middot; 8 minuten</span>
+          <span data-i18n="hero.eyebrow">Gratis QuickScan &middot; 9 holes &middot; 5 minuten</span>
         </div>
-        <h1 id="hero-h1" class="reveal d1"><span data-i18n="hero.h1a">Je slaat genoeg goede slagen.</span><br><span data-i18n="hero.h1b">Waarom vertelt je scorekaart dan toch een ander verhaal?</span> <em data-i18n="hero.h1em">Ontdek het in 8 minuten, gratis.</em></h1>
+        <h1 id="hero-h1" class="reveal d1"><span data-i18n="hero.h1a">Je slaat genoeg goede slagen.</span><br><span data-i18n="hero.h1b">Waarom vertelt je scorekaart dan toch een ander verhaal?</span> <em data-i18n="hero.h1em">Ontdek het in 5 minuten, gratis.</em></h1>
         <p class="hero-sub reveal d2" data-i18n="hero.sub">Speel 9 holes. Je resultaat op je scherm zodra je klaar bent. Gebouwd op 10 jaar onderzoek.</p>
         <div class="hero-cta-wrap reveal d3">
           <button class="btn btn-gold btn-xl start-quiz-btn" data-i18n="hero.startBtn" data-i18n-attr="aria-label:hero.startBtnAria" aria-label="Start de gratis QuickScan">Start de QuickScan &rarr;</button>
         </div>
         <div class="hero-badges reveal d4">
-          <span class="hero-badge"><span class="hero-badge-dot"></span><span data-i18n="hero.badges.0">9 holes &middot; 8 minuten</span></span>
+          <span class="hero-badge"><span class="hero-badge-dot"></span><span data-i18n="hero.badges.0">9 holes &middot; 5 minuten</span></span>
           <span class="hero-badge"><span class="hero-badge-dot"></span><span data-i18n="hero.badges.1">Gebaseerd op 1.000+ golfers</span></span>
           <span class="hero-badge"><span class="hero-badge-dot"></span><span data-i18n="hero.badges.2">Direct resultaat</span></span>
         </div>
@@ -1206,7 +1229,7 @@
   </section>
 
   <div class="bridge-cta">
-    <a role="button" tabindex="0" class="start-quiz-btn" data-i18n="bridge" data-i18n-attr="aria-label:bridgeAria" aria-label="Start de QuickScan">Speel 9 holes en ontdek in 8 minuten hoe jij de momenten rond je slag aanpakt &rarr;</a>
+    <a role="button" tabindex="0" class="start-quiz-btn" data-i18n="bridge" data-i18n-attr="aria-label:bridgeAria" aria-label="Start de QuickScan">Speel 9 holes en ontdek in 5 minuten hoe jij de momenten rond je slag aanpakt &rarr;</a>
   </div>
 
   <!-- WHAT YOU GET -->
@@ -1277,7 +1300,7 @@
         <button class="btn btn-gold btn-xl reveal d2 start-quiz-btn" data-i18n="hero.startBtn" data-i18n-attr="aria-label:hero.startBtnAria" aria-label="Start de gratis QuickScan">Start de QuickScan &rarr;</button>
         <div class="fcta-badges reveal d3">
           <span class="fcta-badge"><span class="fcta-badge-dot"></span><span data-i18n="fcta.badges.0">Gratis</span></span>
-          <span class="fcta-badge"><span class="fcta-badge-dot"></span><span data-i18n="fcta.badges.1">9 holes &middot; 8 minuten</span></span>
+          <span class="fcta-badge"><span class="fcta-badge-dot"></span><span data-i18n="fcta.badges.1">9 holes &middot; 5 minuten</span></span>
           <span class="fcta-badge"><span class="fcta-badge-dot"></span><span data-i18n="fcta.badges.2">Direct resultaat</span></span>
         </div>
       </div>
@@ -1358,7 +1381,7 @@
         <span class="result-hero-badge"><span class="result-hero-badge-dot"></span><span data-i18n="results.heroBadge1">3 fases geanalyseerd</span></span>
         <span class="result-hero-badge"><span class="result-hero-badge-dot"></span><span data-i18n="results.heroBadge2">Gebaseerd op 1.000+ golfers</span></span>
       </div>
-      <button type="button" class="result-print-btn no-print" onclick="window.print()" data-i18n="results.printBtn">Print of bewaar je resultaat →</button>
+      <a href="#optin-h2" class="result-hero-cta no-print" data-i18n="results.heroCta">Ontvang je volledige rapport + e-book — gratis ↓</a>
     </div>
   </section>
 
@@ -1383,23 +1406,18 @@
     <div class="result-domains-inner">
       <div style="text-align:center;margin-bottom:2rem">
         <span class="section-label" data-i18n="results.domainsLabel">Jouw 8 stappen</span>
-        <h2 id="domains-h2" style="font-size:clamp(1.5rem,2.8vw,2.2rem)" data-i18n="results.domainsH2">Hoe scoor je per stap?</h2>
-        <p class="result-domains-intro" data-i18n="results.domainsIntro">Je 8 mentale stappen — gegroepeerd per fase van je slag.</p>
+        <h2 id="domains-h2" style="font-size:clamp(1.5rem,2.8vw,2.2rem)" data-i18n="results.domainsH2">Je sterkste stap en je grootste groeikans</h2>
+        <p class="result-domains-intro" data-i18n="results.domainsIntro">Waarom deze twee eruit springen en wat je eraan doet, lees je in je rapport.</p>
       </div>
       <div class="domain-bars" id="domain-bars">
         <!-- Rendered by JS -->
-      </div>
-      <div class="domains-cta">
-        <p class="domains-cta-text" data-i18n="results.domainsLocked">Op dit scherm zie je je sterkste stap en je grootste groeikans — je PDF werkt er drie uit</p>
-        <a href="#optin-h2" class="btn btn-gold" data-i18n="results.domainsCta">Ontvang je persoonlijke rapport — gratis &rarr;</a>
-        <p class="domains-cta-sub" data-i18n="results.domainsCtaSub">In je gratis PDF: een extra groeikans erbij (3 stappen uitgewerkt), plus duiding, mantra en actieplan — in je inbox</p>
       </div>
 
     </div>
   </section>
 
   <!-- PDF PREVIEW MOCKUP -->
-  <section class="pdf-preview-section" aria-labelledby="pdf-preview-h2">
+  <section class="pdf-preview-section" aria-labelledby="pdf-preview-h2" hidden style="display:none">
     <div class="pdf-preview-inner">
       <span class="section-label" data-i18n="pdfPreview.label">Dit ontvang je</span>
       <h2 id="pdf-preview-h2"><span data-i18n="pdfPreview.h2a">Jouw MentalRoutine QuickScan</span> <em data-i18n="pdfPreview.h2b">— als PDF</em></h2>
@@ -1536,14 +1554,11 @@
       </div>
 
       <ul class="optin-checklist" id="optin-checklist" data-i18n-attr="aria-label:optin.checklistAria" aria-label="Inhoud van de PDF">
-        <!-- Rendered by JS (personalised) — fallback static below -->
-        <li><span class="optin-check" aria-hidden="true">&#10003;</span> <span data-i18n="optin.checklist.0">Je sterkste stap én je twee grootste groeikansen — elk uitgewerkt met duiding en 3 tips</span></li>
-        <li><span class="optin-check" aria-hidden="true">&#10003;</span> <span data-i18n="optin.checklist.1">Concrete tips die passen bij jouw spel en niveau</span></li>
-        <li><span class="optin-check" aria-hidden="true">&#10003;</span> <span data-i18n="optin.checklist.2">Je profiel per fase: pre-shot, swing, post-shot — waar zit jouw winst?</span></li>
-        <li><span class="optin-check" aria-hidden="true">&#10003;</span> <span data-i18n="optin.checklist.3">Een persoonlijke mantra voor op de baan</span></li>
-        <li><span class="optin-check" aria-hidden="true">&#10003;</span> <span data-i18n="optin.checklist.4">Kant-en-klare AI-coachingprompts — plak ze in ChatGPT of Claude</span></li>
-        <li><span class="optin-check" aria-hidden="true">&#10003;</span> <span data-i18n="optin.checklist.5">Je actieplan voor vóór, tijdens en ná de ronde</span></li>
-        <li><span class="optin-check" aria-hidden="true">&#10003;</span> <span data-i18n="optin.checklist.6">Je kortingscode voor het volledige assessment — mocht je verder willen</span></li>
+        <li><span class="optin-check" aria-hidden="true">&#10003;</span> <span data-i18n="optin.checklist.0">Je persoonlijke rapport van 11 pagina's: je grootste groeikansen, elk met 3 tips, en hoe je je sterkste stap als anker inzet</span></li>
+        <li><span class="optin-check" aria-hidden="true">&#10003;</span> <span data-i18n="optin.checklist.1">Je eigen mantra en een actieplan voor vóór, tijdens en ná de ronde</span></li>
+        <li><span class="optin-check" aria-hidden="true">&#10003;</span> <span data-i18n="optin.checklist.2">Het e-book <em>Mentale Routine voor Golf</em></span></li>
+        <li><span class="optin-check" aria-hidden="true">&#10003;</span> <span data-i18n="optin.checklist.3">Kortingscode voor het volledige assessment: $69 in plaats van $79, geldig t/m 31 maart 2027</span></li>
+        <li><span class="optin-check" aria-hidden="true">&#10003;</span> <span data-i18n="optin.checklist.4">Daarna af en toe een tip per mail. Afmelden kan met één klik</span></li>
       </ul>
       <!-- Sample report (new tab, so the result stays open) — just before the opt-in, see /samples -->
       <a href="/samples?report=quickscan&amp;source=quiz" target="_blank" rel="noopener" class="optin-sample-link" id="optin-sample-link" data-i18n="optin.sampleLink" onclick="if(window.plausible)plausible('samples_click',{props:{source:'quiz-optin'}})">Benieuwd hoe zo'n rapport eruitziet? Bekijk eerst een voorbeeld &rarr;</a>
@@ -1552,7 +1567,7 @@
         <form class="optin-form" id="optin-form" novalidate aria-labelledby="optin-h2">
           <div class="optin-urgency" aria-hidden="true">
             <span class="optin-urgency-icon">&#9993;</span>
-            <span class="optin-urgency-text" data-i18n="pdfPreview.optinUrgency">Jij hebt 8 minuten werk gedaan — je persoonlijke rapport is ons bedankje. Aanvragen kost één minuut.</span>
+            <span class="optin-urgency-text" data-i18n="pdfPreview.optinUrgency">Jij hebt 5 minuten werk gedaan — je persoonlijke rapport is ons bedankje. Aanvragen kost één minuut.</span>
           </div>
           <div class="form-group">
             <label for="input-naam" data-i18n="optin.fields.name">Voornaam</label>
@@ -1589,6 +1604,7 @@
       <div class="optin-thanks" id="optin-thanks" role="alert" aria-live="polite">
         <span class="thanks-icon" aria-hidden="true"></span>
         <div class="thanks-title" data-i18n="optin.thanksTitle">Je uitslag is onderweg!</div>
+        <a id="optin-ebook" class="thanks-ebook-btn" href="/api/ebook?lang=nl&amp;source=quickscan" data-i18n="optin.ebookBtn">Download nu het e-book &rarr;</a>
         <p class="thanks-body"><span data-i18n="optin.thanksBody1">Check je inbox binnen enkele minuten. Niet gevonden? Kijk ook even in je spammap.</span></p>
         <div class="thanks-next-steps">
           <p class="thanks-next-label" data-i18n="optin.nextStepsLabel">Wat nu?</p>
@@ -1653,21 +1669,21 @@
     nl: {
       meta: {
         title: 'Gratis QuickScan — Hoe ga jij om met de momenten rond elke slag? | MentalRoutine',
-        description: 'Doe de gratis QuickScan: speel 9 holes en zie in 8 minuten hoe jij omgaat met de momenten vóór, tijdens en na elke slag. Je mentale profiel direct op je scherm. Gebaseerd op 10 jaar onderzoek met 1.000+ golfers.',
+        description: 'Doe de gratis QuickScan: speel 9 holes en zie in 5 minuten hoe jij omgaat met de momenten vóór, tijdens en na elke slag. Je mentale profiel direct op je scherm. Gebaseerd op 10 jaar onderzoek met 1.000+ golfers.',
         htmlLang: 'nl'
       },
       langToggle: { other: 'EN', otherFull: 'English', current: 'NL' },
       skipLink: 'Naar hoofdinhoud',
-      siteHeaderMid: '9 holes · 8 minuten · Gratis',
+      siteHeaderMid: '9 holes · 5 minuten · Gratis',
       hero: {
-        eyebrow: 'Gratis QuickScan · 9 holes · 8 minuten',
+        eyebrow: 'Gratis QuickScan · 9 holes · 5 minuten',
         h1a: 'Je slaat genoeg goede slagen.',
         h1b: 'Waarom vertelt je scorekaart dan toch een ander verhaal?',
-        h1em: 'Ontdek het in 8 minuten, gratis.',
+        h1em: 'Ontdek het in 5 minuten, gratis.',
         sub: 'Speel 9 holes. Je resultaat op je scherm zodra je klaar bent. Gebaseerd op 10 jaar onderzoek.',
         startBtn: 'Start de QuickScan →',
         startBtnAria: 'Start de gratis QuickScan',
-        badges: ['9 holes · 8 minuten', 'Gebaseerd op 1.000+ golfers', 'Direct resultaat']
+        badges: ['9 holes · 5 minuten', 'Gebaseerd op 1.000+ golfers', 'Direct resultaat']
       },
       sp: {
         regionLabel: 'Ervaring en onderzoek',
@@ -1690,7 +1706,7 @@
           'Je verliest slagen zonder dat je echt een slechte slag slaat.'
         ]
       },
-      bridge: 'Speel 9 holes en ontdek in 8 minuten hoe jij de momenten rond je slag aanpakt →',
+      bridge: 'Speel 9 holes en ontdek in 5 minuten hoe jij de momenten rond je slag aanpakt →',
       bridgeAria: 'Start de QuickScan',
       wyg: {
         label: 'Na de 9 holes',
@@ -1725,7 +1741,7 @@
         cta: 'Mail mij mijn gratis rapport →',
         trust: 'Gratis · Binnen enkele minuten in je inbox · Nooit spam',
         mockTitle: 'MentalRoutine QuickScan', mockSubtitle: 'Persoonlijk mentaal rapport', mockWorked: '3 stappen uitgewerkt', mockLocked: '5 stappen op slot — in het volledige assessment',
-        optinUrgency: 'Jij hebt 8 minuten werk gedaan — je persoonlijke rapport is ons bedankje. Aanvragen kost één minuut.',
+        optinUrgency: 'Jij hebt 5 minuten werk gedaan — je persoonlijke rapport is ons bedankje. Aanvragen kost één minuut.',
         scoreLabel: 'Totaalscore',
         chipMantra: '✎ Jouw mantra',
         chipPlan: '◆ Actieplan',
@@ -1736,7 +1752,7 @@
         h2a: '9 holes. 40 vragen.',
         h2b: 'Direct inzicht.',
         sub: 'Gebaseerd op onderzoek met 1.000+ golfers — ontdek waar jouw kracht zit en waar je kunt groeien.',
-        badges: ['Gratis', '9 holes · 8 minuten', 'Direct resultaat']
+        badges: ['Gratis', '9 holes · 5 minuten', 'Direct resultaat']
       },
       quizHeader: {
         logoAria: 'MentalRoutine homepage',
@@ -1858,17 +1874,20 @@
         radarIntro: 'Elke slag bestaat uit 3 mentale fases. Hier zie je in één oogopslag hoe jij scoort per fase — je momentopname van voorbereiding tot afronding.',
         radarFootnote: 'Je scores zijn gebaseerd op jouw antwoorden en gecorrigeerd voor handicap. In je gratis PDF werken we je sterkste stap en je twee grootste groeikansen uit.',
         domainsLabel: 'Jouw 8 stappen',
-        domainsH2: 'Hoe scoor je per stap?',
-        domainsIntro: 'Je 8 mentale stappen — gegroepeerd per fase van je slag.',
+        domainsH2: 'Je sterkste stap en je grootste groeikans',
+        domainsIntro: 'Waarom deze twee eruit springen en wat je eraan doet, lees je in je rapport.',
         domainsLocked: 'Op dit scherm zie je je sterkste stap en je grootste groeikans — je PDF werkt er drie uit',
         domainsCta: 'Ontvang je persoonlijke rapport — gratis →',
         domainsCtaSub: 'In je gratis PDF: een extra groeikans erbij (3 stappen uitgewerkt), plus duiding, mantra en actieplan — in je inbox',
-        tagStrong: 'Sterkste',
+        tagStrong: 'Sterkste stap',
         tagWeak: 'Grootste groeikans',
         heroBadge0: '8 mentale stappen',
         heroBadge1: '3 fases geanalyseerd',
         heroBadge2: 'Gebaseerd op 1.000+ golfers',
-        printBtn: 'Print of bewaar je resultaat →',
+        heroCta: 'Ontvang je volledige rapport + e-book — gratis ↓',
+        lockStrong: 'Hoe je deze stap als anker inzet: in je rapport',
+        lockWeak: 'Waarom, en wat je eraan doet: in je rapport',
+        lockRest: 'De andere 6 stappen: in je rapport',
         phaseLabels: ['Pre-shot', 'Swing', 'Post-shot'],
         phaseSubs: ['Focus & Concentratie', 'Overtuiging & Vertrouwen', 'Beoordeling, Acceptatie, Analyse & Transfer'],
         phaseDescs: [
@@ -1893,27 +1912,23 @@
         h2b: 'MentalRoutine QuickScan',
         h2plan: 'Ontvang je uitwerking van {domain}.',
         h2planFallback: 'Ontvang je persoonlijke rapport.',
-        intro: 'Je grootste groeikans is nu duidelijk. Je gratis rapport laat zien wat je eraan doet:',
+        intro: 'Je grootste groeikans is nu duidelijk. Laat je e-mailadres achter en je krijgt gratis:',
         trustPrivacy: 'Privé & veilig',
         trustTime: 'Binnen enkele minuten',
         trustNoSpam: 'Geen spam',
         checklist: [
-          'Je sterkste stap én je twee grootste groeikansen — elk uitgewerkt met duiding en 3 tips',
-          'Concrete tips die passen bij jouw spel en niveau',
-          'Je profiel per fase: pre-shot, swing, post-shot — waar zit jouw winst?',
-          'Een persoonlijke mantra voor op de baan',
-          'Kant-en-klare AI-coachingprompts — plak ze in ChatGPT of Claude',
-          'Je actieplan voor vóór, tijdens en ná de ronde',
-          'Je kortingscode voor het volledige assessment — mocht je verder willen'
+          'Je persoonlijke rapport van 11 pagina\'s: je grootste groeikansen, elk met 3 tips, en hoe je je sterkste stap als anker inzet',
+          'Je eigen mantra en een actieplan voor vóór, tijdens en ná de ronde',
+          'Het e-book <em>Mentale Routine voor Golf</em>',
+          'Kortingscode voor het volledige assessment: $69 in plaats van $79, geldig t/m 31 maart 2027',
+          'Daarna af en toe een tip per mail. Afmelden kan met één klik'
         ],
         checklistPersonal: [
-          'Je twee grootste groeikansen ({weak} + nog één) — elk uitgewerkt met 3 tips',
-          'Hoe je jouw sterkste stap ({strong}) inzet als anker in je spel',
-          'Concrete tips die passen bij jouw spel en niveau',
-          'Een persoonlijke mantra voor op de baan',
-          'Kant-en-klare AI-coachingprompts — plak ze in ChatGPT of Claude',
-          'Je actieplan voor vóór, tijdens en ná de ronde',
-          'Je kortingscode voor het volledige assessment — mocht je verder willen'
+          'Je persoonlijke rapport van 11 pagina\'s: je grootste groeikansen ({weak} + nog één), elk met 3 tips, en hoe je {strong} als anker inzet',
+          'Je eigen mantra en een actieplan voor vóór, tijdens en ná de ronde',
+          'Het e-book <em>Mentale Routine voor Golf</em>',
+          'Kortingscode voor het volledige assessment: $69 in plaats van $79, geldig t/m 31 maart 2027',
+          'Daarna af en toe een tip per mail. Afmelden kan met één klik'
         ],
         checklistAria: 'Inhoud van de PDF',
         nextStepsLabel: 'Wat nu?',
@@ -1936,7 +1951,8 @@
         },
         submit: 'Stuur mijn rapport →',
         submitting: 'Bezig met versturen...',
-        sub: 'Je ontvangt je PDF binnen enkele minuten. Check ook je spammap.',
+        sub: 'Je ontvangt je rapport en het e-book binnen enkele minuten. Check ook je spammap.',
+        ebookBtn: 'Download nu het e-book →',
         privacy: 'We delen je gegevens nooit met derden.',
         sampleLink: 'Benieuwd hoe zo’n rapport eruitziet? Bekijk eerst een voorbeeld →',
         buyEscape: 'Al overtuigd? Sla de wachttijd over — ga direct naar het volledige assessment (met code QUICKSCAN10) →',
@@ -1954,7 +1970,7 @@
         h2: 'QuickScan vs. Assessment',
         leftLabel: 'Deze QuickScan',
         leftTitle: 'Gratis eerste beeld',
-        leftDetail: '8 stappen · 9 holes · 40 vragen · Globale indicatie · 8 minuten',
+        leftDetail: '8 stappen · 9 holes · 40 vragen · Globale indicatie · 5 minuten',
         rightLabel: 'Het MentalRoutine Assessment',
         rightTitle: 'Volledig spelersprofiel',
         rightDetail: '8 stappen + 4 factoren · PDF-profiel · 3 trainingsrapporten uit 12 · 25 minuten',
@@ -1965,21 +1981,21 @@
     en: {
       meta: {
         title: 'Free QuickScan — How do you handle the moments around every shot? | MentalRoutine',
-        description: 'Take the free QuickScan: play 9 holes and see in 8 minutes how you handle the moments before, during and after every shot. Your mental profile on screen right away. Based on 10 years of research with 1,000+ golfers.',
+        description: 'Take the free QuickScan: play 9 holes and see in 5 minutes how you handle the moments before, during and after every shot. Your mental profile on screen right away. Based on 10 years of research with 1,000+ golfers.',
         htmlLang: 'en'
       },
       langToggle: { other: 'NL', otherFull: 'Nederlands', current: 'EN' },
       skipLink: 'Skip to main content',
-      siteHeaderMid: '9 holes · 8 minutes · Free',
+      siteHeaderMid: '9 holes · 5 minutes · Free',
       hero: {
-        eyebrow: 'Free QuickScan · 9 holes · 8 minutes',
+        eyebrow: 'Free QuickScan · 9 holes · 5 minutes',
         h1a: 'You hit plenty of good shots.',
         h1b: 'So why does the scorecard still tell a different story?',
-        h1em: 'Find out in 8 minutes, free.',
+        h1em: 'Find out in 5 minutes, free.',
         sub: 'Play 9 holes. Your result on screen the moment you finish. Built on 10 years of research.',
         startBtn: 'Start the QuickScan →',
         startBtnAria: 'Start the free QuickScan',
-        badges: ['9 holes · 8 minutes', 'Based on 1,000+ golfers', 'Instant result']
+        badges: ['9 holes · 5 minutes', 'Based on 1,000+ golfers', 'Instant result']
       },
       sp: {
         regionLabel: 'Social proof',
@@ -2002,7 +2018,7 @@
           'You lose shots without actually hitting a bad shot.'
         ]
       },
-      bridge: 'Play 9 holes and discover in 8 minutes how you handle the moments around your shot →',
+      bridge: 'Play 9 holes and discover in 5 minutes how you handle the moments around your shot →',
       bridgeAria: 'Start the QuickScan',
       wyg: {
         label: 'After the 9 holes',
@@ -2037,7 +2053,7 @@
         cta: 'Email me my free report →',
         trust: 'Free · In your inbox in minutes · No spam, ever',
         mockTitle: 'MentalRoutine QuickScan', mockSubtitle: 'Personal mental report', mockWorked: '3 steps worked out', mockLocked: '5 steps locked — in the full assessment',
-        optinUrgency: 'You did the 8-minute work — your personal report is our thank-you. One minute, done.',
+        optinUrgency: 'You did the 5-minute work — your personal report is our thank-you. One minute, done.',
         scoreLabel: 'Total score',
         chipMantra: '✎ Your mantra',
         chipPlan: '◆ Action plan',
@@ -2048,7 +2064,7 @@
         h2a: '9 holes. 40 questions.',
         h2b: 'Instant insight.',
         sub: 'Based on research with 1,000+ golfers — discover where your strength lies and where you can grow.',
-        badges: ['Free', '9 holes · 8 minutes', 'Instant result']
+        badges: ['Free', '9 holes · 5 minutes', 'Instant result']
       },
       quizHeader: {
         logoAria: 'MentalRoutine homepage',
@@ -2170,17 +2186,20 @@
         radarIntro: 'Every shot involves 3 mental phases. Here you can see at a glance how you score per phase — your snapshot from preparation to recovery.',
         radarFootnote: 'Your scores are based on your answers and corrected for handicap. In your free PDF we work out your strongest step and your two biggest growth opportunities.',
         domainsLabel: 'Your 8 steps',
-        domainsH2: 'How do you score per step?',
-        domainsIntro: 'Your 8 mental steps — grouped by the phase of your shot.',
+        domainsH2: 'Your strongest step and your biggest growth opportunity',
+        domainsIntro: 'Why these two stand out and what to do about them is in your report.',
         domainsLocked: 'On this screen you see your strongest step and your biggest growth opportunity — your PDF works out three',
         domainsCta: 'Get your personal report — free →',
         domainsCtaSub: 'In your free PDF: one extra growth opportunity (3 steps worked out), plus interpretation, mantra and action plan — in your inbox',
-        tagStrong: 'Strongest',
+        tagStrong: 'Strongest step',
         tagWeak: 'Biggest growth opportunity',
         heroBadge0: '8 mental steps',
         heroBadge1: '3 phases analysed',
         heroBadge2: 'Based on 1,000+ golfers',
-        printBtn: 'Print or save your result →',
+        heroCta: 'Get your full report + e-book — free ↓',
+        lockStrong: 'How to use this step as an anchor: in your report',
+        lockWeak: 'Why, and what to do about it: in your report',
+        lockRest: 'The other 6 steps: in your report',
         phaseLabels: ['Pre-shot routine', 'The swing', 'Post-shot routine'],
         phaseSubs: ['Focus & Concentration', 'Conviction & Trust', 'Evaluation, Acceptance, Analysis & Transfer'],
         phaseDescs: [
@@ -2205,27 +2224,23 @@
         h2b: 'Mental Quickscan',
         h2plan: 'Get your {domain} breakdown.',
         h2planFallback: 'Get your personal report.',
-        intro: 'Your biggest growth opportunity is now clear. Your free report shows you what to do about it:',
+        intro: 'Your biggest growth opportunity is now clear. Leave your email address and you get, for free:',
         trustPrivacy: 'Private & secure',
         trustTime: 'Within minutes',
         trustNoSpam: 'No spam',
         checklist: [
-          'Your strongest step and your two biggest growth opportunities — each worked out with interpretation and 3 tips',
-          'Concrete tips that fit your game and level',
-          'Your profile per phase: pre-shot, swing, post-shot — where are your gains?',
-          'A personal mantra for the course',
-          'Ready-to-use AI coaching prompts — paste them into ChatGPT or Claude',
-          'Your action plan for before, during and after your round',
-          'Your discount code for the full assessment — should you want to go deeper'
+          'Your personal 11-page report: your biggest growth opportunities, each with 3 tips, and how to use your strongest step as an anchor',
+          'Your own mantra and an action plan for before, during and after your round',
+          'The e-book <em>Mental Routine for Golf</em>',
+          'Discount code for the full assessment: $69 instead of $79, valid until 31 March 2027',
+          'After that, a tip by email now and then. Unsubscribe with one click'
         ],
         checklistPersonal: [
-          'Your two biggest growth opportunities ({weak} + one more) — each worked out with 3 tips',
-          'How to use your strongest step ({strong}) as an anchor in your game',
-          'Concrete tips that fit your game and level',
-          'A personal mantra for the course',
-          'Ready-to-use AI coaching prompts — paste them into ChatGPT or Claude',
-          'Your action plan for before, during and after your round',
-          'Your discount code for the full assessment — should you want to go deeper'
+          'Your personal 11-page report: your biggest growth opportunities ({weak} + one more), each with 3 tips, and how to use {strong} as an anchor',
+          'Your own mantra and an action plan for before, during and after your round',
+          'The e-book <em>Mental Routine for Golf</em>',
+          'Discount code for the full assessment: $69 instead of $79, valid until 31 March 2027',
+          'After that, a tip by email now and then. Unsubscribe with one click'
         ],
         checklistAria: 'Contents of the PDF',
         nextStepsLabel: "What's next?",
@@ -2248,7 +2263,8 @@
         },
         submit: 'Send my report →',
         submitting: 'Sending...',
-        sub: "You'll receive your PDF within minutes. Check your spam folder too.",
+        ebookBtn: 'Download the e-book now →',
+        sub: "You'll receive your report and the e-book within minutes. Check your spam folder too.",
         privacy: 'We never share your data with third parties.',
         sampleLink: 'Curious what such a report looks like? See a sample first →',
         buyEscape: 'Already convinced? Skip the wait — go straight to the full assessment (with code QUICKSCAN10) →',
@@ -2266,7 +2282,7 @@
         h2: 'QuickScan vs. Assessment',
         leftLabel: 'This QuickScan',
         leftTitle: 'Free quick diagnosis',
-        leftDetail: '8 steps · 9 holes · 40 questions · Global indication · 8 minutes',
+        leftDetail: '8 steps · 9 holes · 40 questions · Global indication · 5 minutes',
         rightLabel: 'The MentalRoutine Assessment',
         rightTitle: 'Full player profile',
         rightDetail: '8 steps + 4 factors · PDF profile · 3 training reports from 12 · 25 minutes',
@@ -2538,6 +2554,10 @@
       + '<div class="quiz-domain-header">'
       + '<div class="quiz-domain-number" aria-hidden="true">' + (isNL ? 'Hole 1' : 'Hole 1') + '</div>'
       + '<div class="quiz-domain-subtitle">' + (isNL ? '3 vragen' : '3 questions') + '</div>'
+      + '<p class="quiz-intro">' + (isNL
+          ? 'In 9 holes beantwoord je 40 korte stellingen over wat er in je hoofd gebeurt vóór, tijdens en na een slag. Het kost ongeveer 5 minuten en goede of foute antwoorden zijn er niet. Na de laatste hole zie je meteen je score, zonder e-mailadres. Wil je daarna je volledige rapport van 11 pagina\'s en het e-book, dan mailen we ze je gratis.'
+          : 'Over 9 holes you answer 40 short statements about what goes on in your head before, during and after a shot. It takes about 5 minutes and there are no right or wrong answers. After the last hole you see your score straight away, without giving an email address. If you then want your full 11-page report and the e-book, we email them to you for free.')
+      + '</p>'
       + '</div>'
       + '<div class="quiz-domain-questions">'
       // Geslacht
@@ -2891,6 +2911,7 @@
   }
 
   function buildResultScreen() {
+    mrEbookLink();   // e-book-knop op het bedankscherm in de taal van de uitslag
     var total = state.totalScore;
     var scores = state.domainScores;
 
@@ -2951,8 +2972,8 @@
     var labelEl = document.getElementById(labelId);
     if (labelEl) labelEl.textContent = currentLang === 'nl' ? 'Benieuwd wat de blinde vlek van je flight is?' : 'Curious what your flight\'s blind spot is?';
     var weakShare = (typeof T !== 'undefined' && T.domains) ? T.domains[state.weakestDomain] : '';
-    var msgNl = 'Mijn grootste groeikans blijkt ' + weakShare + ' te zijn. Het kostte me 8 minuten om daarachter te komen (gratis). Benieuwd naar die van jou? 👉 mentalroutine.com/quickscan';
-    var msgEn = 'Turns out my biggest growth opportunity is ' + weakShare + '. Took me 8 minutes to find out (free). Curious what yours is? 👉 mentalroutine.com/quickscan';
+    var msgNl = 'Mijn grootste groeikans blijkt ' + weakShare + ' te zijn. Het kostte me 5 minuten om daarachter te komen (gratis). Benieuwd naar die van jou? 👉 mentalroutine.com/quickscan';
+    var msgEn = 'Turns out my biggest growth opportunity is ' + weakShare + '. Took me 5 minutes to find out (free). Curious what yours is? 👉 mentalroutine.com/quickscan';
     var msg = currentLang === 'nl' ? msgNl : msgEn;
     var waLabel = currentLang === 'nl' ? 'Delen via WhatsApp' : 'Share on WhatsApp';
     var xLabel = currentLang === 'nl' ? 'Delen via X' : 'Share on X';
@@ -3112,55 +3133,25 @@
 
 
   function buildDomainBars(scores, strongIdx, weakIdx) {
+    // Sinds 8-12-2026 (minder op het scherm, meer in het rapport): alleen de sterkste stap en de grootste groeikans,
+    // met score; het waarom en de andere zes stappen staan in het rapport.
     var container = document.getElementById('domain-bars');
     var LOCK_SVG = '<span class="domain-bar-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>';
-
-    var GROUPS = [
-      { label: T.results.groupLabels[0], domains: [0, 1] },
-      { label: T.results.groupLabels[1], domains: [2, 3] },
-      { label: T.results.groupLabels[2], domains: [4, 5, 6, 7] }
-    ];
-
-    var html = '';
-    GROUPS.forEach(function(group) {
-      html += '<div class="domain-group">'
-        + '<div class="domain-group-hdr">'
-        + '<span class="domain-group-line"></span>'
-        + '<span class="domain-group-label">' + group.label + '</span>'
-        + '<span class="domain-group-line"></span>'
+    function rij(i, tagHtml, lockText) {
+      var score = scores[i];
+      var color = score >= 70 ? 'var(--fairway)' : (score >= 40 ? 'var(--gold)' : 'var(--red-soft)');
+      return '<div class="domain-bar">'
+        + '<div class="domain-bar-hdr"><span class="domain-bar-name">' + T.domains[i] + '</span>'
+        + '<span class="domain-bar-score">' + fmt10(score) + '/10</span>' + tagHtml + '</div>'
+        + '<div class="domain-bar-track"><div class="domain-bar-fill" data-width="' + score + '" style="width:0%;background:' + color + '"></div></div>'
+        + '<span class="domain-bar-desc domain-bar-desc--locked">' + LOCK_SVG + ' ' + lockText + '</span>'
         + '</div>';
-
-      group.domains.forEach(function(i) {
-        var isRevealed = (i === strongIdx || i === weakIdx);
-        var lockedClass = isRevealed ? '' : ' domain-bar--locked';
-        var score = scores[i];
-        var color = score >= 70 ? 'var(--fairway)' : (score >= 40 ? 'var(--gold)' : 'var(--red-soft)');
-        var tag = '';
-        if (i === strongIdx) tag = '<span class="domain-bar-tag domain-bar-tag--strong">' + T.results.tagStrong + '</span>';
-        if (i === weakIdx) tag = '<span class="domain-bar-tag domain-bar-tag--weak">' + T.results.tagWeak + '</span>';
-
-        var barWidth = isRevealed ? score : 50;
-        var barColor = isRevealed ? color : 'rgba(27,58,45,.15)';
-        var scoreArea = isRevealed
-          ? '<span class="domain-bar-score">' + fmt10(score) + '/10</span>' + tag
-          : '<span class="domain-bar-score">??</span>' + LOCK_SVG;
-
-        var desc = (isRevealed && T.domainDescs) ? '<span class="domain-bar-desc">' + T.domainDescs[i] + '</span>' : '';
-        html += '<div class="domain-bar' + lockedClass + '">'
-          + '<div class="domain-bar-hdr">'
-          + '<span class="domain-bar-name">' + T.domains[i] + '</span>'
-          + scoreArea
-          + '</div>'
-          + desc
-          + '<div class="domain-bar-track"><div class="domain-bar-fill" data-width="' + barWidth + '" style="width:0%;background:' + barColor + '"></div></div>'
-          + '</div>';
-      });
-
-      html += '</div>';
-    });
-
+    }
+    var html = rij(strongIdx, '<span class="domain-bar-tag domain-bar-tag--strong">' + T.results.tagStrong + '</span>', T.results.lockStrong)
+      + rij(weakIdx, '<span class="domain-bar-tag domain-bar-tag--weak">' + T.results.tagWeak + '</span>', T.results.lockWeak)
+      + '<div class="domain-bar domain-bar--locked domain-bar--rest"><div class="domain-bar-hdr"><span class="domain-bar-name">'
+      + T.results.lockRest + '</span><span class="domain-bar-score">??</span>' + LOCK_SVG + '</div></div>';
     container.innerHTML = html;
-
     setTimeout(function() {
       container.querySelectorAll('.domain-bar-fill').forEach(function(bar) {
         bar.style.width = bar.getAttribute('data-width') + '%';
@@ -3214,6 +3205,15 @@
     }
     return out.length ? out.join(',') : 'none';
   })();
+
+  // De e-book-knop op het bedankscherm: NL-pdf voor nl, anders Engels; telt mee in de portal (via /api/ebook) en Plausible.
+  function mrEbookLink() {
+    var a = document.getElementById('optin-ebook');
+    if (!a) return;
+    var l = currentLang === 'nl' ? 'nl' : 'en';
+    a.href = '/api/ebook?lang=' + l + '&source=quickscan';
+    a.onclick = function () { if (window.plausible) plausible('ebook_download', { props: { lang: l, source: 'quickscan' } }); };
+  }
 
   function startQuiz() {
     initQuiz();
@@ -3285,6 +3285,7 @@
       var thanks = document.getElementById('optin-thanks');
       thanks.classList.add('visible');
       thanks.focus();
+      mrEbookLink();
       // No share buttons on the thank-you screen (only on the result screen).
       if (window.plausible) plausible('quiz_optin', { props: { score: String(state.totalScore), route: MR_ROUTE } });
       mrMeta('Lead', { content_name: 'QuickScan' }, false);
@@ -3330,7 +3331,9 @@
   // ?start=1 (links from the homepage, which is the QuickScan's landing now): open hole 1
   // directly. Must run LAST — the initial-display block above hides #phase-quiz on load.
   // If anything fails, fall back to the landing so the visitor never sees a blank page.
-  if (new URLSearchParams(window.location.search).get('start') === '1') {
+  // Sinds 8-12-2026 start de QuickScan altijd direct op Hole 1 (advertenties linken naar /quickscan zonder route);
+  // ?start=0 toont nog de oude landing (alleen voor testen).
+  if (new URLSearchParams(window.location.search).get('start') !== '0') {
     try {
       startQuiz();
     } catch (e) {

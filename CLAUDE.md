@@ -96,6 +96,9 @@
   rondes nalezen verwerkt. **De QuickScan-vragen en de antwoordschaal nooit zelf aanpassen** (meetinstrument; besluit opdrachtgever
   23-11); de open taalpunten daarin staan in §12. Socialemedia-links = de echte accounts uit SocialScraper. MentalRoutine is in **2026** gestart; het onderzoek
   met 1.000+ golfers loopt sinds 2016 (beide jaartallen kloppen, niet gelijktrekken).
+  **QuickScan = landingspagina voor advertenties (8-12-2026, sessieverslag §13)**: `/quickscan` opent direct Hole 1 met uitleg;
+  uitslag kort (score, 3 fases, sterkste stap + grootste groeikans, rest op slot), formulier direct daarna, geen printknop;
+  aanbod rapport + e-book + QUICKSCAN10 t/m 31-3-2027 + tips per mail. Mobiel eerst: test altijd op 320/390/412 px.
   **Op 16-11-2026 opnieuw gemaakt met de drie nieuwe onderdelen (woordenboek, kaartje per speler, gesprek met één speler;
   portal `e74e888`, website `af5caba`): rapport 24–29 p., bijlage 7 p.; `teams-check.js` 429 controles. Verslag: portal-repo
   `docs/SESSIE_TEAMRAPPORT_16NOV2026.md`.**

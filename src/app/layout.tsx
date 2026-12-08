@@ -28,7 +28,7 @@ const cormorant = localFont({
 
 const SITE_TITLE = "MentalRoutine for Golfers — Free QuickScan of your mental game";
 const SITE_DESCRIPTION =
-  "You hit plenty of good shots. So why does the scorecard still tell a different story? Take the free 8-minute QuickScan and see how you handle the moments before, during and after every shot.";
+  "You hit plenty of good shots. So why does the scorecard still tell a different story? Take the free 5-minute QuickScan and see how you handle the moments before, during and after every shot.";
 
 export const metadata: Metadata = {
   title: SITE_TITLE,

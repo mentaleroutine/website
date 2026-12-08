@@ -14,7 +14,7 @@ type Meta = { title: string; description: string };
 const HOME_EN = "MentalRoutine for Golfers — Free QuickScan of your mental game";
 const HOME_NL: Meta = {
   title: "MentalRoutine voor golfers — gratis QuickScan van je mentale spel",
-  description: "Je slaat genoeg goede slagen. Waarom vertelt de scorekaart dan toch een ander verhaal? Doe de gratis QuickScan van 8 minuten en zie hoe jij omgaat met de momenten voor, tijdens en na elke slag.",
+  description: "Je slaat genoeg goede slagen. Waarom vertelt de scorekaart dan toch een ander verhaal? Doe de gratis QuickScan van 5 minuten en zie hoe jij omgaat met de momenten voor, tijdens en na elke slag.",
 };
 
 export const PAGE_META_NL: Record<string, { en: string; nl: Meta }> = {
