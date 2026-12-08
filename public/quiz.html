@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- De QuickScan start direct (behalve met ?start=0): verberg de oude landing al vóór de eerste weergave en toon het
+       QuickScan-kader, anders flitst de landing ±2 s in beeld en verspringt de pagina (CLS 1,0 gemeten op 8-12-2026).
+       startQuiz() haalt de class weer weg; mislukt de start, dan komt de landing alsnog in beeld. -->
+  <script>try{if(new URLSearchParams(location.search).get('start')!=='0')document.documentElement.className+=' mr-auto'}catch(e){}</script>
+  <style>.mr-auto #phase-landing{display:none!important}.mr-auto #phase-quiz.hidden{display:flex!important}</style>
   <meta name="description" content="Take the free QuickScan: play 9 holes and see in 5 minutes how you handle the moments before, during and after every shot. Your mental profile on screen right away. Based on 10 years of research with 1,000+ golfers.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.mentalroutine.com/quickscan">
@@ -25,9 +30,17 @@
   <meta name="twitter:title" content="Free QuickScan — How do you handle the moments around every shot?">
   <meta name="twitter:description" content="Take the free QuickScan: play 9 holes and see in 5 minutes how you handle the moments before, during and after every shot. Your mental profile on screen right away. Based on 10 years of research with 1,000+ golfers.">
   <meta name="twitter:image" content="https://www.mentalroutine.com/og-image.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <!-- Lettertypen op de eigen site (dec 2026; was Google Fonts: twee extra verbindingen vóór de eerste weergave).
+       Latin-bestanden van Google Fonts (OFL), in public/fonts/quickscan/. -->
+  <link rel="preload" href="/fonts/quickscan/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/quickscan/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/quickscan/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face{font-family:'DM Sans';font-style:normal;font-weight:300 600;font-display:swap;src:url(/fonts/quickscan/dm-sans-latin.woff2) format('woff2')}
+    @font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/quickscan/bebas-neue-latin.woff2) format('woff2')}
+    @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/quickscan/cormorant-garamond-latin.woff2) format('woff2')}
+    @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400 600;font-display:swap;src:url(/fonts/quickscan/cormorant-garamond-italic-latin.woff2) format('woff2')}
+  </style>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :root{
@@ -3319,6 +3332,7 @@
   function startQuiz() {
     initQuiz();
     showPhase('phase-quiz');
+    document.documentElement.classList.remove('mr-auto');
     renderTee();
     if (window.plausible) plausible('quiz_start', { props: { route: MR_ROUTE } });
     mrMeta('QuickScanStart', { route: MR_ROUTE });
@@ -3438,6 +3452,7 @@
     try {
       startQuiz();
     } catch (e) {
+      document.documentElement.classList.remove('mr-auto');
       showPhase('phase-landing');
       if (window.console) console.error('[quickscan] auto-start failed', e);
     }
