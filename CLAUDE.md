@@ -726,7 +726,9 @@ Gebruiker zegt "push" → commit + push → Vercel deployt automatisch.
 > `hero_route` erbij, `hero_warmth` weg; custom property `route`. (Handmatig in het Plausible-dashboard.)
 > **Dec 2026:** de herkenning zit nu ín de QuickScan, dus de volgorde is `quiz_start → quiz_tee_done → quiz_complete →
 > quiz_optin`. Funnel "Herkenning" klopt daardoor niet meer (`narrative_click` komt ná `quiz_start`): in het dashboard goal
-> `quiz_tee_done` toevoegen en de funnel omzetten (handmatig, nog te doen door de opdrachtgever).
+> `quiz_tee_done` toevoegen en de funnel omzetten. **Gedaan 8-12-2026** door de opdrachtgever: goal `quiz_tee_done`, funnel
+> **QuickScan** (sequential: `quiz_start → quiz_tee_done → quiz_complete → quiz_optin`), de oude heet "[OUD]Quiz Funnel[OUD]"
+> (bewaard om te vergelijken). Een funnel "Herkenning" bestond niet. "Assessment Checkout" (2 stappen) nog nalopen.
 
 **(historie, apr 2026)** 35 custom event goals geregistreerd (Settings → Goals). 3 funnels:
 1. **Early Access Signup**: `cta_click` → `form_start` → `plan_select` → `signup` (VERWIJDERD — dode events)
