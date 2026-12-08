@@ -768,7 +768,7 @@ en toe een tip per mail (afmelden met één klik); (5) e-book: knop op het bedan
 - Tests: `funnel-check.js` bijgewerkt (direct Hole 1 + uitleg, geen zijwaarts scrollen op 360 px, alleen 2 stappen bij naam, geen
   printknop, aanbod, e-book-knop); `teams-check.js`, `cookie-check.js` ongewijzigd geslaagd.
 **Zelf te doen (opdrachtgever)**: in Lemon de einddatum van QUICKSCAN10 op 31 maart 2027; de advertentielink op
-`https://www.mentalroutine.com/quickscan` (eventueel met `?utm_source=facebook`); de portal deployen (alleen backend; gedaan 8-12).
+`https://www.mentalroutine.com/quickscan` (eventueel met `?utm_source=facebook`); de portal deployen (alleen backend). **Alle drie gedaan 8-12.**
 **Vervolg 8-12-2026 — "Herken je dit?" verhuisd naar de QuickScan** (besluiten opdrachtgever: eigen scherm vóór Hole 1;
 het blok van de homepage weg, alle knoppen direct naar `/quickscan`). Aanleiding: advertentiebezoekers sloegen het blok over
 (dus geen `entry_route` → geen persoonlijke welkomstpagina in het rapport en geen aansluitende eerste nurture-mail), en op een
@@ -795,5 +795,15 @@ de landing alsnog); (2) lettertypen niet meer via Google Fonts maar zelf (`publi
 cache 30 dagen in `next.config.ts`). Meetscript: `scripts/e2e/speed-check.js`. **Na (live, zelfde meting)**: eerste tekst 1,0 s (was 1,8) · LCP 1,0 s (was 3,4) · tee klaar
 2,1 s (was 4,2) · **CLS 0,00** (was 1,0) · 165 kB / 6 bestanden (was 199 kB / 8); geen verzoeken meer naar Google. De oude landing
 komt niet meer in beeld; `?start=0` toont haar nog. Eerste run telkens trager (koude cache bij Vercel, ±2,8 s serverantwoord).
+**Keten nagelopen (8-12-2026)**: tee → `MR_ROUTE` (bij "Naar Hole 1") → `POST /api/quiz/results` (`entry_route`, ook zonder opt-in) →
+portal `normalize_route` → `quiz_sessions.entry_route` → bij opt-in naar `quiz_task` (PDF-welkomstpagina) en `nurture_task` (mail 1).
+Geen koppeling aan een account (de QuickScan is anoniem; naam + e-mail op de sessie; koop stopt de reeks via het e-mailadres). De 12
+zinnen NL/EN vergeleken tussen tee en portal (`entry_narratives.py`): E4 NL week af ("meer dan zou moeten") → gelijk aan de site
+(portal `e76c895`, 990 tests geslaagd, gedeployd 8-12 15:33, health ok). Niet live getest met een echte opt-in (de testen blokkeren de
+portal). **Plausible (8-12, door de opdrachtgever)**: goal `quiz_tee_done`; funnel "QuickScan" (sequential `quiz_start → quiz_tee_done →
+quiz_complete → quiz_optin`); oude funnel bewaard als "[OUD]Quiz Funnel[OUD]"; "Assessment Checkout" van `section_view` (0%) naar
+pageview `/assessment` → `checkout_click`. Werkbranches `quickscan-landing/-tee/-speed` en `funnel-quickscan` verwijderd.
+**Door de opdrachtgever gedaan**: QUICKSCAN10-einddatum in Lemon, Facebook-advertentielink met `utm_source=facebook`, portal-deploys.
+**Open**: eigen proef via de Facebook-app op een telefoon, tot en met opt-in (mail, PDF-welkomstpagina, beheeroverzicht met route).
 **Om te volgen**: het aandeel opt-ins na afronden (was ± 25%) in Plausible (`quiz_complete` → `quiz_optin`).
 
