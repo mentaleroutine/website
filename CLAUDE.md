@@ -24,7 +24,8 @@
   `quickscanUrl(lang, route)`. CTA's vuren `cta_click{source}`.
 - **QuickScan-tee** (`public/quiz.html`, `renderTee`, 8-12-2026): eerste scherm = "Op de tee · Welke hiervan herken
   jij?": uitleg (`.quiz-intro`; op een telefoon de korte versie `introShort`), opdracht "minstens één", de 12 narratives (NL/EN, kopie van `narratives.ts` in
-  `TEE_GROUPS`; **wijzig je een zin in narratives.ts, dan ook daar**), knop plakt onderin (`.tee-nav`, sticky) en zegt
+  `TEE_GROUPS`; **wijzig je een zin in narratives.ts, dan ook daar én in de portal `backend/app/services/entry_narratives.py`**,
+  die de zinnen citeert in het QuickScan-rapport en de nurture-mails; op 8-12-2026 alle 12 × NL/EN vergeleken, E4 NL rechtgezet), knop plakt onderin (`.tee-nav`, sticky) en zegt
   zelf "Vink er minstens één aan" zolang er niets is aangevinkt. Bij "Naar Hole 1" wordt `MR_ROUTE` = de vinkjes in
   klikvolgorde; een route uit de URL staat vooraf aangevinkt en houdt zijn subroute (`P4.2`). Hole 1 heeft een knop
   terug naar de tee. Events: `narrative_click{route}` per vinkje, `quiz_tee_done{route,count}`.
