@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { Navbar } from "@/components/ui/navbar";
 import { LangProvider, useLang } from "@/context/lang-context";
+import { quickscanUrl } from "@/lib/quickscan";
 import { translations, type Translation } from "@/lib/translations";
 import { methodology, REFERENCES, type MethodologyCopy } from "@/lib/methodology";
 
@@ -499,7 +500,7 @@ function MethodologyContent() {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
-              href="/#recognise"
+              href={quickscanUrl(lang, null)}
               onClick={() => track("cta_click", { source: "methodology" })}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-amber-400 px-7 py-3.5 text-sm font-bold text-green-950 shadow-lg shadow-amber-500/25 hover:bg-amber-300 hover:-translate-y-0.5 transition-all"
             >

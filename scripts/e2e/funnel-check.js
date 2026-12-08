@@ -1,4 +1,4 @@
-// Funnel regression check for www.mentalroutine.com (homepage → narratives → QuickScan → result →
+// Funnel regression check for www.mentalroutine.com (homepage → QuickScan tee (narratives) → result →
 // /assessment). Runs in a real headless browser (Playwright/Chromium). Calls to the portal are
 // BLOCKED, so nothing is written to the production database. See README.md in this folder.
 //
@@ -35,63 +35,82 @@ const inView = (page, sel) =>
 (async () => {
   const browser = await chromium.launch();
 
-  // 1. Homepage: default hero hook, checkboxes, start button, route list → QuickScan at hole 1
+  // 1. Homepage (dec 2026): no "Sound familiar?" block any more; every CTA goes straight to the QuickScan
   {
     const { ctx, page, errors } = await newPage(browser);
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     const h1 = (await page.locator("h1").first().innerText()).replace(/\s+/g, " ");
     check("hero shows P1.1 hook", h1.includes("scorecard still tell a different story"), h1);
-    const start = page.locator("#recognise").getByText("Start the QuickScan");
-    check("start button disabled before ticking", (await start.getAttribute("aria-disabled")) === "true");
-    await page.getByText("I'm a better golfer than my scores show.").click();
-    await page.getByText("I can go from confident to clueless in three holes.").click();
-    check("counter shows 2 selected", (await page.locator("#recognise p[aria-live]").innerText()) === "2 selected");
-    check("narrative_click per tick", (await events(page, "narrative_click")).length === 2);
-    await page.locator("#recognise a", { hasText: "Start the QuickScan" }).click();
+    check("no recognition block on the homepage", (await page.locator("#recognise").count()) === 0);
+    check("hero CTA → /quickscan", (await page.locator("#hero a", { hasText: "Take the free QuickScan" }).getAttribute("href")) === "/quickscan?start=1&lang=en");
+    check("navbar CTA → /quickscan", (await page.locator("header a", { hasText: "Free QuickScan" }).first().getAttribute("href")) === "/quickscan?start=1&lang=en");
+    check("footer QuickScan link → /quickscan", (await page.locator("footer nav a").first().getAttribute("href")) === "/quickscan?start=1&lang=en");
+    await page.locator("#hero a", { hasText: "Take the free QuickScan" }).click();
     await page.waitForURL(/\/quickscan/);
     await page.waitForTimeout(800);
-    check("QuickScan url carries both routes", page.url().endsWith("/quickscan?start=1&lang=en&route=P1,E2"), page.url());
-    check("quiz visible at hole 1", (await page.locator("#phase-quiz").isVisible()) && /1/.test(await page.locator("#quiz-progress-label").innerText()));
-    const qs = await events(page, "quiz_start");
-    check("quiz_start has route P1,E2", qs[0] && qs[0][1] && qs[0][1].route === "P1,E2", JSON.stringify(qs));
-    check("no page errors (homepage flow)", errors.length === 0, errors.join(" | "));
-    await ctx.close();
-  }
-
-  // 2. Every CTA goes to #recognise; an ad route pre-ticks its narrative and keeps the sub-route
-  {
-    const { ctx, page } = await newPage(browser);
-    await page.goto(BASE + "/", { waitUntil: "networkidle" });
-    await page.locator("#hero a", { hasText: "Take the free QuickScan" }).click();
-    await page.waitForTimeout(1000);
-    check("hero CTA → #recognise", page.url().endsWith("/#recognise") && (await inView(page, "#recognise")), page.url());
-    check("navbar CTA → /#recognise", (await page.locator("header a", { hasText: "Free QuickScan" }).first().getAttribute("href")) === "/#recognise");
+    check("desktop: full explanation on the tee", (await page.locator(".quiz-intro").innerText()).includes("40 short statements"));
+    check("hero CTA opens the tee screen", (await page.locator(".tee-page").count()) === 1 && (await page.locator("#quiz-progress-label").textContent()) === "On the tee");
+    check("no page errors (homepage)", errors.length === 0, errors.join(" | "));
     await page.goto(BASE + "/?route=P4.2", { waitUntil: "networkidle" });
     await page.waitForTimeout(600);
-    const h1 = (await page.locator("h1").first().innerText()).replace(/\s+/g, " ");
-    check("ad route swaps hero hook", h1.includes("You can hit the shot in practice"), h1);
-    check("ad route pre-ticks P4", await page.getByRole("checkbox", { name: "I can't reproduce my best golf consistently." }).isChecked());
-    await page.getByText("I can't shake off a bad shot.").click();
-    await page.locator("#recognise a", { hasText: "Start the QuickScan" }).click();
-    await page.waitForURL(/\/quickscan/);
-    check("ad sub-route kept on start", page.url().includes("route=P4.2,E1"), page.url());
+    const h1b = (await page.locator("h1").first().innerText()).replace(/\s+/g, " ");
+    check("ad route swaps hero hook", h1b.includes("You can hit the shot in practice"), h1b);
+    check("ad route travels to the QuickScan", (await page.locator("#hero a", { hasText: "Take the free QuickScan" }).getAttribute("href")) === "/quickscan?start=1&lang=en&route=P4.2");
     await page.goto(BASE + "/methodology", { waitUntil: "networkidle" });
-    check("methodology CTA → /#recognise", (await page.locator("a", { hasText: "Take the free QuickScan" }).last().getAttribute("href")) === "/#recognise");
+    check("methodology CTA → /quickscan", (await page.locator("a", { hasText: "Take the free QuickScan" }).last().getAttribute("href")) === "/quickscan?start=1&lang=en");
     await ctx.close();
   }
 
-  // 3. /quickscan without a route (the ad landing, 8 Dec 2026): straight into hole 1, with the short explanation;
+  // 2. Tee screen: at least one tick, button always in sight on a phone, ticks → entry_route; an ad route is pre-ticked
+  {
+    const { ctx, page, errors } = await newPage(browser, "en-GB");
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto(BASE + "/quickscan?route=P4.2", { waitUntil: "networkidle" });
+    await page.waitForTimeout(800);
+    check("ad route pre-ticks P4 on the tee", await page.getByRole("checkbox", { name: "I can't reproduce my best golf consistently." }).isChecked());
+    await page.getByRole("checkbox", { name: "I can't reproduce my best golf consistently." }).uncheck();
+    const btn = page.locator("#tee-next");
+    check("button disabled and says why", (await btn.isDisabled()) && (await btn.textContent()) === "Tick at least one", await btn.textContent());
+    check("phone: button visible without scrolling", await inView(page, "#tee-next"));
+    await page.getByText("I can't shake off a bad shot.").click();
+    check("one tick is enough", await btn.isEnabled());
+    await page.getByText("I want to improve, but I still want golf to be fun.").scrollIntoViewIfNeeded();
+    check("phone: button still visible after scrolling down", await inView(page, "#tee-next"));
+    await page.getByText("I want to improve, but I still want golf to be fun.").click();
+    await page.getByRole("checkbox", { name: "I can't reproduce my best golf consistently." }).check();
+    check("counter shows 3 ticked", (await page.locator("#tee-count").innerText()) === "3 ticked");
+    check("narrative_click per tick", (await events(page, "narrative_click")).length === 3);
+    await btn.click();
+    await page.waitForTimeout(400);
+    check("then hole 1", /Hole 1/.test(await page.locator("#quiz-progress-label").textContent()) && (await page.locator("#intake-jaar").count()) === 1);
+    const td = await events(page, "quiz_tee_done");
+    check("route = ticks in order, ad keeps its sub-route", td[0] && td[0][1].route === "E1,D4,P4.2", JSON.stringify(td));
+    await page.locator("#quiz-back-btn").click();
+    await page.waitForTimeout(300);
+    check("back from hole 1 to the tee keeps the ticks", (await page.locator(".tee-item input:checked").count()) === 3);
+    check("no page errors (tee)", errors.length === 0, errors.join(" | "));
+    await ctx.close();
+  }
+
+  // 3. /quickscan without a route (the ad landing, 8 Dec 2026): tee screen with the short explanation, nothing ticked;
   //    on a phone the page is never wider than the screen (the 1-10 scale used to stick out)
   for (const [lang, loc] of [["nl", "nl-NL"], ["en", "en-GB"]]) {
     const { ctx, page } = await newPage(browser, loc);
     await page.setViewportSize({ width: 360, height: 780 });
     await page.goto(BASE + "/quickscan?utm_source=facebook", { waitUntil: "networkidle" });
     await page.waitForTimeout(800);
-    check(`[${lang}] /quickscan stays on /quickscan and opens hole 1`, page.url().includes("/quickscan") && (await page.locator("#phase-quiz").isVisible()), page.url());
+    check(`[${lang}] /quickscan stays on /quickscan and opens the tee`, page.url().includes("/quickscan") && (await page.locator(".tee-page").count()) === 1, page.url());
     const intro = await page.locator(".quiz-intro").innerText();
-    check(`[${lang}] explanation under hole 1`, lang === "nl"
-      ? intro.includes("40 korte stellingen") && intro.includes("5 minuten") && intro.includes("zonder e-mailadres") && intro.includes("e-book")
-      : intro.includes("40 short statements") && intro.includes("5 minutes") && intro.includes("without giving an email address") && intro.includes("e-book"), intro);
+    check(`[${lang}] phone: short explanation on the tee (2 sentences)`, lang === "nl"
+      ? intro.includes("5 minuten") && intro.includes("zonder e-mailadres") && intro.includes("e-book") && !intro.includes("40 korte stellingen")
+      : intro.includes("5 minutes") && intro.includes("without giving an email address") && intro.includes("e-book") && !intro.includes("40 short statements"), intro);
+    check(`[${lang}] phone: first statement visible without scrolling`, await inView(page, ".tee-item"));
+    check(`[${lang}] instruction above the list`, (await page.locator(".tee-instr").innerText()).includes(lang === "nl" ? "minstens één" : "at least one"));
+    check(`[${lang}] 12 statements, none ticked`, (await page.locator(".tee-item input").count()) === 12 && (await page.locator(".tee-item input:checked").count()) === 0);
+    const teeW = await page.evaluate(() => [window.innerWidth, document.documentElement.scrollWidth]);
+    check(`[${lang}] phone: tee fits the screen`, teeW[1] <= teeW[0], teeW.join(" / "));
+    await page.locator(".tee-item").first().click();
+    await page.locator("#tee-next").click(); await page.waitForTimeout(300);
     await page.locator('input[name="intake-geslacht"]').first().check();
     await page.selectOption("#intake-jaar", { index: 30 });
     const hcp = page.locator("#intake-hcp"); await hcp.fill("18"); await hcp.dispatchEvent("input"); await hcp.dispatchEvent("change");
@@ -102,11 +121,11 @@ const inView = (page, sel) =>
   }
 
   // 4. Language detection: ?lang > remembered choice > browser language > EN
-  for (const [loc, expect] of [["nl-NL", "herken jij"], ["de-DE", "klingen nach dir"], ["fr-FR", "vous ressemblent"], ["es-ES", "van contigo"], ["it-IT", "sound like you"]]) {
+  for (const [loc, expect] of [["nl-NL", "Hoe het werkt"], ["de-DE", "So funktioniert's"], ["fr-FR", "Comment ça marche"], ["es-ES", "Cómo funciona"], ["it-IT", "How it works"]]) {
     const { ctx, page } = await newPage(browser, loc);
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     await page.waitForTimeout(600);
-    check(`browser ${loc} → right language`, (await page.locator("#recognise h2").innerText()).includes(expect));
+    check(`browser ${loc} → right language`, (await page.locator("header").innerText()).includes(expect));
     await ctx.close();
   }
 
@@ -116,6 +135,7 @@ const inView = (page, sel) =>
     await page.goto(`${BASE}/quickscan?start=1&lang=${lang}&route=P1,E2`, { waitUntil: "networkidle" });
     for (let i = 0; i < 15; i++) {
       if (await page.locator("#phase-results").isVisible()) break;
+      if (await page.locator(".tee-page").count()) { await page.locator(".tee-item").first().click(); await page.locator("#tee-next").click(); await page.waitForTimeout(300); continue; }
       const radio = page.locator('input[name="intake-geslacht"]').first();
       if (await radio.count()) await radio.check();
       if (await page.locator("#intake-jaar").count()) await page.selectOption("#intake-jaar", { index: 30 });
@@ -174,7 +194,7 @@ const inView = (page, sel) =>
     const { ctx, page, errors } = await newPage(browser, "nl-NL");
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     await page.waitForTimeout(600);
-    check("homepage sample link → /samples", (await page.locator("#recognise a", { hasText: "voorbeeldrapporten" }).getAttribute("href")) === "/samples?lang=nl&source=home");
+    check("homepage sample link → /samples", (await page.locator("#hero a", { hasText: "voorbeeldrapporten" }).getAttribute("href")) === "/samples?lang=nl&source=home");
     await page.goto(BASE + "/assessment?lang=nl", { waitUntil: "networkidle" });
     const prev = page.locator("a", { hasText: "Bekijk voorbeeldrapporten" });
     check("/assessment preview → /samples in a new tab", (await prev.getAttribute("href")) === "/samples?report=profile&source=assessment" && (await prev.getAttribute("target")) === "_blank");

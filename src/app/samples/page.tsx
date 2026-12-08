@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Navbar } from "@/components/ui/navbar";
 import { LangProvider, useLang } from "@/context/lang-context";
+import { quickscanUrl } from "@/lib/quickscan";
 import { translations, type Translation } from "@/lib/translations";
 import {
   samples, GOLFERS, REPORTS, GOLFER_HCP, SAMPLE_FILES, reportLang,
@@ -400,7 +401,7 @@ function SamplesContent() {
           ) : (
           <div className="flex flex-col items-center gap-4">
             <a
-              href="/#recognise"
+              href={quickscanUrl(lang, null)}
               onClick={() => track("cta_click", { source: "samples" })}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-amber-400 px-7 py-3.5 text-sm font-bold text-green-950 shadow-lg shadow-amber-500/25 hover:bg-amber-300 hover:-translate-y-0.5 transition-all"
             >

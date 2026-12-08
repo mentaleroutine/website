@@ -14,24 +14,27 @@
   Groepsregels, narratives en sub-narratives = **Henks golfer-voice-keuzes (okt 2026)**; hooks = v1.5.
   Regels: herkennen, niet diagnosticeren; **geen "strokes lost by mindset"-claims**; de 4 factoren
   blijven **onder water** (niet als navigatie); geen persona's.
-- **Secties `/`:** hero (hook P1.1) · `#recognise` "Herken je dit?" (12 narratives als **checkboxes** +
-  één startknop → QuickScan met alle aangevinkte routes `?route=P1,E2,D3`) · `#how-it-works` 3 momenten (pre-shot/swing/post-shot, géén stappen/factoren/aantallen)
-  · `#team` Henk + Berend · `#faq` QuickScan-vragen (`home.faq`, ook JSON-LD) · contact · footer.
-- **`?route=P4.2`** (of `P4`) op `/` toont de hook van die route in de hero (advertenties). De route
-  gaat mee naar de QuickScan → Plausible-props `route` op `quiz_click`/`narrative_click`/`quiz_start`/
-  `quiz_complete`/`quiz_optin`.
-- **Alle CTA's → `#recognise`** (hero, slot, sticky, footer, navbar `/#recognise` op elke pagina, `/methodology`):
-  de QuickScan start ALLEEN vanuit de 12 checkboxes (anders geen narratives). Advertentie-`?route=P4.2` vinkt P4
-  alvast aan en stuurt bij start de exacte subroute mee (`P4.2,E1`). CTA's vuren `cta_click{source}`.
-- **`/quickscan` zonder `route` → 307 naar `/#recognise`** (`next.config.ts` redirects; met `lang` →
-  `/?lang=xx#recognise`). De oude QuickScan-landing in quiz.html is daardoor niet meer bereikbaar (alleen nog
-  met `?route=…&start=1`). `/quickscan` uit de sitemap.
+- **Secties `/`:** hero (hook P1.1, stille link naar `/samples` onder de knop) · `#how-it-works` 3 momenten
+  (pre-shot/swing/post-shot, géén stappen/factoren/aantallen) · `#team` Henk + Berend · `#faq` QuickScan-vragen
+  (`home.faq`, ook JSON-LD) · contact · footer. **Sinds 8-12-2026 staat "Herken je dit?" niet meer op de homepage**
+  maar op het **tee-scherm van de QuickScan** (vóór Hole 1, zie hieronder).
+- **`?route=P4.2`** (of `P4`) op `/` toont de hook van die route in de hero (advertenties) en gaat via de knoppen
+  mee naar de QuickScan, waar die zin op de tee al is aangevinkt.
+- **Alle CTA's → `/quickscan`** (hero, slot, sticky, footer, navbar op elke pagina, `/methodology`, `/samples`) via
+  `quickscanUrl(lang, route)`. CTA's vuren `cta_click{source}`.
+- **QuickScan-tee** (`public/quiz.html`, `renderTee`, 8-12-2026): eerste scherm = "Op de tee · Welke hiervan herken
+  jij?": uitleg (`.quiz-intro`; op een telefoon de korte versie `introShort`), opdracht "minstens één", de 12 narratives (NL/EN, kopie van `narratives.ts` in
+  `TEE_GROUPS`; **wijzig je een zin in narratives.ts, dan ook daar**), knop plakt onderin (`.tee-nav`, sticky) en zegt
+  zelf "Vink er minstens één aan" zolang er niets is aangevinkt. Bij "Naar Hole 1" wordt `MR_ROUTE` = de vinkjes in
+  klikvolgorde; een route uit de URL staat vooraf aangevinkt en houdt zijn subroute (`P4.2`). Hole 1 heeft een knop
+  terug naar de tee. Events: `narrative_click{route}` per vinkje, `quiz_tee_done{route,count}`.
+- **`/quickscan`** opent direct de tee (ook zonder route; de redirect naar de homepage is sinds 8-12-2026 weg).
+  `?start=0` toont nog de oude landing van quiz.html. `/quickscan` uit de sitemap.
 - **Taalkeuze site** (`context/lang-context.tsx`, okt 2026): `?lang=` → eerder zelf gekozen taal
   (localStorage `mr_lang`, gezet door de taalwisselaar) → browsertaal (`navigator.languages`) → EN.
   SSR/eerste render blijft EN (geen hydration-mismatch), daarna direct de gedetecteerde taal. Was: altijd EN.
 - **QuickScan-links** via `src/lib/quickscan.ts` → `/quickscan?start=1&lang=nl|en[&route=]`.
-  `start=1` slaat de eigen landing van quiz.html over (de homepage ís de landing; zonder route redirect
-  `/quickscan` naar `/#recognise`). `/quickscan` = `public/quiz.html` (rewrite).
+  `/quickscan` = `public/quiz.html` (rewrite).
 - **`/assessment`** = verkooppagina voor warme leads (niet in menu). Ingangen: QuickScan-"Al overtuigd?"
   (`/assessment?lang=`), nurture-mails + QuickScan-PDF-mail (portal), één stille link onder de homepage-FAQ
   (`assessmentLink`), footer-menu (`footer.assessment`, tussen methodiek en FAQ), sitemap. Koopknop daar → Lemon. Event `assessment_click{source}`.
@@ -53,7 +56,7 @@
   (de/fr/es zien EN + taalnoot). Manifest + teksten `src/lib/samples.ts` (`SAMPLE_FILES`, paginatelling; 0 = "binnenkort");
   pagina `src/app/samples/`; bestanden `public/samples/{g}/{quickscan,profile,training}-{nl,en}/pNN.webp` + `.pdf`,
   `public/samples/guide-{nl,en}.pdf`; EN-trainingsrapport nog op de oude plek `public/reports/training-samples/{g}/`.
-  Ingangen: homepage (stille link onder de `#recognise`-startknop), QuickScan-opt-in (nieuw tabblad), `/assessment`
+  Ingangen: homepage (stille link onder de heroknop), QuickScan-opt-in (nieuw tabblad), `/assessment`
   (nieuw tabblad; koopknop ongewijzigd). De oude iframe-modal + `sample-standard.html`/`sample-training-report.html` zijn
   weg (redirects). Events `sample_view`/`sample_download`/`samples_click`. **Vervangen/genereren: stappenplan in
   `docs/SESSIE_QUICKSCAN_FUNNEL_OKT2026.md` §10.5**; de huidige 6 profielen hebben nog 2 bekende fouten (§10.6) en worden

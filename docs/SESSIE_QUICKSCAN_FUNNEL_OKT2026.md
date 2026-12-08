@@ -769,5 +769,22 @@ en toe een tip per mail (afmelden met één klik); (5) e-book: knop op het bedan
   printknop, aanbod, e-book-knop); `teams-check.js`, `cookie-check.js` ongewijzigd geslaagd.
 **Zelf te doen (opdrachtgever)**: in Lemon de einddatum van QUICKSCAN10 op 31 maart 2027; de advertentielink op
 `https://www.mentalroutine.com/quickscan` (eventueel met `?utm_source=facebook`); de portal deployen (alleen backend; gedaan 8-12).
+**Vervolg 8-12-2026 — "Herken je dit?" verhuisd naar de QuickScan** (besluiten opdrachtgever: eigen scherm vóór Hole 1;
+het blok van de homepage weg, alle knoppen direct naar `/quickscan`). Aanleiding: advertentiebezoekers sloegen het blok over
+(dus geen `entry_route` → geen persoonlijke welkomstpagina in het rapport en geen aansluitende eerste nurture-mail), en op een
+telefoon stond de startknop pas onder alle drie de blokken. Henks melding ("uit alle drie de blokken één kiezen") klopte niet met
+de code (één vinkje was genoeg), maar was precies dat: de knop werd pas zichtbaar na het laatste blok.
+- **Tee-scherm** (`renderTee` in `public/quiz.html`): kop "Op de tee", vraag "Welke hiervan herken jij?", de uitleg (verhuisd van
+  Hole 1, nu met "Vink eerst aan wat je herkent"), de opdracht "Vink er minstens één aan. Meer mag ook …" bóven de lijst, de 12 zinnen
+  in 3 blokken (NL/EN, uit `narratives.ts`), en de knop vast onderin beeld; zolang er niets is aangevinkt zegt de knop zelf "Vink er
+  minstens één aan", daarna "Naar Hole 1 →" met "N aangevinkt". Een route uit de URL staat vooraf aangevinkt en houdt zijn
+  subroute. Hole 1 heeft "← Op de tee". Taalwissel op de tee werkt. Events `narrative_click`, `quiz_tee_done`.
+- **Telefoon (≤600px): korte uitleg** van twee zinnen (5 minuten · score meteen zonder e-mailadres · rapport + e-book gratis per
+  mail; `introShort`), zodat de eerste zinnen om aan te vinken al op het eerste scherm staan; op de computer de volledige uitleg.
+- **Homepage**: sectie `#recognise` weg; hero/sticky/slot/footer/navbar en `/methodology`/`/samples` → `quickscanUrl(lang, route)`;
+  de voorbeeldrapporten-link staat nu stil onder de heroknop.
+- Tests: `funnel-check.js` (homepage-knoppen, tee: minstens één, knop zichtbaar op 375×667 ook na scrollen, volgorde van de route,
+  terug naar de tee, 12 zinnen, niet breder dan het scherm), `cookie-check.js` (pagina erachter = heroknop); `teams-check.js` en
+  `legal-check.js` ongewijzigd geslaagd. Telefoon (iPhone 13): tee = 2,5 schermen, eerste twee zinnen zichtbaar zonder scrollen.
 **Om te volgen**: het aandeel opt-ins na afronden (was ± 25%) in Plausible (`quiz_complete` → `quiz_optin`).
 

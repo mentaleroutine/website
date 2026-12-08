@@ -9,7 +9,7 @@ import { FaqsSection } from "@/components/ui/faqs";
 import { HeroRadar } from "@/components/ui/hero-radar";
 import { LangProvider, useLang } from "@/context/lang-context";
 import { translations, type Translation } from "@/lib/translations";
-import { NARRATIVE_GROUPS, DEFAULT_ROUTE, pick, resolveRoute } from "@/lib/narratives";
+import { DEFAULT_ROUTE, pick, resolveRoute } from "@/lib/narratives";
 import { quickscanUrl } from "@/lib/quickscan";
 import { TEAMS_LIVE } from "@/lib/teams-text";
 import { LEGAL_LABELS, legalHref, legalLang } from "@/lib/legal-text";
@@ -46,30 +46,19 @@ function PageContent() {
   const [showStickyBar, setShowStickyBar] = useState(false);
 
   // ?route=P4.2 (from an ad on that route) swaps the hero hook so the visitor lands
-  // on the same message, and pre-ticks that narrative (P4) in "Sound familiar?".
+  // on the same message; the route travels on to the QuickScan, where that narrative
+  // is pre-ticked on the tee screen.
   // Read after mount → the server-rendered default (P1.1) never flickers for the gros.
   const [route, setRoute] = useState<string | null>(null);
-  // "Sound familiar?": visitors tick every narrative they recognise (in click order).
-  // This is the ONLY way into the QuickScan: every CTA on the page leads here first.
-  const [picked, setPicked] = useState<string[]>([]);
   useEffect(() => {
     const r = resolveRoute(new URLSearchParams(window.location.search).get("route"));
     if (r) {
       setRoute(r.route);
-      setPicked([r.route.split(".")[0]]);
       track("hero_route", { route: r.route });
     }
   }, []);
   const heroHook = pick((route && resolveRoute(route)?.hook) || resolveRoute(DEFAULT_ROUTE)!.hook, lang);
   const [heroA, heroB] = splitHook(heroHook);
-  // Routes sent to the QuickScan: the ticked narratives, where the ad's narrative keeps its
-  // exact sub-route ("P4" → "P4.2") so ad performance stays measurable per hook.
-  const pickedRoutes = picked.map(id => (route && route.split(".")[0] === id ? route : id)).join(",");
-  const toggleNarrative = (id: string) => {
-    const on = !picked.includes(id);
-    if (on) track("narrative_click", { route: id }); // per tick → counts per narrative
-    setPicked(prev => (on ? [...prev.filter(x => x !== id), id] : prev.filter(x => x !== id)));
-  };
 
   // Section view tracking via IntersectionObserver
   useEffect(() => {
@@ -83,7 +72,7 @@ function PageContent() {
         }
       }
     }, { threshold: 0.3 });
-    for (const id of ["recognise", "how-it-works", "team", "faq", "contact"]) {
+    for (const id of ["how-it-works", "team", "faq", "contact"]) {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     }
@@ -106,9 +95,11 @@ function PageContent() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Every CTA goes to "Sound familiar?" (#recognise); the QuickScan only starts from there.
+  // Every CTA goes straight to the QuickScan (dec 2026). "Which of these sound familiar?" moved
+  // from this page to the QuickScan's own tee screen, before hole 1 (public/quiz.html).
+  const qsHref = quickscanUrl(lang, route);
   const QuickScanButton = ({ source, className = goldBtn }: { source: string; className?: string }) => (
-    <a href="#recognise" onClick={() => track("cta_click", { source })} className={className}>
+    <a href={qsHref} onClick={() => track("cta_click", { source })} className={className}>
       {H.hero.cta} <span aria-hidden="true">→</span>
     </a>
   );
@@ -145,6 +136,14 @@ function PageContent() {
             <motion.div className="flex flex-col items-center lg:items-start gap-3" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.8 }}>
               <QuickScanButton source="hero" />
               <p className="text-xs text-green-200/50 tracking-wide">{H.hero.meta}</p>
+              {/* Quiet: what a report looks like (was under "Sound familiar?", which moved to the QuickScan). */}
+              <a
+                href={`/samples?lang=${lang}&source=home`}
+                onClick={() => track("samples_click", { source: "home-hero" })}
+                className="text-xs text-green-200/60 hover:text-amber-300 underline-offset-4 hover:underline transition-colors"
+              >
+                {H.samplesLink}
+              </a>
             </motion.div>
 
             <motion.div className="flex justify-center lg:justify-start mt-8" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.9 }}>
@@ -157,76 +156,6 @@ function PageContent() {
 
           {/* Radar chart — example profile across the routine, rotating scores */}
           <HeroRadar steps={T.routine.steps} caption={T.hero.radarCaption} radarAriaLabel={T.hero.radarAriaLabel} />
-        </div>
-      </section>
-
-      {/* ── SOUND FAMILIAR? — the 12 entry narratives ────────────────────── */}
-      <section id="recognise" className="py-28 px-6 bg-[#f6f1e7] scroll-mt-20">
-        <div className="container mx-auto max-w-6xl">
-          <div className="text-center mb-14">
-            <p className="text-xs font-semibold tracking-widest uppercase text-amber-700 mb-3">{H.recognise.label}</p>
-            <h2 className="text-4xl lg:text-5xl font-semibold text-green-950 leading-tight" style={serif}>
-              {H.recognise.h2a} <em>{H.recognise.h2b}</em>
-            </h2>
-            <div className="w-12 h-0.5 bg-amber-500 mx-auto mt-6 mb-6" />
-            <p className="text-stone-600 max-w-xl mx-auto leading-relaxed">{H.recognise.intro}</p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {NARRATIVE_GROUPS.map((group, gi) => (
-              <motion.div key={group.id} className="bg-white rounded-2xl p-6 border border-green-900/[0.07] shadow-lg shadow-green-900/5" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: gi * 0.1 }}>
-                <p className="text-xs font-semibold tracking-widest uppercase text-amber-700 mb-1">{pick(group.name, lang)}</p>
-                <h3 className="text-xl font-semibold text-green-950 mb-5 leading-tight" style={serif}>{pick(group.tagline, lang)}</h3>
-                <ul className="space-y-1">
-                  {group.narratives.map(n => {
-                    const checked = picked.includes(n.id);
-                    return (
-                      <li key={n.id}>
-                        <label className={`flex items-start gap-3 rounded-xl px-3 py-3 -mx-3 text-sm leading-snug cursor-pointer transition-colors ${checked ? "bg-amber-50 text-green-950" : "text-stone-700 hover:bg-amber-50/60 hover:text-green-950"}`}>
-                          <input
-                            type="checkbox"
-                            checked={checked}
-                            onChange={() => toggleNarrative(n.id)}
-                            className="mt-0.5 w-4 h-4 shrink-0 accent-amber-500 cursor-pointer"
-                          />
-                          <span className="flex-1">{pick(n.statement, lang)}</span>
-                        </label>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* One start button for everything that was ticked: all selected narratives
-              travel to the QuickScan as ?route=P1,E2,… and are stored in the portal. */}
-          <div className="mt-10 flex flex-col items-center gap-3">
-            {picked.length > 0 ? (
-              <a
-                href={quickscanUrl(lang, pickedRoutes)}
-                onClick={() => track("quiz_click", { source: "recognise", route: pickedRoutes, count: String(picked.length) })}
-                className={goldBtn}
-              >
-                {H.recognise.start} <span aria-hidden="true">→</span>
-              </a>
-            ) : (
-              <span aria-disabled="true" className={`${goldBtn} opacity-40 cursor-not-allowed hover:translate-y-0 hover:bg-amber-400`}>
-                {H.recognise.start} <span aria-hidden="true">→</span>
-              </span>
-            )}
-            <p className="text-sm text-stone-500" aria-live="polite">
-              {picked.length > 0 ? H.recognise.selected.replace("{n}", String(picked.length)) : H.recognise.footnote}
-            </p>
-            {/* Quiet: show what a report looks like, without competing with the start button. */}
-            <a
-              href={`/samples?lang=${lang}&source=home`}
-              onClick={() => track("samples_click", { source: "home-recognise" })}
-              className="mt-2 text-sm text-stone-500 hover:text-amber-700 underline-offset-4 hover:underline transition-colors"
-            >
-              {H.samplesLink}
-            </a>
-          </div>
         </div>
       </section>
 
@@ -345,7 +274,7 @@ function PageContent() {
               <p className="text-[10px] font-bold tracking-widest uppercase text-green-400/40 mb-5">{T.footer.menuLabel}</p>
               <nav className="flex flex-col gap-3">
                 {[
-                  { label: T.footer.quizLink,    href: '#recognise',     quiz: true  },
+                  { label: T.footer.quizLink,    href: qsHref,           quiz: true  },
                   { label: T.nav.howItWorks,     href: '#how-it-works',  quiz: false },
                   { label: T.footer.methodology, href: '/methodology',   quiz: false },
                   { label: T.footer.assessment,  href: `/assessment?lang=${lang}`, quiz: false },
