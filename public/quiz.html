@@ -348,6 +348,7 @@
     .quiz-next-btn:disabled{background:rgba(184,149,42,.25);color:rgba(27,58,45,.4);box-shadow:none;cursor:not-allowed;transform:none}
 
     /* Op de tee (dec 2026): herkenningsvraag vóór Hole 1; knop plakt onderin zodat hij op een telefoon altijd zichtbaar is */
+    .tee-brand{font-family:var(--font-b,inherit);font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a16207;margin:0 0 .35rem}
     .tee-instr{margin:1.1rem 0 .2rem;font-weight:600;color:var(--text-dark);font-size:1rem}
     .tee-group{background:#fff;border:1px solid rgba(27,58,45,.1);border-radius:10px;padding:1rem 1.1rem .6rem;margin-top:1rem}
     .tee-group-name{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a16207}
@@ -2554,12 +2555,12 @@
 
   var TEE_GROUPS = [{"id": "P", "name": {"nl": "Prestatie", "en": "Performance"}, "tagline": {"nl": "Ik wil minder slagen maken.", "en": "I want to shoot lower."}, "items": [{"id": "P1", "nl": "Ik ben een betere golfer dan mijn scores laten zien.", "en": "I'm a better golfer than my scores show."}, {"id": "P2", "nl": "Het is niet mijn swing die me slagen kost.", "en": "It's not my swing that costs me shots."}, {"id": "P3", "nl": "Ik speel prima, tot de score ertoe gaat doen.", "en": "I play fine until the score starts to matter."}, {"id": "P4", "nl": "Mijn beste golf kan ik niet consequent herhalen.", "en": "I can't reproduce my best golf consistently."}]}, {"id": "E", "name": {"nl": "Beleving", "en": "Emotion & experience"}, "tagline": {"nl": "Ik wil genieten van mijn golf.", "en": "I want to enjoy my golf."}, "items": [{"id": "E1", "nl": "Ik kan een slechte slag niet van me afschudden.", "en": "I can't shake off a bad shot."}, {"id": "E2", "nl": "Ik kan in drie holes van vol vertrouwen naar radeloos gaan.", "en": "I can go from confident to clueless in three holes."}, {"id": "E3", "nl": "Ik denk te veel na terwijl ik gewoon de bal moet slaan.", "en": "I overthink it when I should just hit the ball."}, {"id": "E4", "nl": "Ik hou van golf, maar het raakt me meer dan het zou moeten.", "en": "I love golf, but it gets to me more than it should."}]}, {"id": "D", "name": {"nl": "Ontwikkeling", "en": "Development"}, "tagline": {"nl": "Ik wil beter blijven worden én blijven genieten van het spel.", "en": "I want to keep getting better and still enjoy the game."}, "items": [{"id": "D1", "nl": "Ik weet wat ik moet doen. Ik doe het alleen niet elke keer.", "en": "I know what to do. I just don't do it every time."}, {"id": "D2", "nl": "Ik weet dat ik meer moet oefenen. Het komt er alleen niet van.", "en": "I know I should practise more. It just doesn't happen."}, {"id": "D3", "nl": "Op de range werkt het. In de baan is het weg.", "en": "It works on the range. It disappears on the course."}, {"id": "D4", "nl": "Ik wil beter worden, maar golf moet wel leuk blijven.", "en": "I want to improve, but I still want golf to be fun."}]}];
   var TEE_TXT = {
-    nl: { title: 'Op de tee', sub: 'Welke hiervan herken jij?',
+    nl: { brand: 'De gratis MentalRoutine QuickScan', title: 'Op de tee', sub: 'Welke hiervan herken jij?',
           intro: 'Vink eerst aan wat je herkent; daarna beantwoord je in 9 holes 40 korte stellingen over wat er in je hoofd gebeurt vóór, tijdens en na een slag. Het kost ongeveer 5 minuten en goede of foute antwoorden zijn er niet. Na de laatste hole zie je meteen je score, zonder e-mailadres. Wil je daarna je volledige rapport van 11 pagina\'s en het e-book, dan mailen we ze je gratis.',
           introShort: 'Het kost ongeveer 5 minuten. Je score zie je meteen, zonder e-mailadres; wil je daarna je rapport en het e-book, dan mailen we ze je gratis.',
           instr: 'Vink er minstens één aan. Meer mag ook: dat het er meerdere zijn, is heel gewoon.',
           need: 'Vink er minstens één aan', go: 'Naar Hole 1 →', count: '{n} aangevinkt' },
-    en: { title: 'On the tee', sub: 'Which of these sound familiar?',
+    en: { brand: 'The free MentalRoutine QuickScan', title: 'On the tee', sub: 'Which of these sound familiar?',
           intro: 'First tick what sounds familiar; then, over 9 holes, you answer 40 short statements about what goes on in your head before, during and after a shot. It takes about 5 minutes and there are no right or wrong answers. After the last hole you see your score straight away, without giving an email address. If you then want your full 11-page report and the e-book, we email them to you for free.',
           introShort: 'It takes about 5 minutes. You see your score straight away, without giving an email address; if you then want your report and the e-book, we email them to you for free.',
           instr: 'Tick at least one. More is fine: recognising several is perfectly normal.',
@@ -2596,6 +2597,7 @@
     }).join('');
     document.getElementById('quiz-page-wrap').innerHTML = '<div class="quiz-page tee-page" aria-label="' + X.title + '">'
       + '<div class="quiz-domain-header">'
+      + '<h1 class="tee-brand">' + X.brand + '</h1>'
       + '<div class="quiz-domain-number" aria-hidden="true">' + X.title + '</div>'
       + '<div class="quiz-domain-subtitle">' + X.sub + '</div>'
       + '<p class="quiz-intro"><span class="intro-long">' + X.intro + '</span><span class="intro-short">' + X.introShort + '</span></p>'
