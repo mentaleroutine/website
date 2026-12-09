@@ -1,4 +1,4 @@
-// Funnel regression check for www.mentalroutine.com (homepage → QuickScan tee (narratives) → result →
+// Funnel regression check for www.mentalroutine.com (homepage → QuickScan hole 1-9 → 19th hole (narratives) → result →
 // /assessment). Runs in a real headless browser (Playwright/Chromium). Calls to the portal are
 // BLOCKED, so nothing is written to the production database. See README.md in this folder.
 //
@@ -29,6 +29,25 @@ async function newPage(browser, locale = "en-US") {
   return { ctx, page, errors };
 }
 const events = (page, name) => page.evaluate((n) => window.__ev.filter((e) => e[0] === n), name);
+// Hole 1 (intake) + holes 2-9, stops on the 19th hole (narratives, since 9 Dec 2026).
+async function playToTee(page) {
+  for (let i = 0; i < 12; i++) {
+    if (await page.locator(".tee-page").count()) return true;
+    const radio = page.locator('input[name="intake-geslacht"]').first();
+    if (await radio.count()) await radio.check();
+    if (await page.locator("#intake-jaar").count()) await page.selectOption("#intake-jaar", { index: 30 });
+    const hcp = page.locator("#intake-hcp");
+    if (await hcp.count()) { await hcp.fill("18"); await hcp.dispatchEvent("input"); await hcp.dispatchEvent("change"); }
+    for (const item of await page.locator(".quiz-q-item").all()) {
+      const btns = item.locator(".scale-btn");
+      if (await btns.count()) await btns.nth(4).click();
+    }
+    const next = page.locator("#quiz-next-btn");
+    if (await next.isEnabled()) await next.click(); else return false;
+    await page.waitForTimeout(300);
+  }
+  return (await page.locator(".tee-page").count()) === 1;
+}
 const inView = (page, sel) =>
   page.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }, sel);
 
@@ -48,8 +67,9 @@ const inView = (page, sel) =>
     await page.locator("#hero a", { hasText: "Take the free QuickScan" }).click();
     await page.waitForURL(/\/quickscan/);
     await page.waitForTimeout(800);
-    check("desktop: full explanation on the tee", (await page.locator(".quiz-intro").innerText()).includes("40 short statements"));
-    check("hero CTA opens the tee screen", (await page.locator(".tee-page").count()) === 1 && (await page.locator("#quiz-progress-label").textContent()) === "On the tee");
+    check("desktop: full explanation on hole 1", (await page.locator(".quiz-intro").innerText()).includes("40 short statements"));
+    check("hero CTA opens hole 1 (no tee screen first)", (await page.locator("#intake-jaar").count()) === 1 && (await page.locator(".tee-page").count()) === 0);
+    check("hole 1 says it is the MentalRoutine QuickScan", (await page.locator("h1.tee-brand").textContent()) === "The free MentalRoutine QuickScan");
     check("no page errors (homepage)", errors.length === 0, errors.join(" | "));
     await page.goto(BASE + "/?route=P4.2", { waitUntil: "networkidle" });
     await page.waitForTimeout(600);
@@ -61,62 +81,77 @@ const inView = (page, sel) =>
     await ctx.close();
   }
 
-  // 2. Tee screen: at least one tick, button always in sight on a phone, ticks → entry_route; an ad route is pre-ticked
+  // 2. 19th hole (after hole 9, before the score; since 9 Dec 2026): at least one tick, button always in sight on a
+  //    phone, ticks → entry_route; an ad route is pre-ticked; back to hole 9 keeps the ticks; then the score
   {
     const { ctx, page, errors } = await newPage(browser, "en-GB");
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto(BASE + "/quickscan?route=P4.2", { waitUntil: "networkidle" });
     await page.waitForTimeout(800);
-    check("ad route pre-ticks P4 on the tee", await page.getByRole("checkbox", { name: "I can't reproduce my best golf consistently." }).isChecked());
+    check("starts on hole 1, no back button there", (await page.locator("#intake-jaar").count()) === 1 && !(await page.locator("#quiz-back-btn").isVisible()));
+    check("19th hole reached after hole 9", await playToTee(page));
+    check("19th hole: title + progress label", (await page.locator("#quiz-progress-label").textContent()) === "The 19th hole");
+    check("no score yet before the 19th hole", (await events(page, "quiz_complete")).length === 0);
+    const holes = (await events(page, "quiz_hole")).map((e) => e[1].hole).join(",");
+    check("quiz_hole for every finished hole, numbered as on screen", holes === "1,2,3,4,5,6,7,8,9", holes);
+    check("ad route pre-ticks P4 on the 19th hole", await page.getByRole("checkbox", { name: "I can't reproduce my best golf consistently." }).isChecked());
     await page.getByRole("checkbox", { name: "I can't reproduce my best golf consistently." }).uncheck();
     const btn = page.locator("#tee-next");
     check("button disabled and says why", (await btn.isDisabled()) && (await btn.textContent()) === "Tick at least one", await btn.textContent());
     check("phone: button visible without scrolling", await inView(page, "#tee-next"));
+    check("phone: first statement visible without scrolling", await inView(page, ".tee-item"));
     await page.getByText("I can't shake off a bad shot.").click();
-    check("one tick is enough", await btn.isEnabled());
+    check("one tick is enough", await btn.isEnabled() && (await btn.textContent()) === "See my score →");
     await page.getByText("I want to improve, but I still want golf to be fun.").scrollIntoViewIfNeeded();
     check("phone: button still visible after scrolling down", await inView(page, "#tee-next"));
     await page.getByText("I want to improve, but I still want golf to be fun.").click();
     await page.getByRole("checkbox", { name: "I can't reproduce my best golf consistently." }).check();
     check("counter shows 3 ticked", (await page.locator("#tee-count").innerText()) === "3 ticked");
     check("narrative_click per tick", (await events(page, "narrative_click")).length === 3);
+    await page.locator("#tee-back").click();
+    await page.waitForTimeout(300);
+    check("back from the 19th hole → hole 9", /Hole 9/.test(await page.locator("#quiz-progress-label").textContent()) && (await page.locator(".quiz-q-item").count()) === 5);
+    await page.locator("#quiz-next-btn").click();
+    await page.waitForTimeout(300);
+    check("forward again keeps the ticks", (await page.locator(".tee-item input:checked").count()) === 3);
     await btn.click();
-    await page.waitForTimeout(400);
-    check("then hole 1", /Hole 1/.test(await page.locator("#quiz-progress-label").textContent()) && (await page.locator("#intake-jaar").count()) === 1);
+    await page.waitForTimeout(1500);
+    check("then the score", await page.locator("#phase-results").isVisible());
     const td = await events(page, "quiz_tee_done");
     check("route = ticks in order, ad keeps its sub-route", td[0] && td[0][1].route === "E1,D4,P4.2", JSON.stringify(td));
-    await page.locator("#quiz-back-btn").click();
-    await page.waitForTimeout(300);
-    check("back from hole 1 to the tee keeps the ticks", (await page.locator(".tee-item input:checked").count()) === 3);
-    check("no page errors (tee)", errors.length === 0, errors.join(" | "));
+    const qc = await events(page, "quiz_complete");
+    check("quiz_complete after the 19th hole, with the route", qc.length === 1 && qc[0][1].route === "E1,D4,P4.2", JSON.stringify(qc));
+    check("no page errors (19th hole)", errors.length === 0, errors.join(" | "));
     await ctx.close();
   }
 
-  // 3. /quickscan without a route (the ad landing, 8 Dec 2026): tee screen with the short explanation, nothing ticked;
-  //    on a phone the page is never wider than the screen (the 1-10 scale used to stick out)
+  // 3. /quickscan without a route (the ad landing): hole 1 with the brand line and the short explanation; on a
+  //    phone the page is never wider than the screen (the 1-10 scale used to stick out); 19th hole: nothing ticked
   for (const [lang, loc] of [["nl", "nl-NL"], ["en", "en-GB"]]) {
     const { ctx, page } = await newPage(browser, loc);
     await page.setViewportSize({ width: 360, height: 780 });
     await page.goto(BASE + "/quickscan?utm_source=facebook", { waitUntil: "networkidle" });
     await page.waitForTimeout(800);
-    check(`[${lang}] /quickscan stays on /quickscan and opens the tee`, page.url().includes("/quickscan") && (await page.locator(".tee-page").count()) === 1, page.url());
+    check(`[${lang}] /quickscan stays on /quickscan and opens hole 1`, page.url().includes("/quickscan") && (await page.locator("#intake-jaar").count()) === 1, page.url());
+    check(`[${lang}] brand line on hole 1`, (await page.locator("h1.tee-brand").textContent()) === (lang === "nl" ? "De gratis MentalRoutine QuickScan" : "The free MentalRoutine QuickScan"));
     const intro = await page.locator(".quiz-intro").innerText();
-    check(`[${lang}] phone: short explanation on the tee (2 sentences)`, lang === "nl"
+    check(`[${lang}] phone: short explanation on hole 1 (2 sentences)`, lang === "nl"
       ? intro.includes("5 minuten") && intro.includes("zonder e-mailadres") && intro.includes("e-book") && !intro.includes("40 korte stellingen")
       : intro.includes("5 minutes") && intro.includes("without giving an email address") && intro.includes("e-book") && !intro.includes("40 short statements"), intro);
-    check(`[${lang}] phone: first statement visible without scrolling`, await inView(page, ".tee-item"));
-    check(`[${lang}] instruction above the list`, (await page.locator(".tee-instr").innerText()).includes(lang === "nl" ? "minstens één" : "at least one"));
-    check(`[${lang}] 12 statements, none ticked`, (await page.locator(".tee-item input").count()) === 12 && (await page.locator(".tee-item input:checked").count()) === 0);
-    const teeW = await page.evaluate(() => [window.innerWidth, document.documentElement.scrollWidth]);
-    check(`[${lang}] phone: tee fits the screen`, teeW[1] <= teeW[0], teeW.join(" / "));
-    await page.locator(".tee-item").first().click();
-    await page.locator("#tee-next").click(); await page.waitForTimeout(300);
+    check(`[${lang}] phone: first question visible without scrolling`, await inView(page, ".quiz-q-item"));
+    const w1 = await page.evaluate(() => [window.innerWidth, document.documentElement.scrollWidth]);
+    check(`[${lang}] phone: hole 1 fits the screen`, w1[1] <= w1[0], w1.join(" / "));
     await page.locator('input[name="intake-geslacht"]').first().check();
     await page.selectOption("#intake-jaar", { index: 30 });
     const hcp = page.locator("#intake-hcp"); await hcp.fill("18"); await hcp.dispatchEvent("input"); await hcp.dispatchEvent("change");
     await page.locator("#quiz-next-btn").click(); await page.waitForTimeout(500);
     const breed = await page.evaluate(() => [window.innerWidth, document.documentElement.scrollWidth]);
     check(`[${lang}] phone: hole 2 fits the screen (no sideways scroll)`, breed[1] <= breed[0], breed.join(" / "));
+    check(`[${lang}] 19th hole reached`, await playToTee(page));
+    check(`[${lang}] instruction above the list`, (await page.locator(".tee-instr").innerText()).includes(lang === "nl" ? "minstens één" : "at least one"));
+    check(`[${lang}] 12 statements, none ticked`, (await page.locator(".tee-item input").count()) === 12 && (await page.locator(".tee-item input:checked").count()) === 0);
+    const teeW = await page.evaluate(() => [window.innerWidth, document.documentElement.scrollWidth]);
+    check(`[${lang}] phone: 19th hole fits the screen`, teeW[1] <= teeW[0], teeW.join(" / "));
     await ctx.close();
   }
 

@@ -358,6 +358,7 @@
     .tee-item.on{background:#fbf0d2;color:var(--text-dark)}
     .tee-item input{width:20px;height:20px;margin:.1rem 0 0;flex-shrink:0;accent-color:#b8952a;cursor:pointer}
     .tee-nav{position:sticky;bottom:0;z-index:5;background:var(--cream);margin-top:1.2rem;padding:.85rem 0 calc(.85rem + env(safe-area-inset-bottom));border-top:1px solid rgba(27,58,45,.12);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .tee-back{display:block;margin-top:1rem}
     .tee-count{font-size:.85rem;color:var(--text-body);opacity:.8}
     .tee-nav .quiz-next-btn:disabled{background:#efe3bf;color:rgba(27,58,45,.75)}
     .intro-short{display:none}
@@ -1800,8 +1801,8 @@
         backBtnAria: 'Ga terug naar de vorige hole',
         nextBtn: 'Volgende hole →',
         nextBtnAria: 'Ga naar de volgende hole',
-        finishBtn: 'Bekijk mijn resultaten →',
-        finishBtnAria: 'Bekijk mijn resultaten',
+        finishBtn: 'Bijna bij je score →',
+        finishBtnAria: 'Bijna bij je score',
         answersAria: 'Antwoordopties'
       },
       domains: ['Focus', 'Concentratie', 'Overtuiging', 'Vertrouwen', 'Beoordeling', 'Acceptatie', 'Analyse', 'Transfer'],
@@ -2112,8 +2113,8 @@
         backBtnAria: 'Go back to the previous hole',
         nextBtn: 'Next hole →',
         nextBtnAria: 'Go to the next hole',
-        finishBtn: 'See my results →',
-        finishBtnAria: 'See my results',
+        finishBtn: 'Almost at your score →',
+        finishBtnAria: 'Almost at your score',
         answersAria: 'Answer options'
       },
       domains: ['Focus', 'Concentration', 'Conviction', 'Trust', 'Evaluation', 'Acceptance', 'Analysis', 'Transfer'],
@@ -2555,16 +2556,18 @@
 
   var TEE_GROUPS = [{"id": "P", "name": {"nl": "Prestatie", "en": "Performance"}, "tagline": {"nl": "Ik wil minder slagen maken.", "en": "I want to shoot lower."}, "items": [{"id": "P1", "nl": "Ik ben een betere golfer dan mijn scores laten zien.", "en": "I'm a better golfer than my scores show."}, {"id": "P2", "nl": "Het is niet mijn swing die me slagen kost.", "en": "It's not my swing that costs me shots."}, {"id": "P3", "nl": "Ik speel prima, tot de score ertoe gaat doen.", "en": "I play fine until the score starts to matter."}, {"id": "P4", "nl": "Mijn beste golf kan ik niet consequent herhalen.", "en": "I can't reproduce my best golf consistently."}]}, {"id": "E", "name": {"nl": "Beleving", "en": "Emotion & experience"}, "tagline": {"nl": "Ik wil genieten van mijn golf.", "en": "I want to enjoy my golf."}, "items": [{"id": "E1", "nl": "Ik kan een slechte slag niet van me afschudden.", "en": "I can't shake off a bad shot."}, {"id": "E2", "nl": "Ik kan in drie holes van vol vertrouwen naar radeloos gaan.", "en": "I can go from confident to clueless in three holes."}, {"id": "E3", "nl": "Ik denk te veel na terwijl ik gewoon de bal moet slaan.", "en": "I overthink it when I should just hit the ball."}, {"id": "E4", "nl": "Ik hou van golf, maar het raakt me meer dan het zou moeten.", "en": "I love golf, but it gets to me more than it should."}]}, {"id": "D", "name": {"nl": "Ontwikkeling", "en": "Development"}, "tagline": {"nl": "Ik wil beter blijven worden én blijven genieten van het spel.", "en": "I want to keep getting better and still enjoy the game."}, "items": [{"id": "D1", "nl": "Ik weet wat ik moet doen. Ik doe het alleen niet elke keer.", "en": "I know what to do. I just don't do it every time."}, {"id": "D2", "nl": "Ik weet dat ik meer moet oefenen. Het komt er alleen niet van.", "en": "I know I should practise more. It just doesn't happen."}, {"id": "D3", "nl": "Op de range werkt het. In de baan is het weg.", "en": "It works on the range. It disappears on the course."}, {"id": "D4", "nl": "Ik wil beter worden, maar golf moet wel leuk blijven.", "en": "I want to improve, but I still want golf to be fun."}]}];
   var TEE_TXT = {
-    nl: { brand: 'De gratis MentalRoutine QuickScan', title: 'Op de tee', sub: 'Welke hiervan herken jij?',
-          intro: 'Vink eerst aan wat je herkent; daarna beantwoord je in 9 holes 40 korte stellingen over wat er in je hoofd gebeurt vóór, tijdens en na een slag. Het kost ongeveer 5 minuten en goede of foute antwoorden zijn er niet. Na de laatste hole zie je meteen je score, zonder e-mailadres. Wil je daarna je volledige rapport van 11 pagina\'s en het e-book, dan mailen we ze je gratis.',
+    nl: { brand: 'De gratis MentalRoutine QuickScan', title: 'De 19e hole', sub: 'Welke hiervan herken jij?',
+          lead: 'Nog één ding vóór je score. Vink aan wat je herkent: je rapport sluit daarop aan.',
+          intro: 'In 9 holes beantwoord je 40 korte stellingen over wat er in je hoofd gebeurt vóór, tijdens en na een slag. Het kost ongeveer 5 minuten en goede of foute antwoorden zijn er niet. Na de laatste hole zie je meteen je score, zonder e-mailadres. Wil je daarna je volledige rapport van 11 pagina\'s en het e-book, dan mailen we ze je gratis.',
           introShort: 'Het kost ongeveer 5 minuten. Je score zie je meteen, zonder e-mailadres; wil je daarna je rapport en het e-book, dan mailen we ze je gratis.',
           instr: 'Vink er minstens één aan. Meer mag ook: dat het er meerdere zijn, is heel gewoon.',
-          need: 'Vink er minstens één aan', go: 'Naar Hole 1 →', count: '{n} aangevinkt' },
-    en: { brand: 'The free MentalRoutine QuickScan', title: 'On the tee', sub: 'Which of these sound familiar?',
-          intro: 'First tick what sounds familiar; then, over 9 holes, you answer 40 short statements about what goes on in your head before, during and after a shot. It takes about 5 minutes and there are no right or wrong answers. After the last hole you see your score straight away, without giving an email address. If you then want your full 11-page report and the e-book, we email them to you for free.',
+          need: 'Vink er minstens één aan', go: 'Naar mijn score →', count: '{n} aangevinkt', back: '← Hole 9' },
+    en: { brand: 'The free MentalRoutine QuickScan', title: 'The 19th hole', sub: 'Which of these sound familiar?',
+          lead: 'One more thing before your score. Tick what sounds familiar: your report builds on it.',
+          intro: 'Over 9 holes you answer 40 short statements about what goes on in your head before, during and after a shot. It takes about 5 minutes and there are no right or wrong answers. After the last hole you see your score straight away, without giving an email address. If you then want your full 11-page report and the e-book, we email them to you for free.',
           introShort: 'It takes about 5 minutes. You see your score straight away, without giving an email address; if you then want your report and the e-book, we email them to you for free.',
           instr: 'Tick at least one. More is fine: recognising several is perfectly normal.',
-          need: 'Tick at least one', go: 'On to Hole 1 →', count: '{n} ticked' }
+          need: 'Tick at least one', go: 'See my score →', count: '{n} ticked', back: '← Hole 9' }
   };
 
   // Gekozen zinnen → MR_ROUTE (entry_route in de portal). Een route uit de URL (advertentie "P4.2")
@@ -2580,10 +2583,10 @@
     state.onTee = true;
     var L = currentLang === 'nl' ? 'nl' : 'en';
     var X = TEE_TXT[L];
-    document.getElementById('quiz-progress-fill').style.width = '0%';
+    document.getElementById('quiz-progress-fill').style.width = '100%';
     document.getElementById('quiz-progress-label').textContent = X.title;
     var trk = document.querySelector('.quiz-progress-track');
-    if (trk) trk.setAttribute('aria-valuenow', 0);
+    if (trk) trk.setAttribute('aria-valuenow', 100);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     var groupsHtml = TEE_GROUPS.map(function(g) {
       return '<div class="tee-group">'
@@ -2597,13 +2600,13 @@
     }).join('');
     document.getElementById('quiz-page-wrap').innerHTML = '<div class="quiz-page tee-page" aria-label="' + X.title + '">'
       + '<div class="quiz-domain-header">'
-      + '<h1 class="tee-brand">' + X.brand + '</h1>'
-      + '<div class="quiz-domain-number" aria-hidden="true">' + X.title + '</div>'
+      + '<div class="quiz-domain-number">' + X.title + '</div>'
       + '<div class="quiz-domain-subtitle">' + X.sub + '</div>'
-      + '<p class="quiz-intro"><span class="intro-long">' + X.intro + '</span><span class="intro-short">' + X.introShort + '</span></p>'
+      + '<p class="quiz-intro">' + X.lead + '</p>'
       + '</div>'
       + '<p class="tee-instr">' + X.instr + '</p>'
       + groupsHtml
+      + '<button class="quiz-back-btn tee-back" id="tee-back">' + X.back + '</button>'
       + '<div class="tee-nav"><span class="tee-count" id="tee-count" aria-live="polite"></span>'
       + '<button class="quiz-next-btn" id="tee-next"></button></div>'
       + '</div>';
@@ -2632,7 +2635,12 @@
       MR_ROUTE = teeRoute();
       state.onTee = false;
       if (window.plausible) plausible('quiz_tee_done', { props: { route: MR_ROUTE, count: String(state.teePicked.length) } });
-      renderHole(0);
+      finishQuiz();
+    });
+    document.getElementById('tee-back').addEventListener('click', function() {
+      state.onTee = false;
+      state.currentHole = 8;
+      renderHole(8);
     });
     update();
   }
@@ -2643,6 +2651,7 @@
   function renderIntakeHole(wrap) {
     var saved = state.intakeAnswers;
     var isNL = (currentLang === 'nl');
+    var TX = TEE_TXT[isNL ? 'nl' : 'en'];
 
     // Geboortejaar opties 1930-2010
     var yearOptions = '<option value="">' + (isNL ? 'Selecteer geboortejaar' : 'Select year of birth') + '</option>';
@@ -2667,8 +2676,10 @@
 
     var html = '<div class="quiz-page" aria-label="' + (isNL ? 'Hole 1 — Jouw profiel' : 'Hole 1 — Your profile') + '">'
       + '<div class="quiz-domain-header">'
+      + '<h1 class="tee-brand">' + TX.brand + '</h1>'
       + '<div class="quiz-domain-number" aria-hidden="true">' + (isNL ? 'Hole 1' : 'Hole 1') + '</div>'
       + '<div class="quiz-domain-subtitle">' + (isNL ? '3 vragen' : '3 questions') + '</div>'
+      + '<p class="quiz-intro"><span class="intro-long">' + TX.intro + '</span><span class="intro-short">' + TX.introShort + '</span></p>'
       + '</div>'
       + '<div class="quiz-domain-questions">'
       // Geslacht
@@ -2688,7 +2699,7 @@
       + '</div>'
       + '</div>'
       + '<div class="quiz-nav">'
-      + '<button class="quiz-back-btn" id="quiz-back-btn" aria-label="' + (isNL ? 'Terug naar de tee' : 'Back to the tee') + '">' + (isNL ? '← Op de tee' : '← On the tee') + '</button>'
+      + '<button class="quiz-back-btn" id="quiz-back-btn" style="visibility:hidden" aria-hidden="true" tabindex="-1"></button>'
       + '<button class="quiz-next-btn" id="quiz-next-btn"' + (allFilled ? '' : ' disabled') + ' aria-label="' + (isNL ? 'Volgende hole' : 'Next hole') + '">' + (isNL ? 'Volgende hole →' : 'Next hole →') + '</button>'
       + '</div>'
       + '</div>';
@@ -2729,8 +2740,6 @@
         if (!nextBtn.disabled) goToNextHole(0);
       });
     }
-    var teeBack = document.getElementById('quiz-back-btn');
-    if (teeBack) teeBack.addEventListener('click', function() { renderTee(); });
   }
 
   /* ══════════════════════════════════
@@ -2870,21 +2879,27 @@
   ══════════════════════════════════ */
   function goToNextHole(holeIndex) {
     var holeSeconds = Math.round((Date.now() - state.holeStartTime) / 1000);
-    if (holeIndex > 0 && window.plausible) plausible('quiz_hole', { props: { hole: String(holeIndex), seconds: String(holeSeconds) } });
+    // quiz_hole = hole afgerond, met het nummer dat de golfer ziet (1 = profielvragen … 9); sinds 9-12-2026 ook hole 1 en 9.
+    if (window.plausible) plausible('quiz_hole', { props: { hole: String(holeIndex + 1), seconds: String(holeSeconds) } });
     if (holeIndex < 8) {
       state.currentHole = holeIndex + 1;
       state.holeStartTime = Date.now();
       renderHole(state.currentHole);
     } else {
-      var elapsed = Math.round((Date.now() - state.quizStartTime) / 1000);
-      state.quizDurationSeconds = elapsed;
-      calculateResults();
-      buildResultScreen();
-      showPhase('phase-results');
-      if (window.plausible) plausible('quiz_complete', { props: { seconds: String(elapsed), score: String(state.totalScore), lang: currentLang, route: MR_ROUTE } });
-      mrMeta('QuickScanComplete', { route: MR_ROUTE });
-      saveQuizResults();
+      renderTee();
     }
+  }
+
+  // Na de 19e hole (zinnen aangevinkt): score berekenen, uitslag tonen, opslaan.
+  function finishQuiz() {
+    var elapsed = Math.round((Date.now() - state.quizStartTime) / 1000);
+    state.quizDurationSeconds = elapsed;
+    calculateResults();
+    buildResultScreen();
+    showPhase('phase-results');
+    if (window.plausible) plausible('quiz_complete', { props: { seconds: String(elapsed), score: String(state.totalScore), lang: currentLang, route: MR_ROUTE } });
+    mrMeta('QuickScanComplete', { route: MR_ROUTE });
+    saveQuizResults();
   }
 
   /* ══════════════════════════════════
@@ -3310,7 +3325,7 @@
   // ad ("P4.2"); sent with the funnel events and stored in the portal (entry_route).
   // Only valid codes survive, de-duplicated, max 12; nothing valid → 'none'.
   // Sinds dec 2026 stelt het tee-scherm de vraag zelf; een route uit de URL staat daar vooraf aangevinkt
-  // en MR_ROUTE wordt bij "Naar Hole 1" gezet op wat de golfer koos (teeRoute).
+  // en MR_ROUTE wordt op de 19e hole (na hole 9, vóór de score) gezet op wat de golfer koos (teeRoute).
   var MR_URL_ROUTES = (function () {
     var raw = (new URLSearchParams(window.location.search).get('route') || '').toUpperCase().split(',');
     var out = [];
@@ -3335,7 +3350,8 @@
     initQuiz();
     showPhase('phase-quiz');
     document.documentElement.classList.remove('mr-auto');
-    renderTee();
+    state.onTee = false;
+    renderHole(0);
     if (window.plausible) plausible('quiz_start', { props: { route: MR_ROUTE } });
     mrMeta('QuickScanStart', { route: MR_ROUTE });
   }
