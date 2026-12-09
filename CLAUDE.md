@@ -17,19 +17,23 @@
 - **Secties `/`:** hero (hook P1.1, stille link naar `/samples` onder de knop) · `#how-it-works` 3 momenten
   (pre-shot/swing/post-shot, géén stappen/factoren/aantallen) · `#team` Henk + Berend · `#faq` QuickScan-vragen
   (`home.faq`, ook JSON-LD) · contact · footer. **Sinds 8-12-2026 staat "Herken je dit?" niet meer op de homepage**
-  maar op het **tee-scherm van de QuickScan** (vóór Hole 1, zie hieronder).
+  maar in de QuickScan, sinds 9-12-2026 op **de 19e hole** (na hole 9, vóór de score; zie hieronder).
 - **`?route=P4.2`** (of `P4`) op `/` toont de hook van die route in de hero (advertenties) en gaat via de knoppen
   mee naar de QuickScan, waar die zin op de tee al is aangevinkt.
 - **Alle CTA's → `/quickscan`** (hero, slot, sticky, footer, navbar op elke pagina, `/methodology`, `/samples`) via
   `quickscanUrl(lang, route)`. CTA's vuren `cta_click{source}`.
-- **QuickScan-tee** (`public/quiz.html`, `renderTee`, 8-12-2026): eerste scherm = "Op de tee · Welke hiervan herken
-  jij?": uitleg (`.quiz-intro`; op een telefoon de korte versie `introShort`), opdracht "minstens één", de 12 narratives (NL/EN, kopie van `narratives.ts` in
-  `TEE_GROUPS`; **wijzig je een zin in narratives.ts, dan ook daar én in de portal `backend/app/services/entry_narratives.py`**,
-  die de zinnen citeert in het QuickScan-rapport en de nurture-mails; op 8-12-2026 alle 12 × NL/EN vergeleken, E4 NL rechtgezet), knop plakt onderin (`.tee-nav`, sticky) en zegt
-  zelf "Vink er minstens één aan" zolang er niets is aangevinkt. Bij "Naar Hole 1" wordt `MR_ROUTE` = de vinkjes in
-  klikvolgorde; een route uit de URL staat vooraf aangevinkt en houdt zijn subroute (`P4.2`). Hole 1 heeft een knop
-  terug naar de tee. Events: `narrative_click{route}` per vinkje, `quiz_tee_done{route,count}`.
-- **`/quickscan`** opent direct de tee (ook zonder route; de redirect naar de homepage is sinds 8-12-2026 weg).
+- **QuickScan-volgorde (sinds 9-12-2026)**: **Hole 1** (profielvragen) is het eerste scherm, met de regel "De gratis MentalRoutine
+  QuickScan" (`TEE_TXT.brand`, de `<h1>`) en de uitleg (`.quiz-intro`; op een telefoon `introShort`). Na hole 9 (knop "Bijna bij je
+  score →") volgt **de 19e hole** (`renderTee`): "Welke hiervan herken jij?", "Nog één ding vóór je score", de 12 narratives (NL/EN, kopie
+  van `narratives.ts` in `TEE_GROUPS`; **wijzig je een zin in narratives.ts, dan ook daar én in de portal
+  `backend/app/services/entry_narratives.py`**, die de zinnen citeert in het QuickScan-rapport en de nurture-mails), minstens één; de
+  knop plakt onderin (`.tee-nav`) en zegt zelf "Vink er minstens één aan"; "← Hole 9" gaat terug (vinkjes blijven). "Naar mijn score →"
+  zet `MR_ROUTE` = de vinkjes in klikvolgorde (een route uit de URL staat vooraf aangevinkt en houdt zijn subroute `P4.2`) en roept
+  `finishQuiz()` (score, `quiz_complete`, opslaan met `entry_route`). **Waarom**: 8-12 tot 9-12 stond de zinnenlijst vóór Hole 1; van de
+  eerste ± 52 advertentiebezoekers vinkte niemand iets aan (website-doc §13). Events: `narrative_click{route}` per vinkje,
+  `quiz_tee_done{route,count}`; `quiz_hole{hole,seconds}` na **elke** hole, `hole` = het nummer op het scherm (1–9; vóór 9-12 was
+  `"1"` = Hole 2 en ontbraken 1 en 9). Afhaken per hole: Plausible → Goals `quiz_hole` → Properties `hole`.
+- **`/quickscan`** opent direct Hole 1 (ook zonder route; de redirect naar de homepage is sinds 8-12-2026 weg).
   `?start=0` toont nog de oude landing van quiz.html. `/quickscan` uit de sitemap.
 - **Taalkeuze site** (`context/lang-context.tsx`, okt 2026): `?lang=` → eerder zelf gekozen taal
   (localStorage `mr_lang`, gezet door de taalwisselaar) → browsertaal (`navigator.languages`) → EN.
@@ -38,8 +42,7 @@
   `/quickscan` = `public/quiz.html` (rewrite).
   **Taal van de QuickScan** (`detectLang` in quiz.html): `?lang=` → eerder gekozen taal (localStorage `mr_quiz_lang`) →
   telefoon-/browsertaal (`nl*` → NL) → EN. Een advertentielink zonder `lang` geeft dus EN aan wie de telefoon niet op
-  Nederlands heeft: zet in advertentielinks altijd `lang=nl` of `lang=en`. Bovenaan het tee-scherm staat sinds 9-12-2026
-  de regel "De gratis MentalRoutine QuickScan" (`TEE_TXT.brand`, de `<h1>` van het scherm).
+  Nederlands heeft: zet in advertentielinks altijd `lang=nl` of `lang=en`.
 - **`/assessment`** = verkooppagina voor warme leads (niet in menu). Ingangen: QuickScan-"Al overtuigd?"
   (`/assessment?lang=`), nurture-mails + QuickScan-PDF-mail (portal), één stille link onder de homepage-FAQ
   (`assessmentLink`), footer-menu (`footer.assessment`, tussen methodiek en FAQ), sitemap. Koopknop daar → Lemon. Event `assessment_click{source}`.
@@ -692,8 +695,8 @@ Gebruiker zegt "push" → commit + push → Vercel deployt automatisch.
 
 | Event | Props | Waar / trigger |
 |-------|-------|----------------|
-| `narrative_click` | `route: "P1"…"D4"` | vinkje aan bij een van de 12 herkenningszinnen (per vinkje 1 event → telling per zin); **sinds 8-12-2026 op het tee-scherm van de QuickScan** (was de homepage) |
-| `quiz_tee_done` | `route` (vinkjes in klikvolgorde, bv. `"E1,D4,P4.2"`), `count` | **NIEUW (8-12)** — QuickScan: "Naar Hole 1" op het tee-scherm |
+| `narrative_click` | `route: "P1"…"D4"` | vinkje aan bij een van de 12 herkenningszinnen (per vinkje 1 event → telling per zin); **sinds 9-12-2026 op de 19e hole van de QuickScan** (8-12 vóór Hole 1; daarvoor de homepage) |
+| `quiz_tee_done` | `route` (vinkjes in klikvolgorde, bv. `"E1,D4,P4.2"`), `count` | **NIEUW (8-12)** — QuickScan: "Naar mijn score" op de 19e hole (sinds 9-12; 8-12 "Naar Hole 1") |
 | `hero_route` | `route: "P4.2"` e.d. | **NIEUW** — bezoeker kwam binnen met `?route=` (advertentie) → hero toont die hook |
 | `quiz_click` | (historie) `source: "recognise"` + lijst `route` | vuurde de startknop onder het homepageblok; **bestaat sinds 8-12-2026 niet meer**. QuickScan-knoppen vuren nu `cta_click{source}` (`hero`/`final`/`sticky`/`footer`/`methodology`/`samples`) |
 | `methodology_click` | `source: "phases"\|"assessment"` | Link naar `/methodology` |
@@ -709,7 +712,7 @@ Gebruiker zegt "push" → commit + push → Vercel deployt automatisch.
 | `faq_open` | `question` | FAQ-vraag geopend |
 | `contact_submit` / `contact_error` · `pro_program_submit` / `pro_program_error` · `lang_switch` | | ongewijzigd |
 | `methodology_read_full` / `methodology_refs_open` | | `/methodology` |
-| **quiz.html:** `quiz_start` (`route`) · `quiz_hole` · `quiz_complete` (`seconds,score,lang,route`) · `quiz_optin` (`score,route`) · `quiz_optin_error` · `quiz_lang_switch` | `route` = `P2`/`P4.2`/`none` | Quiz-funnel; met `?start=1` vuurt `quiz_start` direct bij laden |
+| **quiz.html:** `quiz_start` (`route`) · `quiz_hole` (`hole` 1–9 = nummer op het scherm, sinds 9-12) · `quiz_complete` (`seconds,score,lang,route`) · `quiz_optin` (`score,route`) · `quiz_optin_error` · `quiz_lang_switch` | `route` = `P2`/`P4.2`/`none` | Quiz-funnel; met `?start=1` vuurt `quiz_start` direct bij laden |
 | + outbound-links · file-downloads | automatisch | Plausible-extensies |
 
 - **VERVALLEN** (vuren niet meer): `hero_warmth` (warmte-hero weg), `cta_click` (hero + methodology; de

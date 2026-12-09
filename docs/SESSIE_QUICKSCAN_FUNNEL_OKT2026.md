@@ -815,5 +815,22 @@ live geslaagd. Website `ea242c5`, live 9-12.
 Tweede vraag: komen advertentiebezoekers automatisch op de Engelse versie? **Nee, het hangt af van de link**: `detectLang` kiest
 `?lang=` → eerder gekozen taal (`mr_quiz_lang`) → taal van de telefoon (`nl*` → NL, de browser in de Facebook-app neemt die over) →
 anders EN. Advies: in elke advertentielink `lang=nl` of `lang=en` zetten (bv. `/quickscan?start=1&lang=nl&route=P4.2`). De link van
-de lopende advertentie is niet door ons gecontroleerd.
+de lopende advertentie bevat `lang=en` (opdrachtgever, 9-12).
+
+**9-12-2026: de zinnen naar de 19e hole.** Plausible, laatste 24 uur: 52 × `quiz_start`, 0 × `narrative_click`, 0 × `quiz_tee_done`.
+Technisch nagelopen op de live site met de echte Plausible-script (events onderschept, niet verstuurd): Chromium én WebKit als iPhone 13,
+met de advertentielink (`lang=en`, utm, `fbclid`): alle events kwamen, geen fouten, geen cookiemelding die iets afdekt (let op: Plausible
+negeert `navigator.webdriver`; in een eigen test dat kenmerk verbergen). Ter vergelijking 27-11 t/m 7-12 (advertentie → homepage): ± 550
+bezoekers, 17 met een vinkje, 18 × `quiz_start` (klik op Start), 11 × `quiz_complete` (± 2% van de bezoekers; ± 60% van de starters).
+`quiz_start` betekent sinds 8-12 "pagina geopend" (de QuickScan start direct), niet meer "op Start geklikt". Eén dag 0 op 58 was
+statistisch nog niet hard, maar de opdrachtgever schatte in dat de lijst met 12 vinkjes als eerste scherm koude bezoekers afschrikt.
+**Besluit**: de QuickScan begint met **Hole 1** (merkregel + korte uitleg erboven, geen terugknop meer), na hole 9 ("Bijna bij je
+score →") volgt **de 19e hole** met de 12 zinnen ("Nog één ding vóór je score. Vink aan wat je herkent: je rapport sluit daarop aan.",
+minstens één, "Naar mijn score →", "← Hole 9"). `entry_route`, de vooraf aangevinkte advertentieroute en de volgorde van de Plausible-
+funnel "QuickScan" blijven gelijk; `quiz_tee_done` betekent nu "hole 9 gehaald en zinnen gekozen". **Meting per hole**: `quiz_hole` vuurt
+nu na elke hole met het nummer op het scherm (1–9); daarvoor ontbrak Hole 1 (nu het eerste scherm) en was `"1"` eigenlijk Hole 2.
+Afhaken per hole: Goals `quiz_hole` → Properties `hole` (eigenschap zo nodig toevoegen bij Site settings → Custom properties).
+Getest: funnel-check (aangepast: Hole 1 eerst, 19e hole, terug naar hole 9, route `E1,D4,P4.2`, `quiz_hole` 1–9, past op 360/375 px)
+lokaal en live geslaagd, cookie-check live geslaagd, events live in Chromium en WebKit. Website `041087b`, live 9-12.
+**Beoordelen** na ± 250–300 advertentiebezoekers vanaf 9-12: bezoekers → `quiz_complete` (was ± 2%) en de afname per hole.
 
