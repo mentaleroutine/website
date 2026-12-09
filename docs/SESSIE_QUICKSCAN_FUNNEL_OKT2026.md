@@ -833,4 +833,8 @@ Afhaken per hole: Goals `quiz_hole` → Properties `hole` (eigenschap zo nodig t
 Getest: funnel-check (aangepast: Hole 1 eerst, 19e hole, terug naar hole 9, route `E1,D4,P4.2`, `quiz_hole` 1–9, past op 360/375 px)
 lokaal en live geslaagd, cookie-check live geslaagd, events live in Chromium en WebKit. Website `041087b`, live 9-12.
 **Beoordelen** na ± 250–300 advertentiebezoekers vanaf 9-12: bezoekers → `quiz_complete` (was ± 2%) en de afname per hole.
+**Plausible-instellingen nagekeken (9-12, opdrachtgever)**: Site settings → Custom properties bevat `route`, `hole`, `source`, `lang`,
+`question` en `seconds`, "Show in dashboard" aan → niets meer te doen. Optioneel nog `score` (bij `quiz_complete`/`quiz_optin`) en `count`
+(bij `quiz_tee_done`). Afhaken per hole lezen: periode vanaf 9-12 → Goals `quiz_hole` → Properties `hole`. Goals en de funnel "QuickScan"
+hoeven niet te veranderen; de daling tussen `quiz_start` en `quiz_tee_done` omvat nu de negen holes.
 

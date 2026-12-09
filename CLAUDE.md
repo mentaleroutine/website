@@ -32,7 +32,7 @@
   `finishQuiz()` (score, `quiz_complete`, opslaan met `entry_route`). **Waarom**: 8-12 tot 9-12 stond de zinnenlijst vóór Hole 1; van de
   eerste ± 52 advertentiebezoekers vinkte niemand iets aan (website-doc §13). Events: `narrative_click{route}` per vinkje,
   `quiz_tee_done{route,count}`; `quiz_hole{hole,seconds}` na **elke** hole, `hole` = het nummer op het scherm (1–9; vóór 9-12 was
-  `"1"` = Hole 2 en ontbraken 1 en 9). Afhaken per hole: Plausible → Goals `quiz_hole` → Properties `hole`.
+  `"1"` = Hole 2 en ontbraken 1 en 9). Afhaken per hole: Plausible → Goals `quiz_hole` → Properties `hole` (custom property `hole` staat er al, gecontroleerd 9-12).
 - **`/quickscan`** opent direct Hole 1 (ook zonder route; de redirect naar de homepage is sinds 8-12-2026 weg).
   `?start=0` toont nog de oude landing van quiz.html. `/quickscan` uit de sitemap.
 - **Taalkeuze site** (`context/lang-context.tsx`, okt 2026): `?lang=` → eerder zelf gekozen taal
