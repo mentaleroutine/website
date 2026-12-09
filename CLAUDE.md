@@ -36,6 +36,10 @@
   SSR/eerste render blijft EN (geen hydration-mismatch), daarna direct de gedetecteerde taal. Was: altijd EN.
 - **QuickScan-links** via `src/lib/quickscan.ts` → `/quickscan?start=1&lang=nl|en[&route=]`.
   `/quickscan` = `public/quiz.html` (rewrite).
+  **Taal van de QuickScan** (`detectLang` in quiz.html): `?lang=` → eerder gekozen taal (localStorage `mr_quiz_lang`) →
+  telefoon-/browsertaal (`nl*` → NL) → EN. Een advertentielink zonder `lang` geeft dus EN aan wie de telefoon niet op
+  Nederlands heeft: zet in advertentielinks altijd `lang=nl` of `lang=en`. Bovenaan het tee-scherm staat sinds 9-12-2026
+  de regel "De gratis MentalRoutine QuickScan" (`TEE_TXT.brand`, de `<h1>` van het scherm).
 - **`/assessment`** = verkooppagina voor warme leads (niet in menu). Ingangen: QuickScan-"Al overtuigd?"
   (`/assessment?lang=`), nurture-mails + QuickScan-PDF-mail (portal), één stille link onder de homepage-FAQ
   (`assessmentLink`), footer-menu (`footer.assessment`, tussen methodiek en FAQ), sitemap. Koopknop daar → Lemon. Event `assessment_click{source}`.

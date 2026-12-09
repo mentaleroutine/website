@@ -807,3 +807,13 @@ pageview `/assessment` → `checkout_click`. Werkbranches `quickscan-landing/-te
 **Open**: eigen proef via de Facebook-app op een telefoon, tot en met opt-in (mail, PDF-welkomstpagina, beheeroverzicht met route).
 **Om te volgen**: het aandeel opt-ins na afronden (was ± 25%) in Plausible (`quiz_complete` → `quiz_optin`).
 
+**9-12-2026: merknaam op het tee-scherm + taal van advertentiebezoekers.** Vraag opdrachtgever: moet er niet staan dat dit de
+MentalRoutine QuickScan is? Wie via een advertentie binnenkomt, zag alleen het kleine logo en "Op de tee". Nu staat erboven
+**"De gratis MentalRoutine QuickScan"** / *"The free MentalRoutine QuickScan"* (klein, goud, stijl van de bloknamen; `TEE_TXT.brand`,
+`<h1 class="tee-brand">`). Lokaal bekeken op desktop en 375×667 (eerste stelling en knop blijven in beeld), funnel-check lokaal én
+live geslaagd. Website `ea242c5`, live 9-12.
+Tweede vraag: komen advertentiebezoekers automatisch op de Engelse versie? **Nee, het hangt af van de link**: `detectLang` kiest
+`?lang=` → eerder gekozen taal (`mr_quiz_lang`) → taal van de telefoon (`nl*` → NL, de browser in de Facebook-app neemt die over) →
+anders EN. Advies: in elke advertentielink `lang=nl` of `lang=en` zetten (bv. `/quickscan?start=1&lang=nl&route=P4.2`). De link van
+de lopende advertentie is niet door ons gecontroleerd.
+
