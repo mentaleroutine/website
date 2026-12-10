@@ -24,7 +24,7 @@ async function newPage(browser, locale = "en-US") {
   await page.route(/portal\.mentalroutine\.com|\/js\/script\.js|clarity\.ms|\/api\/event/, (r) => r.abort());
   await page.addInitScript(() => {
     window.__ev = [];
-    window.plausible = (e, o) => window.__ev.push([e, o && o.props]);
+    window.plausible = (e, o) => window.__ev.push([e, o && o.props, o]);
   });
   return { ctx, page, errors };
 }
@@ -67,7 +67,7 @@ const inView = (page, sel) =>
     await page.locator("#hero a", { hasText: "Take the free QuickScan" }).click();
     await page.waitForURL(/\/quickscan/);
     await page.waitForTimeout(800);
-    check("desktop: full explanation on hole 1", (await page.locator(".quiz-intro").innerText()).includes("40 short statements"));
+    check("desktop: full explanation on hole 1", (await page.locator(".quiz-intro").innerText()).includes("Over 9 holes you answer short statements"));
     check("hero CTA opens hole 1 (no tee screen first)", (await page.locator("#intake-jaar").count()) === 1 && (await page.locator(".tee-page").count()) === 0);
     check("hole 1 says it is the MentalRoutine QuickScan", (await page.locator("h1.tee-brand").textContent()) === "The free MentalRoutine QuickScan");
     check("no page errors (homepage)", errors.length === 0, errors.join(" | "));
@@ -89,7 +89,13 @@ const inView = (page, sel) =>
     await page.goto(BASE + "/quickscan?route=P4.2", { waitUntil: "networkidle" });
     await page.waitForTimeout(800);
     check("starts on hole 1, no back button there", (await page.locator("#intake-jaar").count()) === 1 && !(await page.locator("#quiz-back-btn").isVisible()));
+    const qs = await events(page, "quiz_start");
+    check("quiz_start once, non-interactive (page open is no engagement)", qs.length === 1 && qs[0][2].interactive === false);
+    await page.mouse.wheel(0, 400); await page.waitForTimeout(200);
+    check("no quiz_first_tap from scrolling", (await events(page, "quiz_first_tap")).length === 0);
     check("19th hole reached after hole 9", await playToTee(page));
+    const ft = await events(page, "quiz_first_tap");
+    check("quiz_first_tap once, on hole 1, with the route", ft.length === 1 && ft[0][1].hole === "1" && ft[0][1].route === "P4.2", JSON.stringify(ft.map((e) => e[1])));
     check("19th hole: title + progress label", (await page.locator("#quiz-progress-label").textContent()) === "The 19th hole");
     check("no score yet before the 19th hole", (await events(page, "quiz_complete")).length === 0);
     const holes = (await events(page, "quiz_hole")).map((e) => e[1].hole).join(",");
@@ -136,8 +142,8 @@ const inView = (page, sel) =>
     check(`[${lang}] brand line on hole 1`, (await page.locator("h1.tee-brand").textContent()) === (lang === "nl" ? "De gratis MentalRoutine QuickScan" : "The free MentalRoutine QuickScan"));
     const intro = await page.locator(".quiz-intro").innerText();
     check(`[${lang}] phone: short explanation on hole 1 (2 sentences)`, lang === "nl"
-      ? intro.includes("5 minuten") && intro.includes("zonder e-mailadres") && intro.includes("e-book") && !intro.includes("40 korte stellingen")
-      : intro.includes("5 minutes") && intro.includes("without giving an email address") && intro.includes("e-book") && !intro.includes("40 short statements"), intro);
+      ? intro === "Welkom bij de MentalRoutine QuickScan. Beantwoord de vragen en zie binnen 5 minuten je uitslag op je scherm."
+      : intro === "Welcome to the MentalRoutine QuickScan. Answer the questions and see your result on screen within 5 minutes.", intro);
     check(`[${lang}] phone: first question visible without scrolling`, await inView(page, ".quiz-q-item"));
     const w1 = await page.evaluate(() => [window.innerWidth, document.documentElement.scrollWidth]);
     check(`[${lang}] phone: hole 1 fits the screen`, w1[1] <= w1[0], w1.join(" / "));

@@ -2558,14 +2558,14 @@
   var TEE_TXT = {
     nl: { brand: 'De gratis MentalRoutine QuickScan', title: 'De 19e hole', sub: 'Welke hiervan herken jij?',
           lead: 'Nog één ding vóór je score. Vink aan wat je herkent: je rapport sluit daarop aan.',
-          intro: 'In 9 holes beantwoord je 40 korte stellingen over wat er in je hoofd gebeurt vóór, tijdens en na een slag. Het kost ongeveer 5 minuten en goede of foute antwoorden zijn er niet. Na de laatste hole zie je meteen je score, zonder e-mailadres. Wil je daarna je volledige rapport van 11 pagina\'s en het e-book, dan mailen we ze je gratis.',
-          introShort: 'Het kost ongeveer 5 minuten. Je score zie je meteen, zonder e-mailadres; wil je daarna je rapport en het e-book, dan mailen we ze je gratis.',
+          intro: 'Welkom bij de MentalRoutine QuickScan. In 9 holes beantwoord je korte stellingen over wat er in je hoofd gebeurt vóór, tijdens en na een slag. Goede of foute antwoorden zijn er niet. Binnen 5 minuten zie je je uitslag op je scherm.',
+          introShort: 'Welkom bij de MentalRoutine QuickScan. Beantwoord de vragen en zie binnen 5 minuten je uitslag op je scherm.',
           instr: 'Vink er minstens één aan. Meer mag ook: dat het er meerdere zijn, is heel gewoon.',
           need: 'Vink er minstens één aan', go: 'Naar mijn score →', count: '{n} aangevinkt', back: '← Hole 9' },
     en: { brand: 'The free MentalRoutine QuickScan', title: 'The 19th hole', sub: 'Which of these sound familiar?',
           lead: 'One more thing before your score. Tick what sounds familiar: your report builds on it.',
-          intro: 'Over 9 holes you answer 40 short statements about what goes on in your head before, during and after a shot. It takes about 5 minutes and there are no right or wrong answers. After the last hole you see your score straight away, without giving an email address. If you then want your full 11-page report and the e-book, we email them to you for free.',
-          introShort: 'It takes about 5 minutes. You see your score straight away, without giving an email address; if you then want your report and the e-book, we email them to you for free.',
+          intro: 'Welcome to the MentalRoutine QuickScan. Over 9 holes you answer short statements about what goes on in your head before, during and after a shot. There are no right or wrong answers. Within 5 minutes you see your result on screen.',
+          introShort: 'Welcome to the MentalRoutine QuickScan. Answer the questions and see your result on screen within 5 minutes.',
           instr: 'Tick at least one. More is fine: recognising several is perfectly normal.',
           need: 'Tick at least one', go: 'See my score →', count: '{n} ticked', back: '← Hole 9' }
   };
@@ -3352,8 +3352,27 @@
     document.documentElement.classList.remove('mr-auto');
     state.onTee = false;
     renderHole(0);
-    if (window.plausible) plausible('quiz_start', { props: { route: MR_ROUTE } });
+    // quiz_start fires on page open: non-interactive, so a visit that does nothing still counts as a bounce (10-12-2026).
+    if (window.plausible) plausible('quiz_start', { props: { route: MR_ROUTE }, interactive: false });
     mrMeta('QuickScanStart', { route: MR_ROUTE });
+    mrFirstTap();
+  }
+
+  // quiz_first_tap: the visitor touches something in the QuickScan for the first time (once per page load).
+  // Separates "never touched anything" from "started hole 1 and gave up" (10-12-2026).
+  var mrFirstTapDone = false;
+  function mrFirstTap() {
+    // Only the hole content (not the language button or logo); click/change, not pointerdown (a scroll swipe is no tap).
+    var box = document.getElementById('quiz-page-wrap');
+    if (!box || box.dataset.firstTap) return;
+    box.dataset.firstTap = '1';
+    function fire() {
+      if (mrFirstTapDone) return;
+      mrFirstTapDone = true;
+      if (window.plausible) plausible('quiz_first_tap', { props: { hole: String((state.currentHole || 0) + 1), route: MR_ROUTE } });
+    }
+    box.addEventListener('click', fire, true);
+    box.addEventListener('change', fire, true);
   }
 
   /* ── COMING SOON: block quiz start until launch ── */

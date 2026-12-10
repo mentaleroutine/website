@@ -838,3 +838,30 @@ lokaal en live geslaagd, cookie-check live geslaagd, events live in Chromium en 
 (bij `quiz_tee_done`). Afhaken per hole lezen: periode vanaf 9-12 → Goals `quiz_hole` → Properties `hole`. Goals en de funnel "QuickScan"
 hoeven niet te veranderen; de daling tussen `quiz_start` en `quiz_tee_done` omvat nu de negen holes.
 
+### 13.x 10-12-2026: niemand rondt Hole 1 af → meten vóór Hole 1, intro korter
+
+**Cijfers (Plausible, laatste 24 uur, 10-12):** 117 bezoekers, 109 via Paid Social; funnel `quiz_start` 107 → `quiz_tee_done` 0;
+**geen enkele `quiz_hole`**, dus niemand rondde Hole 1 af (geslacht, geboortejaar, handicap). Gemiddelde bezoekduur 16 s; bounce rate 4%
+zei niets, omdat `quiz_start` bij het openen afgaat en als interactie telde.
+
+**Gecontroleerd:** de live QuickScan doorgespeeld met een advertentielink (`?lang=en&utm_source=facebook&fbclid=…`) in Chromium én WebKit
+(iPhone 13): alle holes, 19e hole, score, alle events (`quiz_start`, `quiz_hole` 1–9, `narrative_click`, `quiz_tee_done`, `quiz_complete`)
+komen aan, geen JS-fouten; eerste scherm op de iPhone zonder cookiemelding ervoor. Geen technische fout. Niet getest: de echte Facebook-app.
+
+**Duiding:** op twee verschillende eerste schermen (tee-scherm 8–9-12: 0 van ± 52 vinkte iets; Hole 1 sinds 9-12: 0 van 107) deed niemand
+iets → waarschijnlijk het verkeer (opgezette post, doel "Websitebezoekers" = goedkope klikken), niet het scherm. Advies aan de opdrachtgever:
+een advertentie in Advertentiebeheer met doel Betrokkenheid of Leads, gericht op golfers.
+
+**Gebouwd (live):**
+- `quiz_start` met `interactive: false` (Plausible-optie, het live script ondersteunt het): wie niets doet, telt weer als bounce.
+- Nieuw event **`quiz_first_tap`** (`hole`, `route`): de eerste tik of keuze in de vragen, één keer per paginabezoek; luistert op `click`/`change`
+  binnen `#quiz-page-wrap`, dus scrollen, de taalknop en het logo tellen niet. Onderscheidt "nooit iets aangeraakt" van "begonnen en afgehaakt".
+  In Plausible als goal toevoegen (Site settings → Goals → Custom event `quiz_first_tap`).
+- **Introtekst Hole 1** (op verzoek opdrachtgever, niets meer over e-mailadressen): telefoon "Welkom bij de MentalRoutine QuickScan. Beantwoord
+  de vragen en zie binnen 5 minuten je uitslag op je scherm." (EN: "Welcome to the MentalRoutine QuickScan. Answer the questions and see your
+  result on screen within 5 minutes."); desktop daarnaast één zin over de 9 holes en "goede of foute antwoorden zijn er niet". De vragen zelf
+  zijn niet gewijzigd.
+
+**Getest:** funnel-check lokaal (alles OK), nieuw: `quiz_start` non-interactive, geen `quiz_first_tap` door scrollen, precies één
+`quiz_first_tap` op hole 1 met de route, nieuwe introtekst NL/EN op de telefoon.
+

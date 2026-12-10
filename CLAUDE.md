@@ -33,6 +33,9 @@
   eerste ± 52 advertentiebezoekers vinkte niemand iets aan (website-doc §13). Events: `narrative_click{route}` per vinkje,
   `quiz_tee_done{route,count}`; `quiz_hole{hole,seconds}` na **elke** hole, `hole` = het nummer op het scherm (1–9; vóór 9-12 was
   `"1"` = Hole 2 en ontbraken 1 en 9). Afhaken per hole: Plausible → Goals `quiz_hole` → Properties `hole` (custom property `hole` staat er al, gecontroleerd 9-12).
+  **Sinds 10-12**: `quiz_start` is *non-interactive* (pagina open telt niet als betrokkenheid → bounce rate klopt weer) en
+  `quiz_first_tap{hole,route}` = eerste tik/keuze in de vragen (één keer per paginabezoek; scrollen, taalknop en logo tellen niet).
+  Introtekst Hole 1 = "Welkom bij de MentalRoutine QuickScan …" (geen e-mailadres meer).
 - **`/quickscan`** opent direct Hole 1 (ook zonder route; de redirect naar de homepage is sinds 8-12-2026 weg).
   `?start=0` toont nog de oude landing van quiz.html. `/quickscan` uit de sitemap.
 - **Taalkeuze site** (`context/lang-context.tsx`, okt 2026): `?lang=` → eerder zelf gekozen taal
@@ -712,7 +715,7 @@ Gebruiker zegt "push" → commit + push → Vercel deployt automatisch.
 | `faq_open` | `question` | FAQ-vraag geopend |
 | `contact_submit` / `contact_error` · `pro_program_submit` / `pro_program_error` · `lang_switch` | | ongewijzigd |
 | `methodology_read_full` / `methodology_refs_open` | | `/methodology` |
-| **quiz.html:** `quiz_start` (`route`) · `quiz_hole` (`hole` 1–9 = nummer op het scherm, sinds 9-12) · `quiz_complete` (`seconds,score,lang,route`) · `quiz_optin` (`score,route`) · `quiz_optin_error` · `quiz_lang_switch` | `route` = `P2`/`P4.2`/`none` | Quiz-funnel; met `?start=1` vuurt `quiz_start` direct bij laden |
+| **quiz.html:** `quiz_start` (`route`, non-interactive sinds 10-12) · `quiz_first_tap` (`hole,route`, sinds 10-12) · `quiz_hole` (`hole` 1–9 = nummer op het scherm, sinds 9-12) · `quiz_complete` (`seconds,score,lang,route`) · `quiz_optin` (`score,route`) · `quiz_optin_error` · `quiz_lang_switch` | `route` = `P2`/`P4.2`/`none` | Quiz-funnel; met `?start=1` vuurt `quiz_start` direct bij laden |
 | + outbound-links · file-downloads | automatisch | Plausible-extensies |
 
 - **VERVALLEN** (vuren niet meer): `hero_warmth` (warmte-hero weg), `cta_click` (hero + methodology; de
